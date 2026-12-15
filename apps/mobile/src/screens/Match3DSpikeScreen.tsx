@@ -50,7 +50,8 @@ const MANAGER_STATES: readonly ManagerAnimationState[] = [
 ];
 
 export function Match3DSpikeScreen(): React.JSX.Element {
-  const [renderMode, setRenderMode] = useState<RenderMode>('full_3d');
+  const [renderMode, setRenderMode] = useState<RenderMode>('2d_plus_3d_cutscene');
+  const [enable3DCanvas, setEnable3DCanvas] = useState<boolean>(false);
   const [fps, setFps] = useState<number>(60);
   const [homeManagerState, setHomeManagerState] =
     useState<ManagerAnimationState>('idle');
@@ -58,6 +59,7 @@ export function Match3DSpikeScreen(): React.JSX.Element {
     useState<ManagerAnimationState>('idle');
 
   const toggleMode = (): void => {
+    setEnable3DCanvas(true);
     setRenderMode((prev) =>
       prev === 'full_3d' ? '2d_plus_3d_cutscene' : 'full_3d',
     );
@@ -108,7 +110,7 @@ export function Match3DSpikeScreen(): React.JSX.Element {
             <Text style={styles.fpsText}>{fps} FPS</Text>
           </View>
 
-          {renderMode === 'full_3d' ? (
+          {renderMode === 'full_3d' && enable3DCanvas ? (
             <View style={styles.canvasFull}>
               <Pitch3DScene
                 homeKit={HOME_CLUB.kit}
@@ -123,19 +125,23 @@ export function Match3DSpikeScreen(): React.JSX.Element {
             <View style={styles.hybridContainer}>
               <Text style={styles.sectionLabel}>2D TACTICAL PITCH</Text>
               <TacticalPitch2D homeKit={HOME_CLUB.kit} awayKit={AWAY_CLUB.kit} />
-              <Text style={[styles.sectionLabel, { marginTop: 10 }]}>
-                3D TOUCHLINE CINEMATIC CUTSCENE
-              </Text>
-              <View style={styles.canvasCutscene}>
-                <Pitch3DScene
-                  homeKit={HOME_CLUB.kit}
-                  awayKit={AWAY_CLUB.kit}
-                  homeManagerState={homeManagerState}
-                  awayManagerState={awayManagerState}
-                  cameraMode="cutscene"
-                  onFpsUpdate={setFps}
-                />
-              </View>
+              {enable3DCanvas && (
+                <>
+                  <Text style={[styles.sectionLabel, { marginTop: 10 }]}>
+                    3D TOUCHLINE CINEMATIC CUTSCENE
+                  </Text>
+                  <View style={styles.canvasCutscene}>
+                    <Pitch3DScene
+                      homeKit={HOME_CLUB.kit}
+                      awayKit={AWAY_CLUB.kit}
+                      homeManagerState={homeManagerState}
+                      awayManagerState={awayManagerState}
+                      cameraMode="cutscene"
+                      onFpsUpdate={setFps}
+                    />
+                  </View>
+                </>
+              )}
             </View>
           )}
         </View>

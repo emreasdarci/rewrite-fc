@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     region: frankfurt
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @rewrite-fc/server prisma:generate
+    buildCommand: pnpm install --frozen-lockfile && pnpm --filter @rewrite-fc/server prisma:generate
     startCommand: pnpm --filter @rewrite-fc/server exec tsx src/index.ts
     healthCheckPath: /health
     envVars:
