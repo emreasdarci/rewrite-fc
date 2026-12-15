@@ -18,6 +18,19 @@ export function buildServer(
     logger: env.NODE_ENV !== 'test',
   });
 
+  app.get('/', async () => ({
+    app: 'Rewrite FC API',
+    status: 'ok',
+    version: 'v1',
+    endpoints: {
+      health: '/health',
+      seasons: '/v1/seasons',
+      universes: '/v1/universes',
+      leagues: '/v1/leagues',
+      ws: '/v1/ws',
+    },
+  }));
+
   app.get('/health', async () => ({
     status: 'ok',
     service: '@rewrite-fc/server',
