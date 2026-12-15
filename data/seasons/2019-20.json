@@ -1,0 +1,855 @@
+{
+  "schemaVersion": 1,
+  "seasonKey": "2019-20",
+  "title": "Pandemi Sezonu ve Başakşehir'in İlk Şampiyonluğu",
+  "rulesRef": "data/rules/all_seasons_rules.json#2019-20",
+  "topScorerHistorical": {
+    "name": "Alexander Sørloth",
+    "club": "Trabzonspor",
+    "goals": 24
+  },
+  "clubs": [
+    {
+      "sourceKey": "2019-20-istanbul-basaksehir",
+      "realName": "İstanbul Başakşehir",
+      "aliasName": "Başakşehir FK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#F37021",
+        "secondaryColor": "#1B2A4A",
+        "pattern": "solid"
+      },
+      "reputation": 90,
+      "budgetMinor": "918000000",
+      "wageLimitMinor": "22950000",
+      "manager": "Okan Buruk",
+      "historicalBaseline": {
+        "rank": 1,
+        "played": 34,
+        "won": 20,
+        "drawn": 9,
+        "lost": 5,
+        "gf": 65,
+        "ga": 34,
+        "gd": 31,
+        "points": 69
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 86
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2019-20-istanbul-basaksehir-p01",
+          "realName": "Mert Günok",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": false,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-istanbul-basaksehir-p02",
+          "realName": "Júnior Caiçara",
+          "aliasName": "Oyuncu 2 (RB)",
+          "position": "RB",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-istanbul-basaksehir-p03",
+          "realName": "Martin Škrtel",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-istanbul-basaksehir-p04",
+          "realName": "Alexandru Epureanu",
+          "aliasName": "Oyuncu 4 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-istanbul-basaksehir-p05",
+          "realName": "Gaël Clichy",
+          "aliasName": "Oyuncu 5 (LB)",
+          "position": "LB",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-istanbul-basaksehir-p06",
+          "realName": "Mahmut Tekdemir",
+          "aliasName": "Oyuncu 6 (DM)",
+          "position": "DM",
+          "isForeign": false,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-istanbul-basaksehir-p07",
+          "realName": "İrfan Can Kahveci",
+          "aliasName": "Oyuncu 7 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-istanbul-basaksehir-p08",
+          "realName": "Mehmet Topal",
+          "aliasName": "Oyuncu 8 (DM)",
+          "position": "DM",
+          "isForeign": false,
+          "overall": 79,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-istanbul-basaksehir-p09",
+          "realName": "Edin Višća",
+          "aliasName": "Oyuncu 9 (RW)",
+          "position": "RW",
+          "isForeign": true,
+          "overall": 86,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-istanbul-basaksehir-p10",
+          "realName": "Enzo Crivelli",
+          "aliasName": "Oyuncu 10 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-istanbul-basaksehir-p11",
+          "realName": "Demba Ba",
+          "aliasName": "Oyuncu 11 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2019-20-trabzonspor",
+      "realName": "Trabzonspor",
+      "aliasName": "Karadeniz Fırtınası",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#800020",
+        "secondaryColor": "#00AEEF",
+        "pattern": "stripes"
+      },
+      "reputation": 86,
+      "budgetMinor": "877200000",
+      "wageLimitMinor": "21930000",
+      "manager": "Ünal Karaman",
+      "historicalBaseline": {
+        "rank": 2,
+        "played": 34,
+        "won": 18,
+        "drawn": 11,
+        "lost": 5,
+        "gf": 76,
+        "ga": 42,
+        "gd": 34,
+        "points": 65
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 83
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2019-20-trabzonspor-p01",
+          "realName": "Uğurcan Çakır",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": false,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-trabzonspor-p02",
+          "realName": "João Pereira",
+          "aliasName": "Oyuncu 2 (RB)",
+          "position": "RB",
+          "isForeign": true,
+          "overall": 79,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-trabzonspor-p03",
+          "realName": "Hüseyin Türkmen",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 76,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-trabzonspor-p04",
+          "realName": "Gastón Campi",
+          "aliasName": "Oyuncu 4 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-trabzonspor-p05",
+          "realName": "Filip Novák",
+          "aliasName": "Oyuncu 5 (LB)",
+          "position": "LB",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-trabzonspor-p06",
+          "realName": "José Sosa",
+          "aliasName": "Oyuncu 6 (CM)",
+          "position": "CM",
+          "isForeign": true,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-trabzonspor-p07",
+          "realName": "John Obi Mikel",
+          "aliasName": "Oyuncu 7 (DM)",
+          "position": "DM",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-trabzonspor-p08",
+          "realName": "Abdülkadir Ömür",
+          "aliasName": "Oyuncu 8 (RW)",
+          "position": "RW",
+          "isForeign": false,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-trabzonspor-p09",
+          "realName": "Anthony Nwakaeme",
+          "aliasName": "Oyuncu 9 (LW)",
+          "position": "LW",
+          "isForeign": true,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-trabzonspor-p10",
+          "realName": "Caleb Ekuban",
+          "aliasName": "Oyuncu 10 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-trabzonspor-p11",
+          "realName": "Alexander Sørloth",
+          "aliasName": "Oyuncu 11 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 86,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2019-20-besiktas",
+      "realName": "Beşiktaş",
+      "aliasName": "Boğaziçi Kartalları",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#111111",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 83,
+      "budgetMinor": "846600000",
+      "wageLimitMinor": "21165000",
+      "manager": "Sergen Yalçın",
+      "historicalBaseline": {
+        "rank": 3,
+        "played": 34,
+        "won": 19,
+        "drawn": 5,
+        "lost": 10,
+        "gf": 59,
+        "ga": 40,
+        "gd": 19,
+        "points": 62
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 81
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2019-20-besiktas-p01",
+          "realName": "Burak Yılmaz",
+          "aliasName": "Oyuncu 1 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2019-20-sivasspor",
+      "realName": "Sivasspor",
+      "aliasName": "Yiğidolar SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 81,
+      "budgetMinor": "826200000",
+      "wageLimitMinor": "20655000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 4,
+        "played": 34,
+        "won": 17,
+        "drawn": 9,
+        "lost": 8,
+        "gf": 55,
+        "ga": 38,
+        "gd": 17,
+        "points": 60
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 80
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2019-20-alanyaspor",
+      "realName": "Alanyaspor",
+      "aliasName": "Alanya Turuncu-Yeşil",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#F37021",
+        "secondaryColor": "#007A33",
+        "pattern": "solid"
+      },
+      "reputation": 79,
+      "budgetMinor": "805800000",
+      "wageLimitMinor": "20145000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 5,
+        "played": 34,
+        "won": 16,
+        "drawn": 9,
+        "lost": 9,
+        "gf": 61,
+        "ga": 37,
+        "gd": 24,
+        "points": 57
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 78
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2019-20-galatasaray",
+      "realName": "Galatasaray",
+      "aliasName": "İstanbul Sarı-Kırmızı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#A90432",
+        "secondaryColor": "#FDB912",
+        "pattern": "halves"
+      },
+      "reputation": 78,
+      "budgetMinor": "795600000",
+      "wageLimitMinor": "19890000",
+      "manager": "Fatih Terim",
+      "historicalBaseline": {
+        "rank": 6,
+        "played": 34,
+        "won": 15,
+        "drawn": 11,
+        "lost": 8,
+        "gf": 55,
+        "ga": 37,
+        "gd": 18,
+        "points": 56
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 78
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2019-20-galatasaray-p01",
+          "realName": "Fernando Muslera",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": true,
+          "overall": 85,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-galatasaray-p02",
+          "realName": "Radamel Falcao",
+          "aliasName": "Oyuncu 2 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-galatasaray-p03",
+          "realName": "Jean Michaël Seri",
+          "aliasName": "Oyuncu 3 (CM)",
+          "position": "CM",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-galatasaray-p04",
+          "realName": "Mario Lemina",
+          "aliasName": "Oyuncu 4 (CM)",
+          "position": "CM",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2019-20-galatasaray-p05",
+          "realName": "Henry Onyekuru",
+          "aliasName": "Oyuncu 5 (LW)",
+          "position": "LW",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2019-20-fenerbahce",
+      "realName": "Fenerbahçe",
+      "aliasName": "Kadıköy SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFED00",
+        "secondaryColor": "#00205B",
+        "pattern": "stripes"
+      },
+      "reputation": 75,
+      "budgetMinor": "765000000",
+      "wageLimitMinor": "19125000",
+      "manager": "Ersun Yanal",
+      "historicalBaseline": {
+        "rank": 7,
+        "played": 34,
+        "won": 15,
+        "drawn": 8,
+        "lost": 11,
+        "gf": 58,
+        "ga": 46,
+        "gd": 12,
+        "points": 53
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 76
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2019-20-fenerbahce-p01",
+          "realName": "Vedat Muriqi",
+          "aliasName": "Oyuncu 1 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 83,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2019-20-gaziantep-fk",
+      "realName": "Gaziantep FK",
+      "aliasName": "Gaziantep Kırmızı-Siyah",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 68,
+      "budgetMinor": "693600000",
+      "wageLimitMinor": "17340000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 8,
+        "played": 34,
+        "won": 11,
+        "drawn": 13,
+        "lost": 10,
+        "gf": 49,
+        "ga": 50,
+        "gd": -1,
+        "points": 46
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 71
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2019-20-antalyaspor",
+      "realName": "Antalyaspor",
+      "aliasName": "Akdeniz Akrepleri",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 67,
+      "budgetMinor": "683400000",
+      "wageLimitMinor": "17085000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 9,
+        "played": 34,
+        "won": 11,
+        "drawn": 12,
+        "lost": 11,
+        "gf": 41,
+        "ga": 52,
+        "gd": -11,
+        "points": 45
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 70
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2019-20-kasimpasa",
+      "realName": "Kasımpaşa",
+      "aliasName": "Haliç Lacivert-Beyaz",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#002F6C",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 65,
+      "budgetMinor": "663000000",
+      "wageLimitMinor": "16575000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 10,
+        "played": 34,
+        "won": 12,
+        "drawn": 7,
+        "lost": 15,
+        "gf": 53,
+        "ga": 58,
+        "gd": -5,
+        "points": 43
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 69
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2019-20-goztepe",
+      "realName": "Göztepe",
+      "aliasName": "Göztepe Sarı-Kırmızı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFD100",
+        "secondaryColor": "#D50032",
+        "pattern": "halves"
+      },
+      "reputation": 64,
+      "budgetMinor": "652800000",
+      "wageLimitMinor": "16320000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 11,
+        "played": 34,
+        "won": 11,
+        "drawn": 9,
+        "lost": 14,
+        "gf": 44,
+        "ga": 49,
+        "gd": -5,
+        "points": 42
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 68
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2019-20-genclerbirligi",
+      "realName": "Gençlerbirliği",
+      "aliasName": "Ankara Kırmızı-Siyah",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#C8102E",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 59,
+      "budgetMinor": "601800000",
+      "wageLimitMinor": "15045000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 12,
+        "played": 34,
+        "won": 9,
+        "drawn": 9,
+        "lost": 16,
+        "gf": 39,
+        "ga": 56,
+        "gd": -17,
+        "points": 36
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 65
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2019-20-konyaspor",
+      "realName": "Konyaspor",
+      "aliasName": "Anadolu Kartalı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 59,
+      "budgetMinor": "601800000",
+      "wageLimitMinor": "15045000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 13,
+        "played": 34,
+        "won": 8,
+        "drawn": 12,
+        "lost": 14,
+        "gf": 36,
+        "ga": 52,
+        "gd": -16,
+        "points": 36
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 65
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2019-20-denizlispor",
+      "realName": "Denizlispor",
+      "aliasName": "Horozlar SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 58,
+      "budgetMinor": "591600000",
+      "wageLimitMinor": "14790000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 14,
+        "played": 34,
+        "won": 9,
+        "drawn": 8,
+        "lost": 17,
+        "gf": 31,
+        "ga": 48,
+        "gd": -17,
+        "points": 35
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 64
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2019-20-caykur-rizespor",
+      "realName": "Çaykur Rizespor",
+      "aliasName": "Rize Yeşil-Mavi",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#005EB8",
+        "pattern": "stripes"
+      },
+      "reputation": 58,
+      "budgetMinor": "591600000",
+      "wageLimitMinor": "14790000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 15,
+        "played": 34,
+        "won": 10,
+        "drawn": 5,
+        "lost": 19,
+        "gf": 38,
+        "ga": 57,
+        "gd": -19,
+        "points": 35
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 64
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2019-20-yeni-malatyaspor",
+      "realName": "Yeni Malatyaspor",
+      "aliasName": "Doğu Kaplanları",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFD100",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 55,
+      "budgetMinor": "561000000",
+      "wageLimitMinor": "14025000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 16,
+        "played": 34,
+        "won": 8,
+        "drawn": 8,
+        "lost": 18,
+        "gf": 44,
+        "ga": 51,
+        "gd": -7,
+        "points": 32
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 62
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2019-20-kayserispor",
+      "realName": "Kayserispor",
+      "aliasName": "Erciyes SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFCC00",
+        "secondaryColor": "#D50032",
+        "pattern": "stripes"
+      },
+      "reputation": 55,
+      "budgetMinor": "561000000",
+      "wageLimitMinor": "14025000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 17,
+        "played": 34,
+        "won": 8,
+        "drawn": 8,
+        "lost": 18,
+        "gf": 40,
+        "ga": 72,
+        "gd": -32,
+        "points": 32
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 62
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2019-20-mke-ankaragucu",
+      "realName": "MKE Ankaragücü",
+      "aliasName": "Başkent Sarı-Lacivert",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#002D72",
+        "secondaryColor": "#FFD100",
+        "pattern": "stripes"
+      },
+      "reputation": 55,
+      "budgetMinor": "561000000",
+      "wageLimitMinor": "14025000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 18,
+        "played": 34,
+        "won": 7,
+        "drawn": 11,
+        "lost": 16,
+        "gf": 31,
+        "ga": 56,
+        "gd": -25,
+        "points": 32
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 62
+      },
+      "keyPlayers": []
+    }
+  ]
+}

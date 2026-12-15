@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Rewrite FC",
+    "slug": "rewrite-fc",
+    "scheme": "rewritefc",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.rewritefc.app"
+    },
+    "android": {
+      "package": "com.rewritefc.app"
+    },
+    "extra": {
+      "displayNameMode": "real"
+    }
+  }
+}

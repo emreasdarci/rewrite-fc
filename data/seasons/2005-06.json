@@ -1,0 +1,945 @@
+{
+  "schemaVersion": 1,
+  "seasonKey": "2005-06",
+  "title": "Denizli'de 16 Dakikalık Uzatma ve 20:45 Mucizesi",
+  "rulesRef": "data/rules/all_seasons_rules.json#2005-06",
+  "topScorerHistorical": {
+    "name": "Gökhan Ünal",
+    "club": "Kayserispor",
+    "goals": 25
+  },
+  "clubs": [
+    {
+      "sourceKey": "2005-06-galatasaray",
+      "realName": "Galatasaray",
+      "aliasName": "İstanbul Sarı-Kırmızı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#A90432",
+        "secondaryColor": "#FDB912",
+        "pattern": "halves"
+      },
+      "reputation": 90,
+      "budgetMinor": "486000000",
+      "wageLimitMinor": "12150000",
+      "manager": "Eric Gerets",
+      "historicalBaseline": {
+        "rank": 1,
+        "played": 34,
+        "won": 26,
+        "drawn": 5,
+        "lost": 3,
+        "gf": 82,
+        "ga": 34,
+        "gd": 48,
+        "points": 83
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 86
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2005-06-galatasaray-p01",
+          "realName": "Faryd Mondragon",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": true,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-galatasaray-p02",
+          "realName": "Rigobert Song",
+          "aliasName": "Oyuncu 2 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-galatasaray-p03",
+          "realName": "Stjepan Tomas",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-galatasaray-p04",
+          "realName": "Cihan Haspolatlı",
+          "aliasName": "Oyuncu 4 (RB)",
+          "position": "RB",
+          "isForeign": false,
+          "overall": 77,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-galatasaray-p05",
+          "realName": "Ergün Penbe",
+          "aliasName": "Oyuncu 5 (LB)",
+          "position": "LB",
+          "isForeign": false,
+          "overall": 79,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-galatasaray-p06",
+          "realName": "Alioum Saidou",
+          "aliasName": "Oyuncu 6 (DM)",
+          "position": "DM",
+          "isForeign": true,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-galatasaray-p07",
+          "realName": "Saša Ilić",
+          "aliasName": "Oyuncu 7 (AM)",
+          "position": "AM",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-galatasaray-p08",
+          "realName": "Hasan Şaş",
+          "aliasName": "Oyuncu 8 (RW)",
+          "position": "RW",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-galatasaray-p09",
+          "realName": "Necati Ateş",
+          "aliasName": "Oyuncu 9 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-galatasaray-p10",
+          "realName": "Ümit Karan",
+          "aliasName": "Oyuncu 10 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-galatasaray-p11",
+          "realName": "Hakan Şükür",
+          "aliasName": "Oyuncu 11 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-galatasaray-p12",
+          "realName": "Hasan Kabze",
+          "aliasName": "Oyuncu 12 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 78,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2005-06-fenerbahce",
+      "realName": "Fenerbahçe",
+      "aliasName": "Kadıköy SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFED00",
+        "secondaryColor": "#00205B",
+        "pattern": "stripes"
+      },
+      "reputation": 89,
+      "budgetMinor": "480600000",
+      "wageLimitMinor": "12015000",
+      "manager": "Christoph Daum",
+      "historicalBaseline": {
+        "rank": 2,
+        "played": 34,
+        "won": 25,
+        "drawn": 6,
+        "lost": 3,
+        "gf": 90,
+        "ga": 34,
+        "gd": 56,
+        "points": 81
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 85
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2005-06-fenerbahce-p01",
+          "realName": "Volkan Demirel",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": false,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-fenerbahce-p02",
+          "realName": "Fábio Luciano",
+          "aliasName": "Oyuncu 2 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-fenerbahce-p03",
+          "realName": "Önder Turacı",
+          "aliasName": "Oyuncu 3 (RB)",
+          "position": "RB",
+          "isForeign": false,
+          "overall": 79,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-fenerbahce-p04",
+          "realName": "Ümit Özat",
+          "aliasName": "Oyuncu 4 (LB)",
+          "position": "LB",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-fenerbahce-p05",
+          "realName": "Mehmet Aurélio",
+          "aliasName": "Oyuncu 5 (DM)",
+          "position": "DM",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-fenerbahce-p06",
+          "realName": "Stephen Appiah",
+          "aliasName": "Oyuncu 6 (CM)",
+          "position": "CM",
+          "isForeign": true,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-fenerbahce-p07",
+          "realName": "Alex de Souza",
+          "aliasName": "Oyuncu 7 (AM)",
+          "position": "AM",
+          "isForeign": true,
+          "overall": 88,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-fenerbahce-p08",
+          "realName": "Tuncay Şanlı",
+          "aliasName": "Oyuncu 8 (LW)",
+          "position": "LW",
+          "isForeign": false,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-fenerbahce-p09",
+          "realName": "Nicolas Anelka",
+          "aliasName": "Oyuncu 9 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 85,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-fenerbahce-p10",
+          "realName": "Márcio Nobre",
+          "aliasName": "Oyuncu 10 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-fenerbahce-p11",
+          "realName": "Semih Şentürk",
+          "aliasName": "Oyuncu 11 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 79,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2005-06-besiktas",
+      "realName": "Beşiktaş",
+      "aliasName": "Boğaziçi Kartalları",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#111111",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 71,
+      "budgetMinor": "383400000",
+      "wageLimitMinor": "9585000",
+      "manager": "Jean Tigana",
+      "historicalBaseline": {
+        "rank": 3,
+        "played": 34,
+        "won": 15,
+        "drawn": 9,
+        "lost": 10,
+        "gf": 52,
+        "ga": 39,
+        "gd": 13,
+        "points": 54
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 73
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2005-06-besiktas-p01",
+          "realName": "Óscar Córdoba",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-besiktas-p02",
+          "realName": "İbrahim Toraman",
+          "aliasName": "Oyuncu 2 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-besiktas-p03",
+          "realName": "Gökhan Zan",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-besiktas-p04",
+          "realName": "İbrahim Üzülmez",
+          "aliasName": "Oyuncu 4 (LB)",
+          "position": "LB",
+          "isForeign": false,
+          "overall": 79,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-besiktas-p05",
+          "realName": "José Kléberson",
+          "aliasName": "Oyuncu 5 (CM)",
+          "position": "CM",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-besiktas-p06",
+          "realName": "Okan Buruk",
+          "aliasName": "Oyuncu 6 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-besiktas-p07",
+          "realName": "Tümer Metin",
+          "aliasName": "Oyuncu 7 (AM)",
+          "position": "AM",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-besiktas-p08",
+          "realName": "Sergen Yalçın",
+          "aliasName": "Oyuncu 8 (AM)",
+          "position": "AM",
+          "isForeign": false,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-besiktas-p09",
+          "realName": "Bobô",
+          "aliasName": "Oyuncu 9 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-besiktas-p10",
+          "realName": "Gökhan Güleç",
+          "aliasName": "Oyuncu 10 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 77,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2005-06-trabzonspor",
+      "realName": "Trabzonspor",
+      "aliasName": "Karadeniz Fırtınası",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#800020",
+        "secondaryColor": "#00AEEF",
+        "pattern": "stripes"
+      },
+      "reputation": 70,
+      "budgetMinor": "378000000",
+      "wageLimitMinor": "9450000",
+      "manager": "Vahid Halilhodžić",
+      "historicalBaseline": {
+        "rank": 4,
+        "played": 34,
+        "won": 15,
+        "drawn": 7,
+        "lost": 12,
+        "gf": 51,
+        "ga": 42,
+        "gd": 9,
+        "points": 52
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 72
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2005-06-trabzonspor-p01",
+          "realName": "Jefferson",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": true,
+          "overall": 79,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-trabzonspor-p02",
+          "realName": "Fatih Tekke",
+          "aliasName": "Oyuncu 2 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-trabzonspor-p03",
+          "realName": "Gökdeniz Karadeniz",
+          "aliasName": "Oyuncu 3 (RW)",
+          "position": "RW",
+          "isForeign": false,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-trabzonspor-p04",
+          "realName": "Mirosław Szymkowiak",
+          "aliasName": "Oyuncu 4 (CM)",
+          "position": "CM",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2005-06-trabzonspor-p05",
+          "realName": "Ibrahima Yattara",
+          "aliasName": "Oyuncu 5 (RW)",
+          "position": "RW",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2005-06-kayserispor",
+      "realName": "Kayserispor",
+      "aliasName": "Erciyes SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFCC00",
+        "secondaryColor": "#D50032",
+        "pattern": "stripes"
+      },
+      "reputation": 69,
+      "budgetMinor": "372600000",
+      "wageLimitMinor": "9315000",
+      "manager": "Ertuğrul Sağlam",
+      "historicalBaseline": {
+        "rank": 5,
+        "played": 34,
+        "won": 15,
+        "drawn": 6,
+        "lost": 13,
+        "gf": 59,
+        "ga": 42,
+        "gd": 17,
+        "points": 51
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 72
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2005-06-kayserispor-p01",
+          "realName": "Gökhan Ünal",
+          "aliasName": "Oyuncu 1 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 83,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2005-06-genclerbirligi",
+      "realName": "Gençlerbirliği",
+      "aliasName": "Ankara Kırmızı-Siyah",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#C8102E",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 69,
+      "budgetMinor": "372600000",
+      "wageLimitMinor": "9315000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 6,
+        "played": 34,
+        "won": 14,
+        "drawn": 9,
+        "lost": 11,
+        "gf": 47,
+        "ga": 39,
+        "gd": 8,
+        "points": 51
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 72
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2005-06-konyaspor",
+      "realName": "Konyaspor",
+      "aliasName": "Anadolu Kartalı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 66,
+      "budgetMinor": "356400000",
+      "wageLimitMinor": "8910000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 7,
+        "played": 34,
+        "won": 12,
+        "drawn": 10,
+        "lost": 12,
+        "gf": 39,
+        "ga": 43,
+        "gd": -4,
+        "points": 46
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 70
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2005-06-sivasspor",
+      "realName": "Sivasspor",
+      "aliasName": "Yiğidolar SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 64,
+      "budgetMinor": "345600000",
+      "wageLimitMinor": "8640000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 8,
+        "played": 34,
+        "won": 10,
+        "drawn": 13,
+        "lost": 11,
+        "gf": 34,
+        "ga": 44,
+        "gd": -10,
+        "points": 43
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 68
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2005-06-caykur-rizespor",
+      "realName": "Çaykur Rizespor",
+      "aliasName": "Rize Yeşil-Mavi",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#005EB8",
+        "pattern": "stripes"
+      },
+      "reputation": 63,
+      "budgetMinor": "340200000",
+      "wageLimitMinor": "8505000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 9,
+        "played": 34,
+        "won": 10,
+        "drawn": 11,
+        "lost": 13,
+        "gf": 35,
+        "ga": 44,
+        "gd": -9,
+        "points": 41
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 67
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2005-06-kayseri-erciyesspor",
+      "realName": "Kayseri Erciyesspor",
+      "aliasName": "Kayseri Mavi-Siyah",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#0055A4",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 62,
+      "budgetMinor": "334800000",
+      "wageLimitMinor": "8370000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 10,
+        "played": 34,
+        "won": 9,
+        "drawn": 13,
+        "lost": 12,
+        "gf": 36,
+        "ga": 47,
+        "gd": -11,
+        "points": 40
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 67
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2005-06-gaziantepspor",
+      "realName": "Gaziantepspor",
+      "aliasName": "Antep Şahinleri",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 62,
+      "budgetMinor": "334800000",
+      "wageLimitMinor": "8370000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 11,
+        "played": 34,
+        "won": 10,
+        "drawn": 10,
+        "lost": 14,
+        "gf": 34,
+        "ga": 50,
+        "gd": -16,
+        "points": 40
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 67
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2005-06-manisaspor",
+      "realName": "Manisaspor",
+      "aliasName": "Tarzanlar SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "solid"
+      },
+      "reputation": 62,
+      "budgetMinor": "334800000",
+      "wageLimitMinor": "8370000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 12,
+        "played": 34,
+        "won": 11,
+        "drawn": 7,
+        "lost": 16,
+        "gf": 52,
+        "ga": 61,
+        "gd": -9,
+        "points": 40
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 67
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2005-06-mke-ankaragucu",
+      "realName": "MKE Ankaragücü",
+      "aliasName": "Başkent Sarı-Lacivert",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#002D72",
+        "secondaryColor": "#FFD100",
+        "pattern": "stripes"
+      },
+      "reputation": 61,
+      "budgetMinor": "329400000",
+      "wageLimitMinor": "8235000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 13,
+        "played": 34,
+        "won": 10,
+        "drawn": 9,
+        "lost": 15,
+        "gf": 43,
+        "ga": 48,
+        "gd": -5,
+        "points": 39
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 66
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2005-06-ankaraspor",
+      "realName": "Ankaraspor",
+      "aliasName": "Ankara Mavi-Beyaz",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#005EB8",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "solid"
+      },
+      "reputation": 61,
+      "budgetMinor": "329400000",
+      "wageLimitMinor": "8235000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 14,
+        "played": 34,
+        "won": 9,
+        "drawn": 12,
+        "lost": 13,
+        "gf": 44,
+        "ga": 51,
+        "gd": -7,
+        "points": 39
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 66
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2005-06-denizlispor",
+      "realName": "Denizlispor",
+      "aliasName": "Horozlar SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 60,
+      "budgetMinor": "324000000",
+      "wageLimitMinor": "8100000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 15,
+        "played": 34,
+        "won": 9,
+        "drawn": 10,
+        "lost": 15,
+        "gf": 41,
+        "ga": 50,
+        "gd": -9,
+        "points": 37
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 66
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2005-06-malatyaspor",
+      "realName": "Malatyaspor",
+      "aliasName": "Malatya Sarı-Kırmızı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFD100",
+        "secondaryColor": "#D50032",
+        "pattern": "stripes"
+      },
+      "reputation": 60,
+      "budgetMinor": "324000000",
+      "wageLimitMinor": "8100000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 16,
+        "played": 34,
+        "won": 9,
+        "drawn": 9,
+        "lost": 16,
+        "gf": 34,
+        "ga": 50,
+        "gd": -16,
+        "points": 36
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 65
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2005-06-samsunspor",
+      "realName": "Samsunspor",
+      "aliasName": "Karadeniz Kırmızı-Beyaz",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "solid"
+      },
+      "reputation": 60,
+      "budgetMinor": "324000000",
+      "wageLimitMinor": "8100000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 17,
+        "played": 34,
+        "won": 9,
+        "drawn": 9,
+        "lost": 16,
+        "gf": 45,
+        "ga": 62,
+        "gd": -17,
+        "points": 36
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 65
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2005-06-diyarbakirspor",
+      "realName": "Diyarbakırspor",
+      "aliasName": "Sur Yeşil-Kırmızı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#D50032",
+        "pattern": "stripes"
+      },
+      "reputation": 55,
+      "budgetMinor": "297000000",
+      "wageLimitMinor": "7425000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 18,
+        "played": 34,
+        "won": 8,
+        "drawn": 5,
+        "lost": 21,
+        "gf": 31,
+        "ga": 69,
+        "gd": -38,
+        "points": 29
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 62
+      },
+      "keyPlayers": []
+    }
+  ]
+}

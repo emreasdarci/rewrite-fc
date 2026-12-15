@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "seasons": [
+    {
+      "seasonKey": "1992-93",
+      "title": "Averaj Mucizesi ve Geri Pas Devrimi",
+      "teamCount": 16,
+      "regularRounds": 30,
+      "hasByeWeek": false,
+      "hasSuperFinal": false,
+      "relegationCount": 3,
+      "varEnabled": false,
+      "backpassRule": true,
+      "tieBreakOrder": [
+        "points",
+        "goalDiff",
+        "goalsFor",
+        "headToHead"
+      ],
+      "foreignRule": {
+        "label": "3 Yabancı",
+        "contractMax": 3,
+        "matchSquadMax": 3,
+        "onPitchMax": 3,
+        "minDomesticOnPitch": 8
+      },
+      "economyMultiplier": 15,
+      "currencyDisplay": "EUR_NORMALIZED",
+      "confidenceScore": 92
+    },
+    {
+      "seasonKey": "1995-96",
+      "title": "Trabzon'daki 2-1'lik Final ve Parreira Sistemi",
+      "teamCount": 18,
+      "regularRounds": 34,
+      "hasByeWeek": false,
+      "hasSuperFinal": false,
+      "relegationCount": 3,
+      "varEnabled": false,
+      "tieBreakOrder": [
+        "points",
+        "goalDiff",
+        "goalsFor",
+        "headToHead"
+      ],
+      "foreignRule": {
+        "label": "3+1 Yabancı",
+        "contractMax": 4,
+        "matchSquadMax": 4,
+        "onPitchMax": 3,
+        "minDomesticOnPitch": 8
+      },
+      "economyMultiplier": 20,
+      "currencyDisplay": "EUR_NORMALIZED",
+      "confidenceScore": 92
+    },
+    {
+      "seasonKey": "2005-06",
+      "title": "Denizli'de 16 Dakikalık Uzatma ve 20:45 Mucizesi",
+      "teamCount": 18,
+      "regularRounds": 34,
+      "hasByeWeek": false,
+      "hasSuperFinal": false,
+      "relegationCount": 3,
+      "varEnabled": false,
+      "tieBreakOrder": [
+        "points",
+        "headToHead",
+        "goalDiff",
+        "goalsFor"
+      ],
+      "foreignRule": {
+        "label": "6 Yabancı",
+        "contractMax": 6,
+        "matchSquadMax": 6,
+        "onPitchMax": 6,
+        "minDomesticOnPitch": 5
+      },
+      "economyMultiplier": 45,
+      "currencyDisplay": "EUR_NORMALIZED",
+      "confidenceScore": 95
+    },
+    {
+      "seasonKey": "2009-10",
+      "title": "Anadolu Devrimi — Bursaspor'un İlk Şampiyonluğu",
+      "teamCount": 18,
+      "regularRounds": 34,
+      "hasByeWeek": false,
+      "hasSuperFinal": false,
+      "relegationCount": 3,
+      "varEnabled": false,
+      "tieBreakOrder": [
+        "points",
+        "headToHead",
+        "goalDiff",
+        "goalsFor"
+      ],
+      "foreignRule": {
+        "label": "6+2 Yabancı",
+        "contractMax": 8,
+        "matchSquadMax": 8,
+        "onPitchMax": 6,
+        "minDomesticOnPitch": 5
+      },
+      "economyMultiplier": 60,
+      "currencyDisplay": "EUR_NORMALIZED",
+      "confidenceScore": 96
+    },
+    {
+      "seasonKey": "2010-11",
+      "title": "İkili Averajla 82-82 Final",
+      "teamCount": 18,
+      "regularRounds": 34,
+      "hasByeWeek": false,
+      "hasSuperFinal": false,
+      "relegationCount": 3,
+      "varEnabled": false,
+      "tieBreakOrder": [
+        "points",
+        "headToHead",
+        "goalDiff",
+        "goalsFor"
+      ],
+      "foreignRule": {
+        "label": "6+2+2 Yabancı",
+        "contractMax": 10,
+        "matchSquadMax": 8,
+        "onPitchMax": 6,
+        "minDomesticOnPitch": 5
+      },
+      "economyMultiplier": 65,
+      "currencyDisplay": "EUR_NORMALIZED",
+      "confidenceScore": 96
+    },
+    {
+      "seasonKey": "2011-12",
+      "title": "Süper Final ve Kadıköy'de 0-0'lık Kupa",
+      "teamCount": 18,
+      "regularRounds": 34,
+      "hasByeWeek": false,
+      "hasSuperFinal": true,
+      "superFinalConfig": {
+        "championshipGroupSize": 4,
+        "europeGroupSize": 4,
+        "halvePointsRoundUp": true,
+        "rounds": 6
+      },
+      "relegationCount": 3,
+      "varEnabled": false,
+      "tieBreakOrder": [
+        "points",
+        "headToHead",
+        "goalDiff",
+        "goalsFor"
+      ],
+      "foreignRule": {
+        "label": "6+2 (Sınırsız Sözleşme)",
+        "contractMax": null,
+        "matchSquadMax": 8,
+        "onPitchMax": 6,
+        "minDomesticOnPitch": 5
+      },
+      "economyMultiplier": 70,
+      "currencyDisplay": "EUR_NORMALIZED",
+      "confidenceScore": 96
+    },
+    {
+      "seasonKey": "2018-19",
+      "title": "Bursaspor'un Küme Düşüşü ve 8 Puanlı Geri Dönüş",
+      "teamCount": 18,
+      "regularRounds": 34,
+      "hasByeWeek": false,
+      "hasSuperFinal": false,
+      "relegationCount": 3,
+      "varEnabled": true,
+      "tieBreakOrder": [
+        "points",
+        "headToHead",
+        "goalDiff",
+        "goalsFor"
+      ],
+      "foreignRule": {
+        "label": "14 Yabancı (11 Sahada)",
+        "contractMax": 14,
+        "matchSquadMax": 14,
+        "onPitchMax": 11,
+        "minDomesticOnPitch": 0
+      },
+      "economyMultiplier": 85,
+      "currencyDisplay": "EUR_NORMALIZED",
+      "confidenceScore": 96
+    },
+    {
+      "seasonKey": "2019-20",
+      "title": "Pandemi Sezonu ve Başakşehir'in İlk Şampiyonluğu",
+      "teamCount": 18,
+      "regularRounds": 34,
+      "hasByeWeek": false,
+      "hasSuperFinal": false,
+      "relegationCount": 0,
+      "relegationOptionalHistorical": true,
+      "varEnabled": true,
+      "tieBreakOrder": [
+        "points",
+        "headToHead",
+        "goalDiff",
+        "goalsFor"
+      ],
+      "foreignRule": {
+        "label": "14 Yabancı (11 Sahada)",
+        "contractMax": 14,
+        "matchSquadMax": 14,
+        "onPitchMax": 11,
+        "minDomesticOnPitch": 0
+      },
+      "economyMultiplier": 85,
+      "currencyDisplay": "EUR_NORMALIZED",
+      "confidenceScore": 97
+    },
+    {
+      "seasonKey": "2020-21",
+      "title": "+1 Averajla Gelen Şampiyonluk ve 21 Takımlı Maraton",
+      "teamCount": 21,
+      "regularRounds": 42,
+      "matchesPerTeam": 40,
+      "hasByeWeek": true,
+      "hasSuperFinal": false,
+      "relegationCount": 4,
+      "varEnabled": true,
+      "tieBreakOrder": [
+        "points",
+        "headToHead",
+        "goalDiff",
+        "goalsFor"
+      ],
+      "foreignRule": {
+        "label": "14/16 Yabancı (8 Sahada)",
+        "contractMax": 14,
+        "winterWindowContractMax": 16,
+        "matchSquadMax": 14,
+        "onPitchMax": 8,
+        "minDomesticOnPitch": 3
+      },
+      "economyMultiplier": 90,
+      "currencyDisplay": "EUR_NORMALIZED",
+      "confidenceScore": 97
+    },
+    {
+      "seasonKey": "2023-24",
+      "title": "102 Puanlık Rekor ve 99 Puanlık Paradoks",
+      "teamCount": 20,
+      "regularRounds": 38,
+      "hasByeWeek": false,
+      "hasSuperFinal": false,
+      "relegationCount": 4,
+      "varEnabled": true,
+      "tieBreakOrder": [
+        "points",
+        "headToHead",
+        "goalDiff",
+        "goalsFor"
+      ],
+      "foreignRule": {
+        "label": "8+3 (14 Yabancı, 3 Yerli Zorunlu)",
+        "contractMax": 14,
+        "matchSquadMax": 14,
+        "onPitchMax": 8,
+        "minDomesticOnPitch": 3
+      },
+      "economyMultiplier": 100,
+      "currencyDisplay": "EUR_NORMALIZED",
+      "confidenceScore": 98
+    }
+  ]
+}

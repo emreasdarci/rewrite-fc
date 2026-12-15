@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "policy": "Archetype-based referee profiles. Real names are not tied to negative/corrupt attributes.",
+  "archetypes": [
+    {
+      "id": "ref-01",
+      "codeName": "Otoriter / Kartçı",
+      "accuracy": 8200,
+      "strictness": 8800,
+      "pressureResistance": 7800,
+      "varReliance": 7000,
+      "advantageFlow": 4500
+    },
+    {
+      "id": "ref-02",
+      "codeName": "Oyunu Oynatan / Toleranslı",
+      "accuracy": 8400,
+      "strictness": 4200,
+      "pressureResistance": 8200,
+      "varReliance": 6000,
+      "advantageFlow": 8800
+    },
+    {
+      "id": "ref-03",
+      "codeName": "Ev Sahibi Baskısından Etkilenen",
+      "accuracy": 7400,
+      "strictness": 6500,
+      "pressureResistance": 4200,
+      "varReliance": 8000,
+      "advantageFlow": 6000
+    },
+    {
+      "id": "ref-04",
+      "codeName": "VAR Odaklı / Temkinli",
+      "accuracy": 8000,
+      "strictness": 7000,
+      "pressureResistance": 7000,
+      "varReliance": 9200,
+      "advantageFlow": 5800
+    },
+    {
+      "id": "ref-05",
+      "codeName": "Derbi Uzmanı / Soğukkanlı",
+      "accuracy": 8900,
+      "strictness": 6800,
+      "pressureResistance": 9100,
+      "varReliance": 7500,
+      "advantageFlow": 7600
+    },
+    {
+      "id": "ref-06",
+      "codeName": "İnatçı / Kararından Dönmeyen",
+      "accuracy": 7700,
+      "strictness": 7900,
+      "pressureResistance": 8500,
+      "varReliance": 3500,
+      "advantageFlow": 5500
+    }
+  ]
+}

@@ -1,0 +1,863 @@
+{
+  "schemaVersion": 1,
+  "seasonKey": "1992-93",
+  "title": "Averaj Mucizesi ve Geri Pas Devrimi",
+  "rulesRef": "data/rules/all_seasons_rules.json#1992-93",
+  "topScorerHistorical": {
+    "name": "Tanju Çolak",
+    "club": "Fenerbahçe",
+    "goals": 27
+  },
+  "clubs": [
+    {
+      "sourceKey": "1992-93-galatasaray",
+      "realName": "Galatasaray",
+      "aliasName": "İstanbul Sarı-Kırmızı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#A90432",
+        "secondaryColor": "#FDB912",
+        "pattern": "halves"
+      },
+      "reputation": 90,
+      "budgetMinor": "162000000",
+      "wageLimitMinor": "4050000",
+      "manager": "Karl-Heinz Feldkamp",
+      "historicalBaseline": {
+        "rank": 1,
+        "played": 30,
+        "won": 20,
+        "drawn": 6,
+        "lost": 4,
+        "gf": 74,
+        "ga": 21,
+        "gd": 53,
+        "points": 66
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 86
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "1992-93-galatasaray-p01",
+          "realName": "Hayrettin Demirbaş",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": false,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-galatasaray-p02",
+          "realName": "Bülent Korkmaz",
+          "aliasName": "Oyuncu 2 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-galatasaray-p03",
+          "realName": "Falko Götz",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-galatasaray-p04",
+          "realName": "Reinhard Stumpf",
+          "aliasName": "Oyuncu 4 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 79,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-galatasaray-p05",
+          "realName": "Tugay Kerimoğlu",
+          "aliasName": "Oyuncu 5 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-galatasaray-p06",
+          "realName": "Suat Kaya",
+          "aliasName": "Oyuncu 6 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 79,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-galatasaray-p07",
+          "realName": "Arif Erdem",
+          "aliasName": "Oyuncu 7 (RW)",
+          "position": "RW",
+          "isForeign": false,
+          "overall": 79,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-galatasaray-p08",
+          "realName": "Hakan Şükür",
+          "aliasName": "Oyuncu 8 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-galatasaray-p09",
+          "realName": "Torsten Gütschow",
+          "aliasName": "Oyuncu 9 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 79,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-galatasaray-p10",
+          "realName": "Mustafa Kocabey",
+          "aliasName": "Oyuncu 10 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 76,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-galatasaray-p11",
+          "realName": "Okan Buruk",
+          "aliasName": "Oyuncu 11 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 75,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "1992-93-besiktas",
+      "realName": "Beşiktaş",
+      "aliasName": "Boğaziçi Kartalları",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#111111",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 90,
+      "budgetMinor": "162000000",
+      "wageLimitMinor": "4050000",
+      "manager": "Gordon Milne",
+      "historicalBaseline": {
+        "rank": 2,
+        "played": 30,
+        "won": 19,
+        "drawn": 9,
+        "lost": 2,
+        "gf": 68,
+        "ga": 23,
+        "gd": 45,
+        "points": 66
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 86
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "1992-93-besiktas-p01",
+          "realName": "Jaroslaw Bako",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": true,
+          "overall": 79,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-besiktas-p02",
+          "realName": "Recep Çetin",
+          "aliasName": "Oyuncu 2 (RB)",
+          "position": "RB",
+          "isForeign": false,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-besiktas-p03",
+          "realName": "Gökhan Keskin",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-besiktas-p04",
+          "realName": "Ulvi Güveneroğlu",
+          "aliasName": "Oyuncu 4 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-besiktas-p05",
+          "realName": "Ali Günçar",
+          "aliasName": "Oyuncu 5 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 77,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-besiktas-p06",
+          "realName": "Rıza Çalımbay",
+          "aliasName": "Oyuncu 6 (RM)",
+          "position": "RM",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-besiktas-p07",
+          "realName": "Mehmet Özdilek",
+          "aliasName": "Oyuncu 7 (AM)",
+          "position": "AM",
+          "isForeign": false,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-besiktas-p08",
+          "realName": "Metin Tekin",
+          "aliasName": "Oyuncu 8 (RW)",
+          "position": "RW",
+          "isForeign": false,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-besiktas-p09",
+          "realName": "Feyyaz Uçar",
+          "aliasName": "Oyuncu 9 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-besiktas-p10",
+          "realName": "Fani Madida",
+          "aliasName": "Oyuncu 10 (LW)",
+          "position": "LW",
+          "isForeign": true,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-besiktas-p11",
+          "realName": "Mitar Mrkela",
+          "aliasName": "Oyuncu 11 (AM)",
+          "position": "AM",
+          "isForeign": true,
+          "overall": 76,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "1992-93-trabzonspor",
+      "realName": "Trabzonspor",
+      "aliasName": "Karadeniz Fırtınası",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#800020",
+        "secondaryColor": "#00AEEF",
+        "pattern": "stripes"
+      },
+      "reputation": 86,
+      "budgetMinor": "154800000",
+      "wageLimitMinor": "3870000",
+      "manager": "Georges Leekens",
+      "historicalBaseline": {
+        "rank": 3,
+        "played": 30,
+        "won": 17,
+        "drawn": 9,
+        "lost": 4,
+        "gf": 57,
+        "ga": 27,
+        "gd": 30,
+        "points": 60
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 83
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "1992-93-trabzonspor-p01",
+          "realName": "Vukašin Petranović",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": true,
+          "overall": 77,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-trabzonspor-p02",
+          "realName": "Ogün Temizkanoğlu",
+          "aliasName": "Oyuncu 2 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-trabzonspor-p03",
+          "realName": "Lemi Çelik",
+          "aliasName": "Oyuncu 3 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 77,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-trabzonspor-p04",
+          "realName": "Ünal Karaman",
+          "aliasName": "Oyuncu 4 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-trabzonspor-p05",
+          "realName": "Hami Mandıralı",
+          "aliasName": "Oyuncu 5 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-trabzonspor-p06",
+          "realName": "Orhan Çıkırıkçı",
+          "aliasName": "Oyuncu 6 (LW)",
+          "position": "LW",
+          "isForeign": false,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-trabzonspor-p07",
+          "realName": "Jacek Cyzio",
+          "aliasName": "Oyuncu 7 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 78,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "1992-93-kocaelispor",
+      "realName": "Kocaelispor",
+      "aliasName": "Körfez SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 85,
+      "budgetMinor": "153000000",
+      "wageLimitMinor": "3825000",
+      "manager": "Güvenç Kurtar",
+      "historicalBaseline": {
+        "rank": 4,
+        "played": 30,
+        "won": 17,
+        "drawn": 8,
+        "lost": 5,
+        "gf": 56,
+        "ga": 30,
+        "gd": 26,
+        "points": 59
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 83
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "1992-93-kocaelispor-p01",
+          "realName": "Saffet Sancaklı",
+          "aliasName": "Oyuncu 1 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-kocaelispor-p02",
+          "realName": "Ergun Kula",
+          "aliasName": "Oyuncu 2 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 79,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "1992-93-fenerbahce",
+      "realName": "Fenerbahçe",
+      "aliasName": "Kadıköy SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFED00",
+        "secondaryColor": "#00205B",
+        "pattern": "stripes"
+      },
+      "reputation": 84,
+      "budgetMinor": "151200000",
+      "wageLimitMinor": "3780000",
+      "manager": "Jozef Vengloš",
+      "historicalBaseline": {
+        "rank": 5,
+        "played": 30,
+        "won": 18,
+        "drawn": 4,
+        "lost": 8,
+        "gf": 75,
+        "ga": 41,
+        "gd": 34,
+        "points": 58
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 82
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "1992-93-fenerbahce-p01",
+          "realName": "Engin İpekoğlu",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-fenerbahce-p02",
+          "realName": "Oğuz Çetin",
+          "aliasName": "Oyuncu 2 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-fenerbahce-p03",
+          "realName": "Aykut Kocaman",
+          "aliasName": "Oyuncu 3 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-fenerbahce-p04",
+          "realName": "Tanju Çolak",
+          "aliasName": "Oyuncu 4 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 86,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-fenerbahce-p05",
+          "realName": "Gérson Cândido de Paula",
+          "aliasName": "Oyuncu 5 (AM)",
+          "position": "AM",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1992-93-fenerbahce-p06",
+          "realName": "Džoni Novak",
+          "aliasName": "Oyuncu 6 (LM)",
+          "position": "LM",
+          "isForeign": true,
+          "overall": 78,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "1992-93-bursaspor",
+      "realName": "Bursaspor",
+      "aliasName": "Yeşil Timsahlar",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#00843D",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 73,
+      "budgetMinor": "131400000",
+      "wageLimitMinor": "3285000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 6,
+        "played": 30,
+        "won": 12,
+        "drawn": 6,
+        "lost": 12,
+        "gf": 42,
+        "ga": 42,
+        "gd": 0,
+        "points": 42
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 74
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1992-93-altay",
+      "realName": "Altay",
+      "aliasName": "İzmir Siyah-Beyaz",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#111111",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 70,
+      "budgetMinor": "126000000",
+      "wageLimitMinor": "3150000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 7,
+        "played": 30,
+        "won": 11,
+        "drawn": 4,
+        "lost": 15,
+        "gf": 34,
+        "ga": 40,
+        "gd": -6,
+        "points": 37
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 72
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1992-93-mke-ankaragucu",
+      "realName": "MKE Ankaragücü",
+      "aliasName": "Başkent Sarı-Lacivert",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#002D72",
+        "secondaryColor": "#FFD100",
+        "pattern": "stripes"
+      },
+      "reputation": 70,
+      "budgetMinor": "126000000",
+      "wageLimitMinor": "3150000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 8,
+        "played": 30,
+        "won": 11,
+        "drawn": 4,
+        "lost": 15,
+        "gf": 40,
+        "ga": 59,
+        "gd": -19,
+        "points": 37
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 72
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1992-93-sariyer",
+      "realName": "Sarıyer",
+      "aliasName": "Sarıyer SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#0033A0",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "solid"
+      },
+      "reputation": 68,
+      "budgetMinor": "122400000",
+      "wageLimitMinor": "3060000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 9,
+        "played": 30,
+        "won": 10,
+        "drawn": 5,
+        "lost": 15,
+        "gf": 39,
+        "ga": 45,
+        "gd": -6,
+        "points": 35
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 71
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1992-93-genclerbirligi",
+      "realName": "Gençlerbirliği",
+      "aliasName": "Ankara Kırmızı-Siyah",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#C8102E",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 68,
+      "budgetMinor": "122400000",
+      "wageLimitMinor": "3060000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 10,
+        "played": 30,
+        "won": 9,
+        "drawn": 8,
+        "lost": 13,
+        "gf": 41,
+        "ga": 56,
+        "gd": -15,
+        "points": 35
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 71
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1992-93-gaziantepspor",
+      "realName": "Gaziantepspor",
+      "aliasName": "Antep Şahinleri",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 68,
+      "budgetMinor": "122400000",
+      "wageLimitMinor": "3060000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 11,
+        "played": 30,
+        "won": 10,
+        "drawn": 5,
+        "lost": 15,
+        "gf": 40,
+        "ga": 56,
+        "gd": -16,
+        "points": 35
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 71
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1992-93-kayserispor",
+      "realName": "Kayserispor",
+      "aliasName": "Erciyes SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFCC00",
+        "secondaryColor": "#D50032",
+        "pattern": "stripes"
+      },
+      "reputation": 66,
+      "budgetMinor": "118800000",
+      "wageLimitMinor": "2970000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 12,
+        "played": 30,
+        "won": 7,
+        "drawn": 11,
+        "lost": 12,
+        "gf": 26,
+        "ga": 39,
+        "gd": -13,
+        "points": 32
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 70
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1992-93-karsiyaka",
+      "realName": "Karşıyaka",
+      "aliasName": "Kaf-Sin-Kaf SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#D50032",
+        "pattern": "halves"
+      },
+      "reputation": 65,
+      "budgetMinor": "117000000",
+      "wageLimitMinor": "2925000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 13,
+        "played": 30,
+        "won": 7,
+        "drawn": 9,
+        "lost": 14,
+        "gf": 36,
+        "ga": 54,
+        "gd": -18,
+        "points": 30
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 69
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1992-93-bakirkoyspor",
+      "realName": "Bakırköyspor",
+      "aliasName": "Bakırköy SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 64,
+      "budgetMinor": "115200000",
+      "wageLimitMinor": "2880000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 14,
+        "played": 30,
+        "won": 8,
+        "drawn": 5,
+        "lost": 17,
+        "gf": 36,
+        "ga": 48,
+        "gd": -12,
+        "points": 29
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 68
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1992-93-aydinspor",
+      "realName": "Aydınspor",
+      "aliasName": "Efe SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#111111",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "solid"
+      },
+      "reputation": 63,
+      "budgetMinor": "113400000",
+      "wageLimitMinor": "2835000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 15,
+        "played": 30,
+        "won": 6,
+        "drawn": 9,
+        "lost": 15,
+        "gf": 23,
+        "ga": 50,
+        "gd": -27,
+        "points": 27
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 67
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1992-93-konyaspor",
+      "realName": "Konyaspor",
+      "aliasName": "Anadolu Kartalı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 55,
+      "budgetMinor": "99000000",
+      "wageLimitMinor": "2475000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 16,
+        "played": 30,
+        "won": 2,
+        "drawn": 10,
+        "lost": 18,
+        "gf": 29,
+        "ga": 85,
+        "gd": -56,
+        "points": 16
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 62
+      },
+      "keyPlayers": []
+    }
+  ]
+}

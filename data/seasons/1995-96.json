@@ -1,0 +1,909 @@
+{
+  "schemaVersion": 1,
+  "seasonKey": "1995-96",
+  "title": "Trabzon'daki 2-1'lik Final ve Parreira Sistemi",
+  "rulesRef": "data/rules/all_seasons_rules.json#1995-96",
+  "topScorerHistorical": {
+    "name": "Şota Arveladze",
+    "club": "Trabzonspor",
+    "goals": 25
+  },
+  "clubs": [
+    {
+      "sourceKey": "1995-96-fenerbahce",
+      "realName": "Fenerbahçe",
+      "aliasName": "Kadıköy SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFED00",
+        "secondaryColor": "#00205B",
+        "pattern": "stripes"
+      },
+      "reputation": 90,
+      "budgetMinor": "216000000",
+      "wageLimitMinor": "5400000",
+      "manager": "Carlos Alberto Parreira",
+      "historicalBaseline": {
+        "rank": 1,
+        "played": 34,
+        "won": 26,
+        "drawn": 6,
+        "lost": 2,
+        "gf": 68,
+        "ga": 19,
+        "gd": 49,
+        "points": 84
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 86
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "1995-96-fenerbahce-p01",
+          "realName": "Rüştü Reçber",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": false,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-fenerbahce-p02",
+          "realName": "Uche Okechukwu",
+          "aliasName": "Oyuncu 2 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-fenerbahce-p03",
+          "realName": "Jes Högh",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-fenerbahce-p04",
+          "realName": "İlker Yağcıoğlu",
+          "aliasName": "Oyuncu 4 (RB)",
+          "position": "RB",
+          "isForeign": false,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-fenerbahce-p05",
+          "realName": "Erol Bulut",
+          "aliasName": "Oyuncu 5 (LB)",
+          "position": "LB",
+          "isForeign": false,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-fenerbahce-p06",
+          "realName": "Tayfun Korkut",
+          "aliasName": "Oyuncu 6 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-fenerbahce-p07",
+          "realName": "Oğuz Çetin",
+          "aliasName": "Oyuncu 7 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-fenerbahce-p08",
+          "realName": "Elvir Bolić",
+          "aliasName": "Oyuncu 8 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-fenerbahce-p09",
+          "realName": "Dalian Atkinson",
+          "aliasName": "Oyuncu 9 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-fenerbahce-p10",
+          "realName": "Aykut Kocaman",
+          "aliasName": "Oyuncu 10 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "1995-96-trabzonspor",
+      "realName": "Trabzonspor",
+      "aliasName": "Karadeniz Fırtınası",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#800020",
+        "secondaryColor": "#00AEEF",
+        "pattern": "stripes"
+      },
+      "reputation": 89,
+      "budgetMinor": "213600000",
+      "wageLimitMinor": "5340000",
+      "manager": "Şenol Güneş",
+      "historicalBaseline": {
+        "rank": 2,
+        "played": 34,
+        "won": 26,
+        "drawn": 4,
+        "lost": 4,
+        "gf": 79,
+        "ga": 24,
+        "gd": 55,
+        "points": 82
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 85
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "1995-96-trabzonspor-p01",
+          "realName": "Nihat Tümkaya",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": false,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-trabzonspor-p02",
+          "realName": "Ogün Temizkanoğlu",
+          "aliasName": "Oyuncu 2 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-trabzonspor-p03",
+          "realName": "Abdullah Ercan",
+          "aliasName": "Oyuncu 3 (LB)",
+          "position": "LB",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-trabzonspor-p04",
+          "realName": "Tolunay Kafkas",
+          "aliasName": "Oyuncu 4 (DM)",
+          "position": "DM",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-trabzonspor-p05",
+          "realName": "Ünal Karaman",
+          "aliasName": "Oyuncu 5 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-trabzonspor-p06",
+          "realName": "Hami Mandıralı",
+          "aliasName": "Oyuncu 6 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-trabzonspor-p07",
+          "realName": "Şota Arveladze",
+          "aliasName": "Oyuncu 7 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 86,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-trabzonspor-p08",
+          "realName": "Arçil Arveladze",
+          "aliasName": "Oyuncu 8 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-trabzonspor-p09",
+          "realName": "Fatih Tekke",
+          "aliasName": "Oyuncu 9 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 75,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "1995-96-besiktas",
+      "realName": "Beşiktaş",
+      "aliasName": "Boğaziçi Kartalları",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#111111",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 81,
+      "budgetMinor": "194400000",
+      "wageLimitMinor": "4860000",
+      "manager": "Christoph Daum",
+      "historicalBaseline": {
+        "rank": 3,
+        "played": 34,
+        "won": 22,
+        "drawn": 3,
+        "lost": 9,
+        "gf": 74,
+        "ga": 46,
+        "gd": 28,
+        "points": 69
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 80
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "1995-96-besiktas-p01",
+          "realName": "Şener Kurtulmuş",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": false,
+          "overall": 77,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-besiktas-p02",
+          "realName": "Recep Çetin",
+          "aliasName": "Oyuncu 2 (RB)",
+          "position": "RB",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-besiktas-p03",
+          "realName": "Alpay Özalan",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-besiktas-p04",
+          "realName": "Rıza Çalımbay",
+          "aliasName": "Oyuncu 4 (RM)",
+          "position": "RM",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-besiktas-p05",
+          "realName": "Mehmet Özdilek",
+          "aliasName": "Oyuncu 5 (AM)",
+          "position": "AM",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-besiktas-p06",
+          "realName": "Sergen Yalçın",
+          "aliasName": "Oyuncu 6 (AM)",
+          "position": "AM",
+          "isForeign": false,
+          "overall": 85,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-besiktas-p07",
+          "realName": "Ertuğrul Sağlam",
+          "aliasName": "Oyuncu 7 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-besiktas-p08",
+          "realName": "Stefan Kuntz",
+          "aliasName": "Oyuncu 8 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 83,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "1995-96-galatasaray",
+      "realName": "Galatasaray",
+      "aliasName": "İstanbul Sarı-Kırmızı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#A90432",
+        "secondaryColor": "#FDB912",
+        "pattern": "halves"
+      },
+      "reputation": 80,
+      "budgetMinor": "192000000",
+      "wageLimitMinor": "4800000",
+      "manager": "Graeme Souness",
+      "historicalBaseline": {
+        "rank": 4,
+        "played": 34,
+        "won": 21,
+        "drawn": 5,
+        "lost": 8,
+        "gf": 67,
+        "ga": 38,
+        "gd": 29,
+        "points": 68
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 79
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "1995-96-galatasaray-p01",
+          "realName": "Brad Friedel",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-galatasaray-p02",
+          "realName": "Bülent Korkmaz",
+          "aliasName": "Oyuncu 2 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-galatasaray-p03",
+          "realName": "Tugay Kerimoğlu",
+          "aliasName": "Oyuncu 3 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-galatasaray-p04",
+          "realName": "Suat Kaya",
+          "aliasName": "Oyuncu 4 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-galatasaray-p05",
+          "realName": "Dean Saunders",
+          "aliasName": "Oyuncu 5 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-galatasaray-p06",
+          "realName": "Hakan Şükür",
+          "aliasName": "Oyuncu 6 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 85,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "1995-96-galatasaray-p07",
+          "realName": "Arif Erdem",
+          "aliasName": "Oyuncu 7 (RW)",
+          "position": "RW",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "1995-96-kocaelispor",
+      "realName": "Kocaelispor",
+      "aliasName": "Körfez SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 75,
+      "budgetMinor": "180000000",
+      "wageLimitMinor": "4500000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 5,
+        "played": 34,
+        "won": 16,
+        "drawn": 11,
+        "lost": 7,
+        "gf": 61,
+        "ga": 43,
+        "gd": 18,
+        "points": 59
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 75
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1995-96-gaziantepspor",
+      "realName": "Gaziantepspor",
+      "aliasName": "Antep Şahinleri",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 69,
+      "budgetMinor": "165600000",
+      "wageLimitMinor": "4140000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 6,
+        "played": 34,
+        "won": 14,
+        "drawn": 7,
+        "lost": 13,
+        "gf": 42,
+        "ga": 43,
+        "gd": -1,
+        "points": 49
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 71
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1995-96-antalyaspor",
+      "realName": "Antalyaspor",
+      "aliasName": "Akdeniz Akrepleri",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 66,
+      "budgetMinor": "158400000",
+      "wageLimitMinor": "3960000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 7,
+        "played": 34,
+        "won": 13,
+        "drawn": 6,
+        "lost": 15,
+        "gf": 45,
+        "ga": 55,
+        "gd": -10,
+        "points": 45
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 70
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1995-96-samsunspor",
+      "realName": "Samsunspor",
+      "aliasName": "Karadeniz Kırmızı-Beyaz",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "solid"
+      },
+      "reputation": 65,
+      "budgetMinor": "156000000",
+      "wageLimitMinor": "3900000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 8,
+        "played": 34,
+        "won": 12,
+        "drawn": 7,
+        "lost": 15,
+        "gf": 46,
+        "ga": 46,
+        "gd": 0,
+        "points": 43
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 69
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1995-96-bursaspor",
+      "realName": "Bursaspor",
+      "aliasName": "Yeşil Timsahlar",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#00843D",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 64,
+      "budgetMinor": "153600000",
+      "wageLimitMinor": "3840000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 9,
+        "played": 34,
+        "won": 10,
+        "drawn": 11,
+        "lost": 13,
+        "gf": 56,
+        "ga": 48,
+        "gd": 8,
+        "points": 41
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 68
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1995-96-genclerbirligi",
+      "realName": "Gençlerbirliği",
+      "aliasName": "Ankara Kırmızı-Siyah",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#C8102E",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 64,
+      "budgetMinor": "153600000",
+      "wageLimitMinor": "3840000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 10,
+        "played": 34,
+        "won": 10,
+        "drawn": 11,
+        "lost": 13,
+        "gf": 41,
+        "ga": 48,
+        "gd": -7,
+        "points": 41
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 68
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1995-96-mke-ankaragucu",
+      "realName": "MKE Ankaragücü",
+      "aliasName": "Başkent Sarı-Lacivert",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#002D72",
+        "secondaryColor": "#FFD100",
+        "pattern": "stripes"
+      },
+      "reputation": 61,
+      "budgetMinor": "146400000",
+      "wageLimitMinor": "3660000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 11,
+        "played": 34,
+        "won": 10,
+        "drawn": 7,
+        "lost": 17,
+        "gf": 36,
+        "ga": 56,
+        "gd": -20,
+        "points": 37
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 66
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1995-96-altay",
+      "realName": "Altay",
+      "aliasName": "İzmir Siyah-Beyaz",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#111111",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 61,
+      "budgetMinor": "146400000",
+      "wageLimitMinor": "3660000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 12,
+        "played": 34,
+        "won": 9,
+        "drawn": 9,
+        "lost": 16,
+        "gf": 35,
+        "ga": 56,
+        "gd": -21,
+        "points": 36
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 66
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1995-96-istanbulspor",
+      "realName": "İstanbulspor",
+      "aliasName": "İstanbul Sarı-Siyah",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFD100",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 60,
+      "budgetMinor": "144000000",
+      "wageLimitMinor": "3600000",
+      "manager": "Leo Beenhakker",
+      "historicalBaseline": {
+        "rank": 13,
+        "played": 34,
+        "won": 8,
+        "drawn": 11,
+        "lost": 15,
+        "gf": 46,
+        "ga": 57,
+        "gd": -11,
+        "points": 35
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 65
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "1995-96-istanbulspor-p01",
+          "realName": "Oleg Salenko",
+          "aliasName": "Oyuncu 1 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "1995-96-vanspor",
+      "realName": "Vanspor",
+      "aliasName": "Van Kırmızı-Siyah",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#111111",
+        "pattern": "solid"
+      },
+      "reputation": 60,
+      "budgetMinor": "144000000",
+      "wageLimitMinor": "3600000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 14,
+        "played": 34,
+        "won": 8,
+        "drawn": 11,
+        "lost": 15,
+        "gf": 32,
+        "ga": 50,
+        "gd": -18,
+        "points": 35
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 65
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1995-96-denizlispor",
+      "realName": "Denizlispor",
+      "aliasName": "Horozlar SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 59,
+      "budgetMinor": "141600000",
+      "wageLimitMinor": "3540000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 15,
+        "played": 34,
+        "won": 8,
+        "drawn": 10,
+        "lost": 16,
+        "gf": 38,
+        "ga": 50,
+        "gd": -12,
+        "points": 34
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 65
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1995-96-kayserispor",
+      "realName": "Kayserispor",
+      "aliasName": "Erciyes SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFCC00",
+        "secondaryColor": "#D50032",
+        "pattern": "stripes"
+      },
+      "reputation": 58,
+      "budgetMinor": "139200000",
+      "wageLimitMinor": "3480000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 16,
+        "played": 34,
+        "won": 7,
+        "drawn": 11,
+        "lost": 16,
+        "gf": 41,
+        "ga": 61,
+        "gd": -20,
+        "points": 32
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 64
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1995-96-eskisehirspor",
+      "realName": "Eskişehirspor",
+      "aliasName": "Es-Es SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#111111",
+        "pattern": "hoops"
+      },
+      "reputation": 58,
+      "budgetMinor": "139200000",
+      "wageLimitMinor": "3480000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 17,
+        "played": 34,
+        "won": 10,
+        "drawn": 2,
+        "lost": 22,
+        "gf": 40,
+        "ga": 68,
+        "gd": -28,
+        "points": 32
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 64
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "1995-96-karsiyaka",
+      "realName": "Karşıyaka",
+      "aliasName": "Kaf-Sin-Kaf SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#D50032",
+        "pattern": "halves"
+      },
+      "reputation": 55,
+      "budgetMinor": "132000000",
+      "wageLimitMinor": "3300000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 18,
+        "played": 34,
+        "won": 7,
+        "drawn": 6,
+        "lost": 21,
+        "gf": 26,
+        "ga": 65,
+        "gd": -39,
+        "points": 27
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 62
+      },
+      "keyPlayers": []
+    }
+  ]
+}

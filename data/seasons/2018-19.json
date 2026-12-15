@@ -1,0 +1,873 @@
+{
+  "schemaVersion": 1,
+  "seasonKey": "2018-19",
+  "title": "Bursaspor'un Küme Düşüşü ve 8 Puanlı Geri Dönüş",
+  "rulesRef": "data/rules/all_seasons_rules.json#2018-19",
+  "topScorerHistorical": {
+    "name": "Mbaye Diagne",
+    "club": "Galatasaray",
+    "goals": 30
+  },
+  "clubs": [
+    {
+      "sourceKey": "2018-19-galatasaray",
+      "realName": "Galatasaray",
+      "aliasName": "İstanbul Sarı-Kırmızı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#A90432",
+        "secondaryColor": "#FDB912",
+        "pattern": "halves"
+      },
+      "reputation": 90,
+      "budgetMinor": "918000000",
+      "wageLimitMinor": "22950000",
+      "manager": "Fatih Terim",
+      "historicalBaseline": {
+        "rank": 1,
+        "played": 34,
+        "won": 20,
+        "drawn": 9,
+        "lost": 5,
+        "gf": 72,
+        "ga": 36,
+        "gd": 36,
+        "points": 69
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 86
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2018-19-galatasaray-p01",
+          "realName": "Fernando Muslera",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": true,
+          "overall": 85,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-galatasaray-p02",
+          "realName": "Mariano",
+          "aliasName": "Oyuncu 2 (RB)",
+          "position": "RB",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-galatasaray-p03",
+          "realName": "Marcão",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-galatasaray-p04",
+          "realName": "Christian Luyindama",
+          "aliasName": "Oyuncu 4 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-galatasaray-p05",
+          "realName": "Yuto Nagatomo",
+          "aliasName": "Oyuncu 5 (LB)",
+          "position": "LB",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-galatasaray-p06",
+          "realName": "Fernando Reges",
+          "aliasName": "Oyuncu 6 (DM)",
+          "position": "DM",
+          "isForeign": true,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-galatasaray-p07",
+          "realName": "Badou Ndiaye",
+          "aliasName": "Oyuncu 7 (CM)",
+          "position": "CM",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-galatasaray-p08",
+          "realName": "Younès Belhanda",
+          "aliasName": "Oyuncu 8 (AM)",
+          "position": "AM",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-galatasaray-p09",
+          "realName": "Sofiane Feghouli",
+          "aliasName": "Oyuncu 9 (RW)",
+          "position": "RW",
+          "isForeign": true,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-galatasaray-p10",
+          "realName": "Henry Onyekuru",
+          "aliasName": "Oyuncu 10 (LW)",
+          "position": "LW",
+          "isForeign": true,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-galatasaray-p11",
+          "realName": "Mbaye Diagne",
+          "aliasName": "Oyuncu 11 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 83,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2018-19-istanbul-basaksehir",
+      "realName": "İstanbul Başakşehir",
+      "aliasName": "Başakşehir FK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#F37021",
+        "secondaryColor": "#1B2A4A",
+        "pattern": "solid"
+      },
+      "reputation": 88,
+      "budgetMinor": "897600000",
+      "wageLimitMinor": "22440000",
+      "manager": "Abdullah Avcı",
+      "historicalBaseline": {
+        "rank": 2,
+        "played": 34,
+        "won": 19,
+        "drawn": 10,
+        "lost": 5,
+        "gf": 49,
+        "ga": 22,
+        "gd": 27,
+        "points": 67
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 85
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2018-19-istanbul-basaksehir-p01",
+          "realName": "Mert Günok",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-istanbul-basaksehir-p02",
+          "realName": "Júnior Caiçara",
+          "aliasName": "Oyuncu 2 (RB)",
+          "position": "RB",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-istanbul-basaksehir-p03",
+          "realName": "Alexandru Epureanu",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-istanbul-basaksehir-p04",
+          "realName": "Mahmut Tekdemir",
+          "aliasName": "Oyuncu 4 (DM)",
+          "position": "DM",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-istanbul-basaksehir-p05",
+          "realName": "Emre Belözoğlu",
+          "aliasName": "Oyuncu 5 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-istanbul-basaksehir-p06",
+          "realName": "İrfan Can Kahveci",
+          "aliasName": "Oyuncu 6 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-istanbul-basaksehir-p07",
+          "realName": "Edin Višća",
+          "aliasName": "Oyuncu 7 (RW)",
+          "position": "RW",
+          "isForeign": true,
+          "overall": 85,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-istanbul-basaksehir-p08",
+          "realName": "Robinho",
+          "aliasName": "Oyuncu 8 (LW)",
+          "position": "LW",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-istanbul-basaksehir-p09",
+          "realName": "Emmanuel Adebayor",
+          "aliasName": "Oyuncu 9 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2018-19-besiktas",
+      "realName": "Beşiktaş",
+      "aliasName": "Boğaziçi Kartalları",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#111111",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 87,
+      "budgetMinor": "887400000",
+      "wageLimitMinor": "22185000",
+      "manager": "Şenol Güneş",
+      "historicalBaseline": {
+        "rank": 3,
+        "played": 34,
+        "won": 19,
+        "drawn": 8,
+        "lost": 7,
+        "gf": 72,
+        "ga": 46,
+        "gd": 26,
+        "points": 65
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 84
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2018-19-besiktas-p01",
+          "realName": "Burak Yılmaz",
+          "aliasName": "Oyuncu 1 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 83,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2018-19-trabzonspor",
+      "realName": "Trabzonspor",
+      "aliasName": "Karadeniz Fırtınası",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#800020",
+        "secondaryColor": "#00AEEF",
+        "pattern": "stripes"
+      },
+      "reputation": 85,
+      "budgetMinor": "867000000",
+      "wageLimitMinor": "21675000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 4,
+        "played": 34,
+        "won": 18,
+        "drawn": 9,
+        "lost": 7,
+        "gf": 64,
+        "ga": 46,
+        "gd": 18,
+        "points": 63
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 83
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2018-19-yeni-malatyaspor",
+      "realName": "Yeni Malatyaspor",
+      "aliasName": "Doğu Kaplanları",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFD100",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 72,
+      "budgetMinor": "734400000",
+      "wageLimitMinor": "18360000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 5,
+        "played": 34,
+        "won": 13,
+        "drawn": 8,
+        "lost": 13,
+        "gf": 47,
+        "ga": 46,
+        "gd": 1,
+        "points": 47
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 73
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2018-19-fenerbahce",
+      "realName": "Fenerbahçe",
+      "aliasName": "Kadıköy SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFED00",
+        "secondaryColor": "#00205B",
+        "pattern": "stripes"
+      },
+      "reputation": 71,
+      "budgetMinor": "724200000",
+      "wageLimitMinor": "18105000",
+      "manager": "Ersun Yanal",
+      "historicalBaseline": {
+        "rank": 6,
+        "played": 34,
+        "won": 11,
+        "drawn": 13,
+        "lost": 10,
+        "gf": 44,
+        "ga": 44,
+        "gd": 0,
+        "points": 46
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 73
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2018-19-fenerbahce-p01",
+          "realName": "Ferdi Kadıoğlu",
+          "aliasName": "Oyuncu 1 (AM)",
+          "position": "AM",
+          "isForeign": false,
+          "overall": 75,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-fenerbahce-p02",
+          "realName": "Victor Moses",
+          "aliasName": "Oyuncu 2 (RW)",
+          "position": "RW",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-fenerbahce-p03",
+          "realName": "Serdar Aziz",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 79,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2018-19-antalyaspor",
+      "realName": "Antalyaspor",
+      "aliasName": "Akdeniz Akrepleri",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 70,
+      "budgetMinor": "714000000",
+      "wageLimitMinor": "17850000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 7,
+        "played": 34,
+        "won": 13,
+        "drawn": 6,
+        "lost": 15,
+        "gf": 39,
+        "ga": 55,
+        "gd": -16,
+        "points": 45
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 72
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2018-19-konyaspor",
+      "realName": "Konyaspor",
+      "aliasName": "Anadolu Kartalı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 69,
+      "budgetMinor": "703800000",
+      "wageLimitMinor": "17595000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 8,
+        "played": 34,
+        "won": 9,
+        "drawn": 17,
+        "lost": 8,
+        "gf": 40,
+        "ga": 38,
+        "gd": 2,
+        "points": 44
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 72
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2018-19-alanyaspor",
+      "realName": "Alanyaspor",
+      "aliasName": "Alanya Turuncu-Yeşil",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#F37021",
+        "secondaryColor": "#007A33",
+        "pattern": "solid"
+      },
+      "reputation": 69,
+      "budgetMinor": "703800000",
+      "wageLimitMinor": "17595000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 9,
+        "played": 34,
+        "won": 12,
+        "drawn": 8,
+        "lost": 14,
+        "gf": 37,
+        "ga": 43,
+        "gd": -6,
+        "points": 44
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 72
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2018-19-kayserispor",
+      "realName": "Kayserispor",
+      "aliasName": "Erciyes SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFCC00",
+        "secondaryColor": "#D50032",
+        "pattern": "stripes"
+      },
+      "reputation": 67,
+      "budgetMinor": "683400000",
+      "wageLimitMinor": "17085000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 10,
+        "played": 34,
+        "won": 10,
+        "drawn": 11,
+        "lost": 13,
+        "gf": 35,
+        "ga": 50,
+        "gd": -15,
+        "points": 41
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 70
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2018-19-caykur-rizespor",
+      "realName": "Çaykur Rizespor",
+      "aliasName": "Rize Yeşil-Mavi",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#005EB8",
+        "pattern": "stripes"
+      },
+      "reputation": 67,
+      "budgetMinor": "683400000",
+      "wageLimitMinor": "17085000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 11,
+        "played": 34,
+        "won": 9,
+        "drawn": 14,
+        "lost": 11,
+        "gf": 48,
+        "ga": 50,
+        "gd": -2,
+        "points": 41
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 70
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2018-19-sivasspor",
+      "realName": "Sivasspor",
+      "aliasName": "Yiğidolar SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 67,
+      "budgetMinor": "683400000",
+      "wageLimitMinor": "17085000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 12,
+        "played": 34,
+        "won": 10,
+        "drawn": 11,
+        "lost": 13,
+        "gf": 49,
+        "ga": 54,
+        "gd": -5,
+        "points": 41
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 70
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2018-19-mke-ankaragucu",
+      "realName": "MKE Ankaragücü",
+      "aliasName": "Başkent Sarı-Lacivert",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#002D72",
+        "secondaryColor": "#FFD100",
+        "pattern": "stripes"
+      },
+      "reputation": 66,
+      "budgetMinor": "673200000",
+      "wageLimitMinor": "16830000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 13,
+        "played": 34,
+        "won": 11,
+        "drawn": 7,
+        "lost": 16,
+        "gf": 38,
+        "ga": 53,
+        "gd": -15,
+        "points": 40
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 69
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2018-19-kasimpasa",
+      "realName": "Kasımpaşa",
+      "aliasName": "Haliç Lacivert-Beyaz",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#002F6C",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 65,
+      "budgetMinor": "663000000",
+      "wageLimitMinor": "16575000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 14,
+        "played": 34,
+        "won": 11,
+        "drawn": 6,
+        "lost": 17,
+        "gf": 53,
+        "ga": 62,
+        "gd": -9,
+        "points": 39
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 69
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2018-19-goztepe",
+      "realName": "Göztepe",
+      "aliasName": "Göztepe Sarı-Kırmızı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFD100",
+        "secondaryColor": "#D50032",
+        "pattern": "halves"
+      },
+      "reputation": 64,
+      "budgetMinor": "652800000",
+      "wageLimitMinor": "16320000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 15,
+        "played": 34,
+        "won": 11,
+        "drawn": 5,
+        "lost": 18,
+        "gf": 37,
+        "ga": 42,
+        "gd": -5,
+        "points": 38
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 68
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2018-19-bursaspor",
+      "realName": "Bursaspor",
+      "aliasName": "Yeşil Timsahlar",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#00843D",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 63,
+      "budgetMinor": "642600000",
+      "wageLimitMinor": "16065000",
+      "manager": "Samet Aybaba",
+      "historicalBaseline": {
+        "rank": 16,
+        "played": 34,
+        "won": 7,
+        "drawn": 16,
+        "lost": 11,
+        "gf": 28,
+        "ga": 37,
+        "gd": -9,
+        "points": 37
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 68
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2018-19-bursaspor-p01",
+          "realName": "Okan Kocuk",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": false,
+          "overall": 75,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-bursaspor-p02",
+          "realName": "Santiago Vergini",
+          "aliasName": "Oyuncu 2 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 75,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-bursaspor-p03",
+          "realName": "Ertuğrul Ersoy",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 75,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-bursaspor-p04",
+          "realName": "William Troost-Ekong",
+          "aliasName": "Oyuncu 4 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 77,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-bursaspor-p05",
+          "realName": "Henri Saivet",
+          "aliasName": "Oyuncu 5 (CM)",
+          "position": "CM",
+          "isForeign": true,
+          "overall": 76,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-bursaspor-p06",
+          "realName": "Yusuf Erdoğan",
+          "aliasName": "Oyuncu 6 (LW)",
+          "position": "LW",
+          "isForeign": false,
+          "overall": 75,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2018-19-bursaspor-p07",
+          "realName": "Umut Nayir",
+          "aliasName": "Oyuncu 7 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 75,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2018-19-bb-erzurumspor",
+      "realName": "BB Erzurumspor",
+      "aliasName": "Dadaşlar SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#005EB8",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "solid"
+      },
+      "reputation": 62,
+      "budgetMinor": "632400000",
+      "wageLimitMinor": "15810000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 17,
+        "played": 34,
+        "won": 8,
+        "drawn": 11,
+        "lost": 15,
+        "gf": 36,
+        "ga": 43,
+        "gd": -7,
+        "points": 35
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 67
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2018-19-akhisar-belediyespor",
+      "realName": "Akhisar Belediyespor",
+      "aliasName": "Akigolar SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 55,
+      "budgetMinor": "561000000",
+      "wageLimitMinor": "14025000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 18,
+        "played": 34,
+        "won": 6,
+        "drawn": 9,
+        "lost": 19,
+        "gf": 33,
+        "ga": 54,
+        "gd": -21,
+        "points": 27
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 62
+      },
+      "keyPlayers": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+apps/server/.env
+apps/mobile/.env
+
+# Build outputs
+dist/
+build/
+.expo/
+.turbo/
+coverage/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.log

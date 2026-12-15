@@ -1,0 +1,1008 @@
+{
+  "schemaVersion": 1,
+  "seasonKey": "2009-10",
+  "title": "Anadolu Devrimi — Bursaspor'un İlk Şampiyonluğu",
+  "rulesRef": "data/rules/all_seasons_rules.json#2009-10",
+  "topScorerHistorical": {
+    "name": "Ariza Makukula",
+    "club": "Kayserispor",
+    "goals": 21
+  },
+  "clubs": [
+    {
+      "sourceKey": "2009-10-bursaspor",
+      "realName": "Bursaspor",
+      "aliasName": "Yeşil Timsahlar",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#00843D",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 90,
+      "budgetMinor": "648000000",
+      "wageLimitMinor": "16200000",
+      "manager": "Ertuğrul Sağlam",
+      "historicalBaseline": {
+        "rank": 1,
+        "played": 34,
+        "won": 23,
+        "drawn": 6,
+        "lost": 5,
+        "gf": 65,
+        "ga": 26,
+        "gd": 39,
+        "points": 75
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 86
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2009-10-bursaspor-p01",
+          "realName": "Dimitar Ivankov",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-bursaspor-p02",
+          "realName": "Ömer Erdoğan",
+          "aliasName": "Oyuncu 2 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-bursaspor-p03",
+          "realName": "İbrahim Öztürk",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-bursaspor-p04",
+          "realName": "Tomáš Zápotočný",
+          "aliasName": "Oyuncu 4 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-bursaspor-p05",
+          "realName": "Ali Tandoğan",
+          "aliasName": "Oyuncu 5 (RB)",
+          "position": "RB",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-bursaspor-p06",
+          "realName": "Mustafa Keçeli",
+          "aliasName": "Oyuncu 6 (LB)",
+          "position": "LB",
+          "isForeign": false,
+          "overall": 77,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-bursaspor-p07",
+          "realName": "Hüseyin Çimşir",
+          "aliasName": "Oyuncu 7 (DM)",
+          "position": "DM",
+          "isForeign": false,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-bursaspor-p08",
+          "realName": "Ivan Ergić",
+          "aliasName": "Oyuncu 8 (CM)",
+          "position": "CM",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-bursaspor-p09",
+          "realName": "Ozan İpek",
+          "aliasName": "Oyuncu 9 (LW)",
+          "position": "LW",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-bursaspor-p10",
+          "realName": "Volkan Şen",
+          "aliasName": "Oyuncu 10 (RW)",
+          "position": "RW",
+          "isForeign": false,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-bursaspor-p11",
+          "realName": "Pablo Batalla",
+          "aliasName": "Oyuncu 11 (AM)",
+          "position": "AM",
+          "isForeign": true,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-bursaspor-p12",
+          "realName": "Turgay Bahadır",
+          "aliasName": "Oyuncu 12 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-bursaspor-p13",
+          "realName": "Sercan Yıldırım",
+          "aliasName": "Oyuncu 13 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2009-10-fenerbahce",
+      "realName": "Fenerbahçe",
+      "aliasName": "Kadıköy SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFED00",
+        "secondaryColor": "#00205B",
+        "pattern": "stripes"
+      },
+      "reputation": 90,
+      "budgetMinor": "648000000",
+      "wageLimitMinor": "16200000",
+      "manager": "Christoph Daum",
+      "historicalBaseline": {
+        "rank": 2,
+        "played": 34,
+        "won": 23,
+        "drawn": 5,
+        "lost": 6,
+        "gf": 61,
+        "ga": 28,
+        "gd": 33,
+        "points": 74
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 86
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2009-10-fenerbahce-p01",
+          "realName": "Volkan Demirel",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": false,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-fenerbahce-p02",
+          "realName": "Gökhan Gönül",
+          "aliasName": "Oyuncu 2 (RB)",
+          "position": "RB",
+          "isForeign": false,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-fenerbahce-p03",
+          "realName": "Diego Lugano",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-fenerbahce-p04",
+          "realName": "Fábio Bilica",
+          "aliasName": "Oyuncu 4 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 79,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-fenerbahce-p05",
+          "realName": "André Santos",
+          "aliasName": "Oyuncu 5 (LB)",
+          "position": "LB",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-fenerbahce-p06",
+          "realName": "Emre Belözoğlu",
+          "aliasName": "Oyuncu 6 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-fenerbahce-p07",
+          "realName": "Cristian Baroni",
+          "aliasName": "Oyuncu 7 (DM)",
+          "position": "DM",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-fenerbahce-p08",
+          "realName": "Mehmet Topuz",
+          "aliasName": "Oyuncu 8 (RM)",
+          "position": "RM",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-fenerbahce-p09",
+          "realName": "Alex de Souza",
+          "aliasName": "Oyuncu 9 (AM)",
+          "position": "AM",
+          "isForeign": true,
+          "overall": 87,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-fenerbahce-p10",
+          "realName": "Daniel Güiza",
+          "aliasName": "Oyuncu 10 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2009-10-galatasaray",
+      "realName": "Galatasaray",
+      "aliasName": "İstanbul Sarı-Kırmızı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#A90432",
+        "secondaryColor": "#FDB912",
+        "pattern": "halves"
+      },
+      "reputation": 85,
+      "budgetMinor": "612000000",
+      "wageLimitMinor": "15300000",
+      "manager": "Frank Rijkaard",
+      "historicalBaseline": {
+        "rank": 3,
+        "played": 34,
+        "won": 19,
+        "drawn": 7,
+        "lost": 8,
+        "gf": 61,
+        "ga": 35,
+        "gd": 26,
+        "points": 64
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 82
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2009-10-galatasaray-p01",
+          "realName": "Leo Franco",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": true,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-galatasaray-p02",
+          "realName": "Sabri Sarıoğlu",
+          "aliasName": "Oyuncu 2 (RB)",
+          "position": "RB",
+          "isForeign": false,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-galatasaray-p03",
+          "realName": "Servet Çetin",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-galatasaray-p04",
+          "realName": "Lucas Neill",
+          "aliasName": "Oyuncu 4 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-galatasaray-p05",
+          "realName": "Hakan Balta",
+          "aliasName": "Oyuncu 5 (LB)",
+          "position": "LB",
+          "isForeign": false,
+          "overall": 79,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-galatasaray-p06",
+          "realName": "Mehmet Topal",
+          "aliasName": "Oyuncu 6 (DM)",
+          "position": "DM",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-galatasaray-p07",
+          "realName": "Elano",
+          "aliasName": "Oyuncu 7 (CM)",
+          "position": "CM",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-galatasaray-p08",
+          "realName": "Arda Turan",
+          "aliasName": "Oyuncu 8 (LW)",
+          "position": "LW",
+          "isForeign": false,
+          "overall": 85,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-galatasaray-p09",
+          "realName": "Harry Kewell",
+          "aliasName": "Oyuncu 9 (LW)",
+          "position": "LW",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-galatasaray-p10",
+          "realName": "Milan Baroš",
+          "aliasName": "Oyuncu 10 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-galatasaray-p11",
+          "realName": "Abdul Kader Keïta",
+          "aliasName": "Oyuncu 11 (RW)",
+          "position": "RW",
+          "isForeign": true,
+          "overall": 83,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2009-10-besiktas",
+      "realName": "Beşiktaş",
+      "aliasName": "Boğaziçi Kartalları",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#111111",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 85,
+      "budgetMinor": "612000000",
+      "wageLimitMinor": "15300000",
+      "manager": "Mustafa Denizli",
+      "historicalBaseline": {
+        "rank": 4,
+        "played": 34,
+        "won": 18,
+        "drawn": 10,
+        "lost": 6,
+        "gf": 47,
+        "ga": 25,
+        "gd": 22,
+        "points": 64
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 82
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2009-10-besiktas-p01",
+          "realName": "Rüştü Reçber",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-besiktas-p02",
+          "realName": "İbrahim Toraman",
+          "aliasName": "Oyuncu 2 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-besiktas-p03",
+          "realName": "Matteo Ferrari",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-besiktas-p04",
+          "realName": "Tomáš Sivok",
+          "aliasName": "Oyuncu 4 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-besiktas-p05",
+          "realName": "İbrahim Üzülmez",
+          "aliasName": "Oyuncu 5 (LB)",
+          "position": "LB",
+          "isForeign": false,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-besiktas-p06",
+          "realName": "Fabian Ernst",
+          "aliasName": "Oyuncu 6 (DM)",
+          "position": "DM",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-besiktas-p07",
+          "realName": "Michael Fink",
+          "aliasName": "Oyuncu 7 (CM)",
+          "position": "CM",
+          "isForeign": true,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-besiktas-p08",
+          "realName": "Rodrigo Tabata",
+          "aliasName": "Oyuncu 8 (AM)",
+          "position": "AM",
+          "isForeign": true,
+          "overall": 79,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-besiktas-p09",
+          "realName": "Rodrigo Tello",
+          "aliasName": "Oyuncu 9 (LW)",
+          "position": "LW",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-besiktas-p10",
+          "realName": "Nihat Kahveci",
+          "aliasName": "Oyuncu 10 (ST)",
+          "position": "ST",
+          "isForeign": false,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2009-10-besiktas-p11",
+          "realName": "Bobô",
+          "aliasName": "Oyuncu 11 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2009-10-trabzonspor",
+      "realName": "Trabzonspor",
+      "aliasName": "Karadeniz Fırtınası",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#800020",
+        "secondaryColor": "#00AEEF",
+        "pattern": "stripes"
+      },
+      "reputation": 82,
+      "budgetMinor": "590400000",
+      "wageLimitMinor": "14760000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 5,
+        "played": 34,
+        "won": 16,
+        "drawn": 9,
+        "lost": 9,
+        "gf": 53,
+        "ga": 32,
+        "gd": 21,
+        "points": 57
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 80
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2009-10-istanbul-bb",
+      "realName": "İstanbul BB",
+      "aliasName": "İstanbul Büyükşehir",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#F37021",
+        "secondaryColor": "#1B2A4A",
+        "pattern": "solid"
+      },
+      "reputation": 81,
+      "budgetMinor": "583200000",
+      "wageLimitMinor": "14580000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 6,
+        "played": 34,
+        "won": 16,
+        "drawn": 8,
+        "lost": 10,
+        "gf": 47,
+        "ga": 44,
+        "gd": 3,
+        "points": 56
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 80
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2009-10-eskisehirspor",
+      "realName": "Eskişehirspor",
+      "aliasName": "Es-Es SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#111111",
+        "pattern": "hoops"
+      },
+      "reputation": 81,
+      "budgetMinor": "583200000",
+      "wageLimitMinor": "14580000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 7,
+        "played": 34,
+        "won": 15,
+        "drawn": 10,
+        "lost": 9,
+        "gf": 44,
+        "ga": 34,
+        "gd": 10,
+        "points": 55
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 80
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2009-10-kayserispor",
+      "realName": "Kayserispor",
+      "aliasName": "Erciyes SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFCC00",
+        "secondaryColor": "#D50032",
+        "pattern": "stripes"
+      },
+      "reputation": 79,
+      "budgetMinor": "568800000",
+      "wageLimitMinor": "14220000",
+      "manager": "Tolunay Kafkas",
+      "historicalBaseline": {
+        "rank": 8,
+        "played": 34,
+        "won": 14,
+        "drawn": 9,
+        "lost": 11,
+        "gf": 45,
+        "ga": 37,
+        "gd": 8,
+        "points": 51
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 78
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2009-10-kayserispor-p01",
+          "realName": "Ariza Makukula",
+          "aliasName": "Oyuncu 1 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2009-10-antalyaspor",
+      "realName": "Antalyaspor",
+      "aliasName": "Akdeniz Akrepleri",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 78,
+      "budgetMinor": "561600000",
+      "wageLimitMinor": "14040000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 9,
+        "played": 34,
+        "won": 14,
+        "drawn": 7,
+        "lost": 13,
+        "gf": 49,
+        "ga": 38,
+        "gd": 11,
+        "points": 49
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 78
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2009-10-genclerbirligi",
+      "realName": "Gençlerbirliği",
+      "aliasName": "Ankara Kırmızı-Siyah",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#C8102E",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 77,
+      "budgetMinor": "554400000",
+      "wageLimitMinor": "13860000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 10,
+        "played": 34,
+        "won": 12,
+        "drawn": 11,
+        "lost": 11,
+        "gf": 38,
+        "ga": 35,
+        "gd": 3,
+        "points": 47
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 77
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2009-10-kasimpasa",
+      "realName": "Kasımpaşa",
+      "aliasName": "Haliç Lacivert-Beyaz",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#002F6C",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 74,
+      "budgetMinor": "532800000",
+      "wageLimitMinor": "13320000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 11,
+        "played": 34,
+        "won": 10,
+        "drawn": 11,
+        "lost": 13,
+        "gf": 50,
+        "ga": 53,
+        "gd": -3,
+        "points": 41
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 75
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2009-10-mke-ankaragucu",
+      "realName": "MKE Ankaragücü",
+      "aliasName": "Başkent Sarı-Lacivert",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#002D72",
+        "secondaryColor": "#FFD100",
+        "pattern": "stripes"
+      },
+      "reputation": 74,
+      "budgetMinor": "532800000",
+      "wageLimitMinor": "13320000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 12,
+        "played": 34,
+        "won": 9,
+        "drawn": 14,
+        "lost": 11,
+        "gf": 39,
+        "ga": 40,
+        "gd": -1,
+        "points": 41
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 75
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2009-10-gaziantepspor",
+      "realName": "Gaziantepspor",
+      "aliasName": "Antep Şahinleri",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 74,
+      "budgetMinor": "532800000",
+      "wageLimitMinor": "13320000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 13,
+        "played": 34,
+        "won": 9,
+        "drawn": 13,
+        "lost": 12,
+        "gf": 38,
+        "ga": 39,
+        "gd": -1,
+        "points": 40
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 75
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2009-10-manisaspor",
+      "realName": "Manisaspor",
+      "aliasName": "Tarzanlar SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "solid"
+      },
+      "reputation": 72,
+      "budgetMinor": "518400000",
+      "wageLimitMinor": "12960000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 14,
+        "played": 34,
+        "won": 8,
+        "drawn": 13,
+        "lost": 13,
+        "gf": 27,
+        "ga": 34,
+        "gd": -7,
+        "points": 37
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 74
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2009-10-sivasspor",
+      "realName": "Sivasspor",
+      "aliasName": "Yiğidolar SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 71,
+      "budgetMinor": "511200000",
+      "wageLimitMinor": "12780000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 15,
+        "played": 34,
+        "won": 8,
+        "drawn": 10,
+        "lost": 16,
+        "gf": 42,
+        "ga": 59,
+        "gd": -17,
+        "points": 34
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 73
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2009-10-diyarbakirspor",
+      "realName": "Diyarbakırspor",
+      "aliasName": "Sur Yeşil-Kırmızı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#D50032",
+        "pattern": "stripes"
+      },
+      "reputation": 68,
+      "budgetMinor": "489600000",
+      "wageLimitMinor": "12240000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 16,
+        "played": 34,
+        "won": 6,
+        "drawn": 9,
+        "lost": 19,
+        "gf": 28,
+        "ga": 54,
+        "gd": -26,
+        "points": 27
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 71
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2009-10-denizlispor",
+      "realName": "Denizlispor",
+      "aliasName": "Horozlar SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 67,
+      "budgetMinor": "482400000",
+      "wageLimitMinor": "12060000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 17,
+        "played": 34,
+        "won": 6,
+        "drawn": 8,
+        "lost": 20,
+        "gf": 30,
+        "ga": 49,
+        "gd": -19,
+        "points": 26
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 70
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2009-10-ankaraspor",
+      "realName": "Ankaraspor",
+      "aliasName": "Ankara Mavi-Beyaz",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#005EB8",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "solid"
+      },
+      "reputation": 55,
+      "budgetMinor": "396000000",
+      "wageLimitMinor": "9900000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 18,
+        "played": 34,
+        "won": 0,
+        "drawn": 0,
+        "lost": 34,
+        "gf": 0,
+        "ga": 102,
+        "gd": -102,
+        "points": 0
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 62
+      },
+      "keyPlayers": []
+    }
+  ]
+}

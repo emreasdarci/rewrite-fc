@@ -1,0 +1,927 @@
+{
+  "schemaVersion": 1,
+  "seasonKey": "2023-24",
+  "title": "102 Puanlık Rekor ve 99 Puanlık Paradoks",
+  "rulesRef": "data/rules/all_seasons_rules.json#2023-24",
+  "topScorerHistorical": {
+    "name": "Mauro Icardi",
+    "club": "Galatasaray",
+    "goals": 25
+  },
+  "clubs": [
+    {
+      "sourceKey": "2023-24-galatasaray",
+      "realName": "Galatasaray",
+      "aliasName": "İstanbul Sarı-Kırmızı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#A90432",
+        "secondaryColor": "#FDB912",
+        "pattern": "halves"
+      },
+      "reputation": 90,
+      "budgetMinor": "1080000000",
+      "wageLimitMinor": "27000000",
+      "manager": "Okan Buruk",
+      "historicalBaseline": {
+        "rank": 1,
+        "played": 38,
+        "won": 33,
+        "drawn": 3,
+        "lost": 2,
+        "gf": 92,
+        "ga": 26,
+        "gd": 66,
+        "points": 102
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 86
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2023-24-galatasaray-p01",
+          "realName": "Fernando Muslera",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": true,
+          "overall": 85,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-galatasaray-p02",
+          "realName": "Sacha Boey",
+          "aliasName": "Oyuncu 2 (RB)",
+          "position": "RB",
+          "isForeign": true,
+          "overall": 85,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-galatasaray-p03",
+          "realName": "Davinson Sánchez",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 85,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-galatasaray-p04",
+          "realName": "Abdülkerim Bardakcı",
+          "aliasName": "Oyuncu 4 (CB)",
+          "position": "CB",
+          "isForeign": false,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-galatasaray-p05",
+          "realName": "Derrick Köhn",
+          "aliasName": "Oyuncu 5 (LB)",
+          "position": "LB",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-galatasaray-p06",
+          "realName": "Lucas Torreira",
+          "aliasName": "Oyuncu 6 (DM)",
+          "position": "DM",
+          "isForeign": true,
+          "overall": 86,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-galatasaray-p07",
+          "realName": "Kerem Demirbay",
+          "aliasName": "Oyuncu 7 (CM)",
+          "position": "CM",
+          "isForeign": false,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-galatasaray-p08",
+          "realName": "Dries Mertens",
+          "aliasName": "Oyuncu 8 (AM)",
+          "position": "AM",
+          "isForeign": true,
+          "overall": 85,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-galatasaray-p09",
+          "realName": "Barış Alper Yılmaz",
+          "aliasName": "Oyuncu 9 (RW)",
+          "position": "RW",
+          "isForeign": false,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-galatasaray-p10",
+          "realName": "Kerem Aktürkoğlu",
+          "aliasName": "Oyuncu 10 (LW)",
+          "position": "LW",
+          "isForeign": false,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-galatasaray-p11",
+          "realName": "Wilfried Zaha",
+          "aliasName": "Oyuncu 11 (LW)",
+          "position": "LW",
+          "isForeign": true,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-galatasaray-p12",
+          "realName": "Mauro Icardi",
+          "aliasName": "Oyuncu 12 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 88,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2023-24-fenerbahce",
+      "realName": "Fenerbahçe",
+      "aliasName": "Kadıköy SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFED00",
+        "secondaryColor": "#00205B",
+        "pattern": "stripes"
+      },
+      "reputation": 89,
+      "budgetMinor": "1068000000",
+      "wageLimitMinor": "26700000",
+      "manager": "İsmail Kartal",
+      "historicalBaseline": {
+        "rank": 2,
+        "played": 38,
+        "won": 31,
+        "drawn": 6,
+        "lost": 1,
+        "gf": 99,
+        "ga": 31,
+        "gd": 68,
+        "points": 99
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 85
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2023-24-fenerbahce-p01",
+          "realName": "Dominik Livaković",
+          "aliasName": "Oyuncu 1 (GK)",
+          "position": "GK",
+          "isForeign": true,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-fenerbahce-p02",
+          "realName": "Bright Osayi-Samuel",
+          "aliasName": "Oyuncu 2 (RB)",
+          "position": "RB",
+          "isForeign": true,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-fenerbahce-p03",
+          "realName": "Rodrigo Becão",
+          "aliasName": "Oyuncu 3 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 83,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-fenerbahce-p04",
+          "realName": "Alexander Djiku",
+          "aliasName": "Oyuncu 4 (CB)",
+          "position": "CB",
+          "isForeign": true,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-fenerbahce-p05",
+          "realName": "Ferdi Kadıoğlu",
+          "aliasName": "Oyuncu 5 (LB)",
+          "position": "LB",
+          "isForeign": false,
+          "overall": 86,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-fenerbahce-p06",
+          "realName": "İsmail Yüksek",
+          "aliasName": "Oyuncu 6 (DM)",
+          "position": "DM",
+          "isForeign": false,
+          "overall": 82,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-fenerbahce-p07",
+          "realName": "Fred",
+          "aliasName": "Oyuncu 7 (CM)",
+          "position": "CM",
+          "isForeign": true,
+          "overall": 86,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-fenerbahce-p08",
+          "realName": "Sebastian Szymański",
+          "aliasName": "Oyuncu 8 (AM)",
+          "position": "AM",
+          "isForeign": true,
+          "overall": 85,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-fenerbahce-p09",
+          "realName": "İrfan Can Kahveci",
+          "aliasName": "Oyuncu 9 (RW)",
+          "position": "RW",
+          "isForeign": false,
+          "overall": 84,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-fenerbahce-p10",
+          "realName": "Dušan Tadić",
+          "aliasName": "Oyuncu 10 (LW)",
+          "position": "LW",
+          "isForeign": true,
+          "overall": 86,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-fenerbahce-p11",
+          "realName": "Edin Džeko",
+          "aliasName": "Oyuncu 11 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 86,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2023-24-trabzonspor",
+      "realName": "Trabzonspor",
+      "aliasName": "Karadeniz Fırtınası",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#800020",
+        "secondaryColor": "#00AEEF",
+        "pattern": "stripes"
+      },
+      "reputation": 76,
+      "budgetMinor": "912000000",
+      "wageLimitMinor": "22800000",
+      "manager": "Abdullah Avcı",
+      "historicalBaseline": {
+        "rank": 3,
+        "played": 38,
+        "won": 21,
+        "drawn": 4,
+        "lost": 13,
+        "gf": 69,
+        "ga": 50,
+        "gd": 19,
+        "points": 67
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 76
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2023-24-trabzonspor-p01",
+          "realName": "Batista Mendy",
+          "aliasName": "Oyuncu 1 (DM)",
+          "position": "DM",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-trabzonspor-p02",
+          "realName": "Nicolas Pépé",
+          "aliasName": "Oyuncu 2 (RW)",
+          "position": "RW",
+          "isForeign": true,
+          "overall": 81,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-trabzonspor-p03",
+          "realName": "Paul Onuachu",
+          "aliasName": "Oyuncu 3 (ST)",
+          "position": "ST",
+          "isForeign": true,
+          "overall": 83,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2023-24-istanbul-basaksehir",
+      "realName": "İstanbul Başakşehir",
+      "aliasName": "Başakşehir FK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#F37021",
+        "secondaryColor": "#1B2A4A",
+        "pattern": "solid"
+      },
+      "reputation": 73,
+      "budgetMinor": "876000000",
+      "wageLimitMinor": "21900000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 4,
+        "played": 38,
+        "won": 18,
+        "drawn": 7,
+        "lost": 13,
+        "gf": 57,
+        "ga": 43,
+        "gd": 14,
+        "points": 61
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 75
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2023-24-kasimpasa",
+      "realName": "Kasımpaşa",
+      "aliasName": "Haliç Lacivert-Beyaz",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#002F6C",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 71,
+      "budgetMinor": "852000000",
+      "wageLimitMinor": "21300000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 5,
+        "played": 38,
+        "won": 16,
+        "drawn": 8,
+        "lost": 14,
+        "gf": 62,
+        "ga": 65,
+        "gd": -3,
+        "points": 56
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 73
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2023-24-besiktas",
+      "realName": "Beşiktaş",
+      "aliasName": "Boğaziçi Kartalları",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#111111",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 71,
+      "budgetMinor": "852000000",
+      "wageLimitMinor": "21300000",
+      "manager": "Fernando Santos",
+      "historicalBaseline": {
+        "rank": 6,
+        "played": 38,
+        "won": 16,
+        "drawn": 8,
+        "lost": 14,
+        "gf": 52,
+        "ga": 47,
+        "gd": 5,
+        "points": 56
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 73
+      },
+      "keyPlayers": [
+        {
+          "sourceKey": "2023-24-besiktas-p01",
+          "realName": "Milot Rashica",
+          "aliasName": "Oyuncu 1 (RW)",
+          "position": "RW",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-besiktas-p02",
+          "realName": "Bakhtiyor Zaynutdinov",
+          "aliasName": "Oyuncu 2 (CM)",
+          "position": "CM",
+          "isForeign": true,
+          "overall": 78,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-besiktas-p03",
+          "realName": "Ernest Muçi",
+          "aliasName": "Oyuncu 3 (AM)",
+          "position": "AM",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        },
+        {
+          "sourceKey": "2023-24-besiktas-p04",
+          "realName": "Al-Musrati",
+          "aliasName": "Oyuncu 4 (DM)",
+          "position": "DM",
+          "isForeign": true,
+          "overall": 80,
+          "verifiedCore": true
+        }
+      ]
+    },
+    {
+      "sourceKey": "2023-24-sivasspor",
+      "realName": "Sivasspor",
+      "aliasName": "Yiğidolar SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 70,
+      "budgetMinor": "840000000",
+      "wageLimitMinor": "21000000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 7,
+        "played": 38,
+        "won": 14,
+        "drawn": 12,
+        "lost": 12,
+        "gf": 47,
+        "ga": 54,
+        "gd": -7,
+        "points": 54
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 73
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2023-24-alanyaspor",
+      "realName": "Alanyaspor",
+      "aliasName": "Alanya Turuncu-Yeşil",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#F37021",
+        "secondaryColor": "#007A33",
+        "pattern": "solid"
+      },
+      "reputation": 70,
+      "budgetMinor": "840000000",
+      "wageLimitMinor": "21000000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 8,
+        "played": 38,
+        "won": 12,
+        "drawn": 16,
+        "lost": 10,
+        "gf": 53,
+        "ga": 50,
+        "gd": 3,
+        "points": 52
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 72
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2023-24-caykur-rizespor",
+      "realName": "Çaykur Rizespor",
+      "aliasName": "Rize Yeşil-Mavi",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#005EB8",
+        "pattern": "stripes"
+      },
+      "reputation": 69,
+      "budgetMinor": "828000000",
+      "wageLimitMinor": "20700000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 9,
+        "played": 38,
+        "won": 14,
+        "drawn": 8,
+        "lost": 16,
+        "gf": 48,
+        "ga": 58,
+        "gd": -10,
+        "points": 50
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 71
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2023-24-antalyaspor",
+      "realName": "Antalyaspor",
+      "aliasName": "Akdeniz Akrepleri",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 68,
+      "budgetMinor": "816000000",
+      "wageLimitMinor": "20400000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 10,
+        "played": 38,
+        "won": 12,
+        "drawn": 13,
+        "lost": 13,
+        "gf": 44,
+        "ga": 49,
+        "gd": -5,
+        "points": 49
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 71
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2023-24-gaziantep-fk",
+      "realName": "Gaziantep FK",
+      "aliasName": "Gaziantep Kırmızı-Siyah",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 66,
+      "budgetMinor": "792000000",
+      "wageLimitMinor": "19800000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 11,
+        "played": 38,
+        "won": 12,
+        "drawn": 8,
+        "lost": 18,
+        "gf": 50,
+        "ga": 57,
+        "gd": -7,
+        "points": 44
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 70
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2023-24-adana-demirspor",
+      "realName": "Adana Demirspor",
+      "aliasName": "Mavi Şimşekler",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#005EB8",
+        "secondaryColor": "#1B2A4A",
+        "pattern": "stripes"
+      },
+      "reputation": 66,
+      "budgetMinor": "792000000",
+      "wageLimitMinor": "19800000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 12,
+        "played": 38,
+        "won": 10,
+        "drawn": 14,
+        "lost": 14,
+        "gf": 54,
+        "ga": 61,
+        "gd": -7,
+        "points": 44
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 70
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2023-24-samsunspor",
+      "realName": "Samsunspor",
+      "aliasName": "Karadeniz Kırmızı-Beyaz",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "solid"
+      },
+      "reputation": 66,
+      "budgetMinor": "792000000",
+      "wageLimitMinor": "19800000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 13,
+        "played": 38,
+        "won": 11,
+        "drawn": 10,
+        "lost": 17,
+        "gf": 42,
+        "ga": 52,
+        "gd": -10,
+        "points": 43
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 70
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2023-24-kayserispor",
+      "realName": "Kayserispor",
+      "aliasName": "Erciyes SK",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFCC00",
+        "secondaryColor": "#D50032",
+        "pattern": "stripes"
+      },
+      "reputation": 66,
+      "budgetMinor": "792000000",
+      "wageLimitMinor": "19800000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 14,
+        "played": 38,
+        "won": 11,
+        "drawn": 12,
+        "lost": 15,
+        "gf": 44,
+        "ga": 57,
+        "gd": -13,
+        "points": 42
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 69
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2023-24-hatayspor",
+      "realName": "Hatayspor",
+      "aliasName": "Antakya Bordo-Beyaz",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#800020",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "solid"
+      },
+      "reputation": 65,
+      "budgetMinor": "780000000",
+      "wageLimitMinor": "19500000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 15,
+        "played": 38,
+        "won": 9,
+        "drawn": 14,
+        "lost": 15,
+        "gf": 45,
+        "ga": 52,
+        "gd": -7,
+        "points": 41
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 69
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2023-24-konyaspor",
+      "realName": "Konyaspor",
+      "aliasName": "Anadolu Kartalı",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#007A33",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "stripes"
+      },
+      "reputation": 65,
+      "budgetMinor": "780000000",
+      "wageLimitMinor": "19500000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 16,
+        "played": 38,
+        "won": 9,
+        "drawn": 14,
+        "lost": 15,
+        "gf": 40,
+        "ga": 53,
+        "gd": -13,
+        "points": 41
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 69
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2023-24-mke-ankaragucu",
+      "realName": "MKE Ankaragücü",
+      "aliasName": "Başkent Sarı-Lacivert",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#002D72",
+        "secondaryColor": "#FFD100",
+        "pattern": "stripes"
+      },
+      "reputation": 65,
+      "budgetMinor": "780000000",
+      "wageLimitMinor": "19500000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 17,
+        "played": 38,
+        "won": 8,
+        "drawn": 16,
+        "lost": 14,
+        "gf": 46,
+        "ga": 52,
+        "gd": -6,
+        "points": 40
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 69
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2023-24-fatih-karagumruk",
+      "realName": "Fatih Karagümrük",
+      "aliasName": "Karagümrük Kırmızı-Siyah",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 65,
+      "budgetMinor": "780000000",
+      "wageLimitMinor": "19500000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 18,
+        "played": 38,
+        "won": 10,
+        "drawn": 10,
+        "lost": 18,
+        "gf": 49,
+        "ga": 52,
+        "gd": -3,
+        "points": 40
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 69
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2023-24-pendikspor",
+      "realName": "Pendikspor",
+      "aliasName": "Pendik Kırmızı-Beyaz",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#D50032",
+        "secondaryColor": "#FFFFFF",
+        "pattern": "solid"
+      },
+      "reputation": 64,
+      "budgetMinor": "768000000",
+      "wageLimitMinor": "19200000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 19,
+        "played": 38,
+        "won": 9,
+        "drawn": 10,
+        "lost": 19,
+        "gf": 42,
+        "ga": 73,
+        "gd": -31,
+        "points": 37
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 68
+      },
+      "keyPlayers": []
+    },
+    {
+      "sourceKey": "2023-24-istanbulspor",
+      "realName": "İstanbulspor",
+      "aliasName": "İstanbul Sarı-Siyah",
+      "visuals": {
+        "badgeType": "color_shield_only",
+        "primaryColor": "#FFD100",
+        "secondaryColor": "#111111",
+        "pattern": "stripes"
+      },
+      "reputation": 55,
+      "budgetMinor": "660000000",
+      "wageLimitMinor": "16500000",
+      "manager": "Dönem Teknik Direktörü",
+      "historicalBaseline": {
+        "rank": 20,
+        "played": 38,
+        "won": 4,
+        "drawn": 7,
+        "lost": 27,
+        "gf": 27,
+        "ga": 80,
+        "gd": -53,
+        "points": 16
+      },
+      "squadGenerationPolicy": {
+        "targetSquadSize": 25,
+        "autoFillMissingSlots": true,
+        "calibratedTeamStrength": 62
+      },
+      "keyPlayers": []
+    }
+  ]
+}
