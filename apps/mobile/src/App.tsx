@@ -1,4 +1,6 @@
+import React from 'react';
 import { SUPPORTED_SEASON_KEYS } from '@rewrite-fc/engine';
+import { Match3DSpikeScreen } from './screens/Match3DSpikeScreen';
 
 export interface MobileAppBootstrap {
   appName: string;
@@ -12,4 +14,8 @@ export function getMobileAppBootstrap(): MobileAppBootstrap {
     bundleId: 'com.rewritefc.app',
     supportedSeasonsCount: SUPPORTED_SEASON_KEYS.length,
   };
+}
+
+export default function App(): React.JSX.Element {
+  return <Match3DSpikeScreen />;
 }
