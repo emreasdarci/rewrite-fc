@@ -132,3 +132,23 @@ export {
   type ScoutReportInput,
   type ScoutReport,
 } from './economy/scout.js';
+
+export {
+  DEFAULT_LIVE_PACING_SECONDS,
+  WsSubscribeMessageSchema,
+  WsCommandMessageSchema,
+  WsClientMessageSchema,
+  canFinalizeWithFence,
+  type WsClientMessage,
+  type WsSnapshotMessage,
+  type WsEventMessage,
+  type WsAckMessage,
+  type WsServerMessage,
+} from './multiplayer/protocol.js';
+
+export {
+  PRESS_CONFERENCE_TEMPLATES,
+  QUICK_REACTIONS,
+  type PressConferenceTemplate,
+  type QuickReaction,
+} from './multiplayer/social.js';

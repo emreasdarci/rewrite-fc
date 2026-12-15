@@ -1,9 +1,13 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import { ALL_SEASONS_RULES } from '@rewrite-fc/engine';
 import { loadServerEnv, type ServerEnv } from './config.js';
+import { registerMultiplayerRoutes } from './routes/multiplayer.js';
+import { registerSocialRoutes } from './routes/social.js';
 import { registerClubOpsRoutes } from './routes/transfers.js';
 import { registerUniverseRoutes } from './routes/universes.js';
+import { ExpoPushService } from './services/pushService.js';
 import { InMemoryUniverseStore } from './store/universeStore.js';
+import { MatchWsGateway, registerWsHttpFallbackRoute } from './ws/matchGateway.js';
 
 export function buildServer(
   env: ServerEnv = loadServerEnv(),
@@ -36,8 +40,14 @@ export function buildServer(
     })),
   }));
 
+  const pushService = new ExpoPushService();
+  const wsGateway = new MatchWsGateway(store);
+
   registerUniverseRoutes(app, store, env);
   registerClubOpsRoutes(app, store);
+  registerMultiplayerRoutes(app, pushService);
+  registerSocialRoutes(app, pushService);
+  registerWsHttpFallbackRoute(app, wsGateway);
 
   return app;
 }
