@@ -152,3 +152,20 @@ export {
   type PressConferenceTemplate,
   type QuickReaction,
 } from './multiplayer/social.js';
+
+export {
+  getAvailableEuropeanTiers,
+  generateMidweekEuropeanFixtures,
+  applyMidweekFatigue,
+  type EuropeanCompetitionTier,
+  type EuropeanFixture,
+  type EuropeanCalendarResult,
+} from './competitions/europeanCups.js';
+
+export {
+  runSeasonRollover,
+  type RolloverPlayerInput,
+  type RolloverPlayerOutput,
+  type SeasonRolloverInput,
+  type SeasonRolloverResult,
+} from './rollover/seasonRollover.js';

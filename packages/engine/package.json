@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "calibrate": "tsx scripts/calibrate10k.ts",
     "build": "tsc --noEmit"
   },
   "dependencies": {

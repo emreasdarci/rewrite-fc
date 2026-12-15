@@ -2,6 +2,7 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import { ALL_SEASONS_RULES } from '@rewrite-fc/engine';
 import { loadServerEnv, type ServerEnv } from './config.js';
 import { registerMultiplayerRoutes } from './routes/multiplayer.js';
+import { registerRolloverRoutes } from './routes/rollover.js';
 import { registerSocialRoutes } from './routes/social.js';
 import { registerClubOpsRoutes } from './routes/transfers.js';
 import { registerUniverseRoutes } from './routes/universes.js';
@@ -47,6 +48,7 @@ export function buildServer(
   registerClubOpsRoutes(app, store);
   registerMultiplayerRoutes(app, pushService);
   registerSocialRoutes(app, pushService);
+  registerRolloverRoutes(app, store);
   registerWsHttpFallbackRoute(app, wsGateway);
 
   return app;

@@ -117,15 +117,17 @@ function computeTeamRatings(team: RuntimeTeam): {
   const widthBonus = Math.floor((team.tactics.width - 5000) / 16);
   const pressBonus = Math.floor((team.tactics.press - 5000) / 14);
   const lineBonus = Math.floor((team.tactics.defensiveLine - 5000) / 18);
+  const homeAttackBonus = team.side === 'home' ? 280 : 0;
+  const homeMidBonus = team.side === 'home' ? 180 : 0;
 
   return {
     attack: clampInt(
-      avgAtk + MENTALITY_ATTACK_MOD[team.tactics.mentality] + tempoBonus + widthBonus - redCardPenalty,
+      avgAtk + MENTALITY_ATTACK_MOD[team.tactics.mentality] + tempoBonus + widthBonus + homeAttackBonus - redCardPenalty,
       2500,
       12000,
     ),
     midfield: clampInt(
-      avgMid + pressBonus - redCardPenalty,
+      avgMid + pressBonus + homeMidBonus - redCardPenalty,
       2500,
       12000,
     ),
