@@ -111,3 +111,24 @@ export type {
   MatchSimulationStats,
   MatchSimulationResult,
 } from './match/types.js';
+
+export {
+  validateBalancedLedger,
+  assertBalancedLedger,
+  buildTransferLedgerEntries,
+  sortLockUuids,
+  type LedgerEntryInput,
+  type BalancedLedgerValidation,
+} from './economy/ledger.js';
+
+export {
+  getWeeklyTrainingEffect,
+  type TrainingFocus,
+  type TrainingScheduleEffect,
+} from './economy/training.js';
+
+export {
+  generateScoutReport,
+  type ScoutReportInput,
+  type ScoutReport,
+} from './economy/scout.js';

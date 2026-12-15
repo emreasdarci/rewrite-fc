@@ -1,6 +1,7 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import { ALL_SEASONS_RULES } from '@rewrite-fc/engine';
 import { loadServerEnv, type ServerEnv } from './config.js';
+import { registerClubOpsRoutes } from './routes/transfers.js';
 import { registerUniverseRoutes } from './routes/universes.js';
 import { InMemoryUniverseStore } from './store/universeStore.js';
 
@@ -36,6 +37,7 @@ export function buildServer(
   }));
 
   registerUniverseRoutes(app, store, env);
+  registerClubOpsRoutes(app, store);
 
   return app;
 }
