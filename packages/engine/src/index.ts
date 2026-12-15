@@ -80,3 +80,34 @@ export {
   type CompletedMatchResult,
   type StandingRow,
 } from './standings/standings.js';
+
+export { sha256Hex, computeMatchHashChain } from './match/sha256.js';
+
+export {
+  RefereeArchetypeSchema,
+  RefereeArchetypesFileSchema,
+  REFEREE_ARCHETYPES_FILE,
+  REFEREE_ARCHETYPES,
+  getRefereeArchetype,
+  type RefereeArchetype,
+} from './match/referees.js';
+
+export {
+  simulateMatch,
+} from './match/engine.js';
+
+export type {
+  MatchSide,
+  MatchEventType,
+  Mentality,
+  TeamTactics,
+  PlayerRoleGroup,
+  MatchPlayerInput,
+  MatchTeamInput,
+  MatchCommand,
+  PitchPoint,
+  MatchEvent,
+  MatchSimulationInput,
+  MatchSimulationStats,
+  MatchSimulationResult,
+} from './match/types.js';
