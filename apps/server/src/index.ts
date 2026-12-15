@@ -1,8 +1,13 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import { ALL_SEASONS_RULES } from '@rewrite-fc/engine';
 import { loadServerEnv, type ServerEnv } from './config.js';
+import { registerUniverseRoutes } from './routes/universes.js';
+import { InMemoryUniverseStore } from './store/universeStore.js';
 
-export function buildServer(env: ServerEnv = loadServerEnv()): FastifyInstance {
+export function buildServer(
+  env: ServerEnv = loadServerEnv(),
+  store: InMemoryUniverseStore = new InMemoryUniverseStore(),
+): FastifyInstance {
   const app = Fastify({
     logger: env.NODE_ENV !== 'test',
   });
@@ -29,6 +34,8 @@ export function buildServer(env: ServerEnv = loadServerEnv()): FastifyInstance {
       foreignRuleLabel: s.foreignRule.label,
     })),
   }));
+
+  registerUniverseRoutes(app, store, env);
 
   return app;
 }

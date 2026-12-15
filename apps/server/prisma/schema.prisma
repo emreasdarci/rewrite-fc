@@ -8,13 +8,263 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
+model AppUser {
+  id          String     @id @default(uuid()) @db.Uuid
+  email       String     @unique
+  displayName String     @map("display_name")
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+  universes   Universe[] @relation("UniverseOwner")
+  clubs       Club[]     @relation("ClubManagerUser")
+
+  @@map("app_user")
+}
+
 model Universe {
-  id           String   @id @default(uuid()) @db.Uuid
-  name         String
-  seasonKey    String   @map("season_key")
-  currentRound Int      @default(1) @map("current_round")
-  createdAt    DateTime @default(now()) @map("created_at")
+  id              String          @id @default(uuid()) @db.Uuid
+  name            String
+  seasonKey       String          @map("season_key")
+  ownerUserId     String          @map("owner_user_id") @db.Uuid
+  currentRound    Int             @default(1) @map("current_round")
+  seed            Int
+  version         Int             @default(1)
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+
+  owner           AppUser         @relation("UniverseOwner", fields: [ownerUserId], references: [id])
+  clubs           Club[]
+  players         Player[]
+  contracts       Contract[]
+  fixtures        Fixture[]
+  lineups         Lineup[]
+  matchEvents     MatchEvent[]
+  transferOffers  TransferOffer[]
+  reservations    Reservation[]
+  ledgerTxs       LedgerTx[]
+  ledgerEntries   LedgerEntry[]
+  clubCashes      ClubCash[]
+
+  @@index([ownerUserId])
+  @@map("universe")
+}
+
+model Club {
+  id                String          @id @default(uuid()) @db.Uuid
+  universeId        String          @map("universe_id") @db.Uuid
+  sourceKey         String          @map("source_key")
+  realName          String          @map("real_name")
+  aliasName         String          @map("alias_name")
+  primaryColor      String          @map("primary_color")
+  secondaryColor    String          @map("secondary_color")
+  badgePattern      String          @map("badge_pattern")
+  reputation        Int
+  budgetMinor       BigInt          @map("budget_minor")
+  wageLimitMinor    BigInt          @map("wage_limit_minor")
+  managerUserId     String?         @map("manager_user_id") @db.Uuid
+  version           Int             @default(1)
+
+  universe          Universe        @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  managerUser       AppUser?        @relation("ClubManagerUser", fields: [managerUserId], references: [id])
+  players           Player[]
+  contracts         Contract[]
+  homeFixtures      Fixture[]       @relation("HomeClub")
+  awayFixtures      Fixture[]       @relation("AwayClub")
+  lineups           Lineup[]
+  sentOffers        TransferOffer[] @relation("BuyerClub")
+  receivedOffers    TransferOffer[] @relation("SellerClub")
+  reservations      Reservation[]
+  cash              ClubCash?
+
+  @@unique([universeId, sourceKey])
+  @@index([universeId])
+  @@map("club")
+}
+
+model Player {
+  id             String          @id @default(uuid()) @db.Uuid
+  universeId     String          @map("universe_id") @db.Uuid
+  clubId         String          @map("club_id") @db.Uuid
+  sourceKey      String          @map("source_key")
+  realName       String          @map("real_name")
+  aliasName      String          @map("alias_name")
+  position       String
+  isForeign      Boolean         @map("is_foreign")
+  overall        Int
+  potential      Int
+  stamina        Int             @default(10000)
+  verifiedCore   Boolean         @default(false) @map("verified_core")
+
+  universe       Universe        @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  club           Club            @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  contracts      Contract[]
+  transferOffers TransferOffer[]
+
+  @@unique([universeId, sourceKey])
+  @@index([universeId, clubId])
+  @@map("player")
+}
+
+model Contract {
+  id                 String   @id @default(uuid()) @db.Uuid
+  universeId         String   @map("universe_id") @db.Uuid
+  clubId             String   @map("club_id") @db.Uuid
+  playerId           String   @map("player_id") @db.Uuid
+  weeklyWageMinor    BigInt   @map("weekly_wage_minor")
+  releaseClauseMinor BigInt?  @map("release_clause_minor")
+  expiresSeason      Int      @map("expires_season")
+  isActive           Boolean  @default(true) @map("is_active")
+
+  universe           Universe @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  club               Club     @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  player             Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([universeId, clubId])
+  @@map("contract")
+}
+
+model Fixture {
+  id          String       @id @default(uuid()) @db.Uuid
+  universeId  String       @map("universe_id") @db.Uuid
+  roundNumber Int          @map("round_number")
+  homeClubId  String       @map("home_club_id") @db.Uuid
+  awayClubId  String       @map("away_club_id") @db.Uuid
+  status      String       @default("SCHEDULED")
+  homeGoals   Int?         @map("home_goals")
+  awayGoals   Int?         @map("away_goals")
+  seed        Int
+  hashChain   String?      @map("hash_chain")
+  playedAt    DateTime?    @map("played_at")
+
+  universe    Universe     @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  homeClub    Club         @relation("HomeClub", fields: [homeClubId], references: [id], onDelete: Cascade)
+  awayClub    Club         @relation("AwayClub", fields: [awayClubId], references: [id], onDelete: Cascade)
+  lineups     Lineup[]
+  events      MatchEvent[]
+
+  @@index([universeId, roundNumber])
+  @@map("fixture")
+}
+
+model Lineup {
+  id               String   @id @default(uuid()) @db.Uuid
+  universeId       String   @map("universe_id") @db.Uuid
+  fixtureId        String   @map("fixture_id") @db.Uuid
+  clubId           String   @map("club_id") @db.Uuid
+  startingPlayerIds String[] @map("starting_player_ids")
+  benchPlayerIds   String[] @map("bench_player_ids")
+  tacticsJson      Json     @map("tactics_json")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  universe         Universe @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  fixture          Fixture  @relation(fields: [fixtureId], references: [id], onDelete: Cascade)
+  club             Club     @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@unique([fixtureId, clubId])
+  @@index([universeId])
+  @@map("lineup")
+}
+
+model MatchEvent {
+  id            String   @id @default(uuid()) @db.Uuid
+  universeId    String   @map("universe_id") @db.Uuid
+  fixtureId     String   @map("fixture_id") @db.Uuid
+  seq           Int
+  step          Int
+  minute        Int
+  type          String
+  side          String
+  actorPlayerId String?  @map("actor_player_id")
+  targetPlayerId String? @map("target_player_id")
+  zone          Int
+  pitchX        Int      @map("pitch_x")
+  pitchY        Int      @map("pitch_y")
+  payloadJson   Json?    @map("payload_json")
+
+  universe      Universe @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  fixture       Fixture  @relation(fields: [fixtureId], references: [id], onDelete: Cascade)
+
+  @@unique([fixtureId, seq])
+  @@index([universeId, fixtureId])
+  @@map("match_event")
+}
+
+model TransferOffer {
+  id             String   @id @default(uuid()) @db.Uuid
+  universeId     String   @map("universe_id") @db.Uuid
+  buyerClubId    String   @map("buyer_club_id") @db.Uuid
+  sellerClubId   String   @map("seller_club_id") @db.Uuid
+  playerId       String   @map("player_id") @db.Uuid
+  feeMinor       BigInt   @map("fee_minor")
+  status         String   @default("PENDING")
+  idempotencyKey String   @map("idempotency_key")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  universe       Universe @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  buyerClub      Club     @relation("BuyerClub", fields: [buyerClubId], references: [id], onDelete: Cascade)
+  sellerClub     Club     @relation("SellerClub", fields: [sellerClubId], references: [id], onDelete: Cascade)
+  player         Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([universeId, idempotencyKey])
+  @@index([universeId])
+  @@map("transfer_offer")
+}
+
+model Reservation {
+  id             String   @id @default(uuid()) @db.Uuid
+  universeId     String   @map("universe_id") @db.Uuid
+  clubId         String   @map("club_id") @db.Uuid
+  amountMinor    BigInt   @map("amount_minor")
+  reason         String
+  status         String   @default("HELD")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  universe       Universe @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  club           Club     @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@index([universeId, clubId])
+  @@map("reservation")
+}
+
+model LedgerTx {
+  id             String        @id @default(uuid()) @db.Uuid
+  universeId     String        @map("universe_id") @db.Uuid
+  idempotencyKey String        @map("idempotency_key")
+  txType         String        @map("tx_type")
+  createdAt      DateTime      @default(now()) @map("created_at")
+
+  universe       Universe      @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  entries        LedgerEntry[]
+
+  @@unique([universeId, idempotencyKey])
+  @@index([universeId])
+  @@map("ledger_tx")
+}
+
+model LedgerEntry {
+  id          String   @id @default(uuid()) @db.Uuid
+  universeId  String   @map("universe_id") @db.Uuid
+  txId        String   @map("tx_id") @db.Uuid
+  accountCode String   @map("account_code")
+  amountMinor BigInt   @map("amount_minor")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  universe    Universe @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  tx          LedgerTx @relation(fields: [txId], references: [id], onDelete: Cascade)
+
+  @@index([universeId, txId])
+  @@map("ledger_entry")
+}
+
+model ClubCash {
+  clubId       String   @id @map("club_id") @db.Uuid
+  universeId   String   @map("universe_id") @db.Uuid
+  balanceMinor BigInt   @map("balance_minor")
+  version      Int      @default(1)
   updatedAt    DateTime @updatedAt @map("updated_at")
 
-  @@map("universes")
+  universe     Universe @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  club         Club     @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@index([universeId])
+  @@map("club_cash")
 }
