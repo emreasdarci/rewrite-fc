@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  Image,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -11,6 +12,7 @@ import {
   selectInternationalCallUps,
   type PreMatchTrainingFocus,
 } from '@rewrite-fc/engine';
+import { APP_LOGO } from '../assets/visualPack';
 import { ClubShield } from '../components/ClubShield';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
@@ -92,9 +94,12 @@ export function HubScreen({
     >
       {/* Top Broadcast Header */}
       <View style={styles.header}>
-        <View>
-          <Text style={styles.brandText}>REWRITE FC</Text>
-          <Text style={styles.clubSubtitle}>{homeClub.realName}</Text>
+        <View style={styles.brandRow}>
+          <Image source={APP_LOGO} style={styles.miniLogo} resizeMode="cover" />
+          <View>
+            <Text style={styles.brandText}>REWRITE FC</Text>
+            <Text style={styles.clubSubtitle}>{homeClub.realName}</Text>
+          </View>
         </View>
         <View style={styles.seasonPill}>
           <View style={styles.liveDot} />
@@ -284,6 +289,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+  },
+  brandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  miniLogo: {
+    width: 36,
+    height: 36,
+    borderRadius: 9,
+    borderWidth: 1,
+    borderColor: 'rgba(245, 158, 11, 0.55)',
   },
   brandText: {
     color: TOKENS.colors.emeraldSoft,

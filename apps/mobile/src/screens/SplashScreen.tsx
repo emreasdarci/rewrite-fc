@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
-import { CompetitionEmblem } from '../components/CompetitionEmblem';
+import { Animated, Easing, Image, StyleSheet, Text, View } from 'react-native';
+import { APP_LOGO } from '../assets/visualPack';
 import { TOKENS } from '../theme/tokens';
 
 export interface SplashScreenProps {
@@ -8,39 +8,85 @@ export interface SplashScreenProps {
 }
 
 export function SplashScreen({ onFinish }: SplashScreenProps): React.JSX.Element {
-  const fade = useRef(new Animated.Value(0)).current;
-  const scale = useRef(new Animated.Value(0.86)).current;
-  const sweepX = useRef(new Animated.Value(-260)).current;
+  const logoOpacity = useRef(new Animated.Value(0)).current;
+  const logoScale = useRef(new Animated.Value(0.72)).current;
+  const ringScale = useRef(new Animated.Value(0.85)).current;
+  const ringOpacity = useRef(new Animated.Value(0.15)).current;
+  const sweepX = useRef(new Animated.Value(-280)).current;
+  const textY = useRef(new Animated.Value(18)).current;
+  const textOpacity = useRef(new Animated.Value(0)).current;
+  const exitOpacity = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
-    Animated.parallel([
-      Animated.timing(fade, {
-        toValue: 1,
-        duration: 700,
-        easing: Easing.out(Easing.cubic),
+    Animated.sequence([
+      Animated.parallel([
+        Animated.timing(logoOpacity, {
+          toValue: 1,
+          duration: 620,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+        Animated.spring(logoScale, {
+          toValue: 1,
+          friction: 6,
+          tension: 48,
+          useNativeDriver: true,
+        }),
+        Animated.timing(ringScale, {
+          toValue: 1.14,
+          duration: 900,
+          easing: Easing.out(Easing.quad),
+          useNativeDriver: true,
+        }),
+        Animated.timing(ringOpacity, {
+          toValue: 0.75,
+          duration: 700,
+          useNativeDriver: true,
+        }),
+        Animated.timing(sweepX, {
+          toValue: 280,
+          duration: 1350,
+          easing: Easing.inOut(Easing.quad),
+          useNativeDriver: true,
+        }),
+        Animated.timing(textOpacity, {
+          toValue: 1,
+          duration: 600,
+          delay: 320,
+          useNativeDriver: true,
+        }),
+        Animated.timing(textY, {
+          toValue: 0,
+          duration: 600,
+          delay: 320,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+      ]),
+      Animated.delay(550),
+      Animated.timing(exitOpacity, {
+        toValue: 0,
+        duration: 280,
         useNativeDriver: true,
       }),
-      Animated.spring(scale, {
-        toValue: 1,
-        friction: 7,
-        tension: 45,
-        useNativeDriver: true,
-      }),
-      Animated.timing(sweepX, {
-        toValue: 260,
-        duration: 1400,
-        easing: Easing.inOut(Easing.quad),
-        useNativeDriver: true,
-      }),
-    ]).start();
-
-    const timer = setTimeout(onFinish, 1650);
-    return () => clearTimeout(timer);
-  }, [fade, onFinish, scale, sweepX]);
+    ]).start(() => {
+      onFinish();
+    });
+  }, [
+    exitOpacity,
+    logoOpacity,
+    logoScale,
+    onFinish,
+    ringOpacity,
+    ringScale,
+    sweepX,
+    textOpacity,
+    textY,
+  ]);
 
   return (
-    <View style={styles.root}>
-      {/* Subtle stadium floodlight sweep */}
+    <Animated.View style={[styles.root, { opacity: exitOpacity }]}>
+      {/* Stadium floodlight sweep beam */}
       <Animated.View
         style={[
           styles.floodlightBeam,
@@ -48,19 +94,36 @@ export function SplashScreen({ onFinish }: SplashScreenProps): React.JSX.Element
         ]}
       />
 
-      <Animated.View
-        style={[
-          styles.centerBox,
-          { opacity: fade, transform: [{ scale }] },
-        ]}
-      >
-        <View style={styles.glowRing}>
-          <CompetitionEmblem tier="LEAGUE" size={76} />
-        </View>
-        <Text style={styles.wordmark}>REWRITE FC</Text>
-        <Text style={styles.tagline}>TARİHİ YENİDEN YAZ</Text>
-      </Animated.View>
-    </View>
+      <View style={styles.centerBox}>
+        {/* Pulsing emerald/gold glow halo behind logo */}
+        <Animated.View
+          style={[
+            styles.glowHalo,
+            { opacity: ringOpacity, transform: [{ scale: ringScale }] },
+          ]}
+        />
+
+        {/* Animated Rewrite FC Official Logo */}
+        <Animated.View
+          style={[
+            styles.logoFrame,
+            { opacity: logoOpacity, transform: [{ scale: logoScale }] },
+          ]}
+        >
+          <Image source={APP_LOGO} style={styles.logoImage} resizeMode="cover" />
+        </Animated.View>
+
+        <Animated.View
+          style={[
+            styles.textBox,
+            { opacity: textOpacity, transform: [{ translateY: textY }] },
+          ]}
+        >
+          <Text style={styles.wordmark}>REWRITE FC</Text>
+          <Text style={styles.tagline}>FUTBOL TARİHİNİ YENİDEN YAZ</Text>
+        </Animated.View>
+      </View>
+    </Animated.View>
   );
 }
 
@@ -74,34 +137,52 @@ const styles = StyleSheet.create({
   },
   floodlightBeam: {
     position: 'absolute',
-    width: 140,
-    height: '160%',
-    backgroundColor: 'rgba(16, 185, 129, 0.08)',
+    width: 150,
+    height: '170%',
+    backgroundColor: 'rgba(16, 185, 129, 0.10)',
   },
   centerBox: {
     alignItems: 'center',
-    gap: 14,
-  },
-  glowRing: {
-    width: 112,
-    height: 112,
-    borderRadius: 56,
-    backgroundColor: TOKENS.colors.emeraldBg,
-    borderWidth: 2,
-    borderColor: TOKENS.colors.emerald,
-    alignItems: 'center',
     justifyContent: 'center',
+    gap: 20,
+  },
+  glowHalo: {
+    position: 'absolute',
+    top: -12,
+    width: 224,
+    height: 224,
+    borderRadius: 56,
+    backgroundColor: 'rgba(16, 185, 129, 0.16)',
+    borderWidth: 1.5,
+    borderColor: 'rgba(245, 158, 11, 0.45)',
+  },
+  logoFrame: {
+    width: 200,
+    height: 200,
+    borderRadius: 42,
+    overflow: 'hidden',
+    borderWidth: 2,
+    borderColor: 'rgba(245, 158, 11, 0.7)',
+    backgroundColor: TOKENS.colors.card,
+  },
+  logoImage: {
+    width: '100%',
+    height: '100%',
+  },
+  textBox: {
+    alignItems: 'center',
+    gap: 6,
   },
   wordmark: {
     color: TOKENS.colors.textPrimary,
-    fontSize: 30,
+    fontSize: 28,
     fontWeight: '900',
-    letterSpacing: 3.2,
+    letterSpacing: 3.4,
   },
   tagline: {
     color: TOKENS.colors.emeraldSoft,
     fontSize: 12,
     fontWeight: '800',
-    letterSpacing: 2.2,
+    letterSpacing: 2,
   },
 });

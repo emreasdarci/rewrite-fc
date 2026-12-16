@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -10,7 +11,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { CompetitionEmblem } from '../components/CompetitionEmblem';
+import { APP_LOGO } from '../assets/visualPack';
 import { saveAuthToken } from '../services/tokenStore';
 import { TOKENS } from '../theme/tokens';
 
@@ -112,9 +113,9 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps): React.JSX.Elem
       >
         <ScrollView contentContainerStyle={styles.container}>
           <View style={styles.brandHeader}>
-            <CompetitionEmblem tier="LEAGUE" size={56} />
+            <Image source={APP_LOGO} style={styles.brandLogo} resizeMode="cover" />
             <Text style={styles.brandTitle}>REWRITE FC</Text>
-            <Text style={styles.brandSub}>Süper Lig Tarihi Menajerlik Simülasyonu</Text>
+            <Text style={styles.brandSub}>Futbol Tarihini Yeniden Yaz</Text>
           </View>
 
           {/* Mode Switcher */}
@@ -248,6 +249,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     marginBottom: 8,
+  },
+  brandLogo: {
+    width: 84,
+    height: 84,
+    borderRadius: 20,
+    borderWidth: 1.5,
+    borderColor: 'rgba(245, 158, 11, 0.65)',
   },
   brandTitle: {
     color: TOKENS.colors.textPrimary,

@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 import type { ImageSourcePropType } from 'react-native';
 
+export const APP_LOGO: ImageSourcePropType = require('../../assets/rewrite-fc-logo.jpg') as ImageSourcePropType;
+
 export interface ClubVisualAssets {
   logo: ImageSourcePropType;
   kitHome: ImageSourcePropType;

@@ -6,12 +6,22 @@
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
+    "icon": "./assets/rewrite-fc-logo.jpg",
+    "splash": {
+      "image": "./assets/rewrite-fc-logo.jpg",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B1120"
+    },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.rewritefc.app"
     },
     "android": {
-      "package": "com.rewritefc.app"
+      "package": "com.rewritefc.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/rewrite-fc-logo.jpg",
+        "backgroundColor": "#0B1120"
+      }
     },
     "extra": {
       "displayNameMode": "real"
