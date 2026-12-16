@@ -20,6 +20,16 @@ import { MatchWsGateway, registerWsHttpFallbackRoute } from './ws/matchGateway.j
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_DIST_DIR = path.resolve(__dirname, '../../mobile/dist');
+const SERVER_BOOT_ID = String(Date.now());
+
+function getCurrentBuildVersion(): string {
+  const gitCommit = process.env.RENDER_GIT_COMMIT ?? process.env.BUILD_VERSION;
+  const indexPath = path.join(WEB_DIST_DIR, 'index.html');
+  const distStamp = fs.existsSync(indexPath)
+    ? String(Math.floor(fs.statSync(indexPath).mtimeMs))
+    : SERVER_BOOT_ID;
+  return gitCommit ? `${gitCommit.slice(0, 12)}-${distStamp}` : `dev-${distStamp}`;
+}
 
 const MIME_TYPES: Readonly<Record<string, string>> = {
   '.html': 'text/html; charset=utf-8',
@@ -48,12 +58,21 @@ export function buildServer(
   app.get('/health', async () => ({
     status: 'ok',
     service: '@rewrite-fc/server',
+    version: getCurrentBuildVersion(),
     displayNameMode: env.DISPLAY_NAME_MODE,
     seasonsLoaded: ALL_SEASONS_RULES.seasons.length,
     redisConfigured: Boolean(env.REDIS_URL),
     databaseConfigured: Boolean(env.DATABASE_URL),
     webBundleAvailable: fs.existsSync(path.join(WEB_DIST_DIR, 'index.html')),
   }));
+
+  app.get('/v1/version', async (_req, reply) => {
+    reply.header('Cache-Control', 'no-store, no-cache, must-revalidate');
+    return {
+      version: getCurrentBuildVersion(),
+      service: '@rewrite-fc/server',
+    };
+  });
 
   app.get('/v1/seasons', async () => ({
     schemaVersion: ALL_SEASONS_RULES.schemaVersion,
@@ -117,6 +136,9 @@ export function buildServer(
 
     const ext = path.extname(fileToServe).toLowerCase();
     const contentType = MIME_TYPES[ext] ?? 'application/octet-stream';
+    if (ext === '.html') {
+      reply.header('Cache-Control', 'no-store, no-cache, must-revalidate');
+    }
     const data = fs.readFileSync(fileToServe);
     return reply.type(contentType).send(data);
   });

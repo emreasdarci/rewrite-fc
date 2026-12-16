@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  Platform,
   Pressable,
   SafeAreaView,
   StatusBar,
@@ -73,12 +74,96 @@ export default function App(): React.JSX.Element {
   const [inviteCode, setInviteCode] = useState<string>('RF0001');
   const [activeTab, setActiveTab] = useState<TabKey>('merkez');
   const [inLiveMatch, setInLiveMatch] = useState<boolean>(false);
+  const [updatingNotice, setUpdatingNotice] = useState<boolean>(false);
+  const loadedVersionRef = useRef<string | null>(null);
 
   useEffect(() => {
     void loadAuthToken().then((token) => {
       if (token) setHasSavedToken(true);
     });
   }, []);
+
+  // Web Auto-Update Watcher: when a new deployment goes live, redirect user cleanly to Home/Splash
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    const win = globalThis as unknown as {
+      location?: { origin?: string; search?: string; replace?: (url: string) => void };
+      history?: { replaceState?: (s: unknown, t: string, u: string) => void };
+      document?: {
+        visibilityState?: string;
+        addEventListener?: (e: string, fn: () => void) => void;
+        removeEventListener?: (e: string, fn: () => void) => void;
+      };
+      fetch?: (url: string, init?: { cache?: string }) => Promise<{ ok: boolean; json: () => Promise<{ version?: string }> }>;
+    };
+
+    if (win.location?.search?.includes('v=') && win.history?.replaceState) {
+      win.history.replaceState({}, '', '/');
+    }
+
+    let cancelled = false;
+    let redirecting = false;
+
+    const checkForUpdate = async (): Promise<void> => {
+      if (cancelled || redirecting || !win.fetch) return;
+      try {
+        const res = await win.fetch(`/v1/version?t=${Date.now()}`, {
+          cache: 'no-store',
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const nextVersion = data?.version;
+        if (!nextVersion) return;
+
+        if (loadedVersionRef.current === null) {
+          loadedVersionRef.current = nextVersion;
+          return;
+        }
+
+        if (loadedVersionRef.current !== nextVersion) {
+          redirecting = true;
+          setUpdatingNotice(true);
+          setInLiveMatch(false);
+          setStage('splash');
+          setTimeout(() => {
+            const origin = win.location?.origin ?? '';
+            win.location?.replace?.(`${origin}/?v=${encodeURIComponent(nextVersion)}`);
+          }, 900);
+        }
+      } catch {
+        // Ignore transient network errors while offline or server restarting
+      }
+    };
+
+    void checkForUpdate();
+    const timer = setInterval(() => {
+      void checkForUpdate();
+    }, 25_000);
+
+    const onVisibility = () => {
+      if (win.document?.visibilityState === 'visible') {
+        void checkForUpdate();
+      }
+    };
+    win.document?.addEventListener?.('visibilitychange', onVisibility);
+
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+      win.document?.removeEventListener?.('visibilitychange', onVisibility);
+    };
+  }, []);
+
+  if (updatingNotice) {
+    return (
+      <SafeAreaView style={styles.updateScreen}>
+        <Text style={styles.updateTitle}>YENİ GÜNCELLEME ALGILANDI</Text>
+        <Text style={styles.updateSub}>
+          Oyun güncelleniyor, ana ekrana yönlendiriliyorsunuz...
+        </Text>
+      </SafeAreaView>
+    );
+  }
 
   if (stage === 'splash') {
     return (
@@ -281,5 +366,25 @@ const styles = StyleSheet.create({
   tabLabelActive: {
     color: TOKENS.colors.emerald,
     fontWeight: '800',
+  },
+  updateScreen: {
+    flex: 1,
+    backgroundColor: TOKENS.colors.bg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+    gap: 10,
+  },
+  updateTitle: {
+    color: TOKENS.colors.emerald,
+    fontSize: 16,
+    fontWeight: '900',
+    letterSpacing: 1,
+    textAlign: 'center',
+  },
+  updateSub: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 13,
+    textAlign: 'center',
   },
 });
