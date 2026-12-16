@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Pressable,
   SafeAreaView,
@@ -9,12 +9,17 @@ import {
 } from 'react-native';
 import { SUPPORTED_SEASON_KEYS } from '@rewrite-fc/engine';
 import { TabIcon, type TabKey } from './components/TabIcons';
+import { AuthScreen } from './screens/AuthScreen';
+import { GroupLobbyScreen } from './screens/GroupLobbyScreen';
 import { HubScreen } from './screens/HubScreen';
 import { LeagueScreen } from './screens/LeagueScreen';
 import { MatchBroadcastScreen } from './screens/MatchBroadcastScreen';
+import { SeasonSetupScreen } from './screens/SeasonSetupScreen';
+import { SplashScreen } from './screens/SplashScreen';
 import { SquadScreen } from './screens/SquadScreen';
 import { TacticsScreen } from './screens/TacticsScreen';
 import { TransferScreen } from './screens/TransferScreen';
+import { loadAuthToken } from './services/tokenStore';
 import { TOKENS } from './theme/tokens';
 
 export interface MobileAppBootstrap {
@@ -40,8 +45,61 @@ const TABS: ReadonlyArray<{ key: TabKey; label: string }> = [
 ];
 
 export default function App(): React.JSX.Element {
+  const [stage, setStage] = useState<'splash' | 'auth' | 'setup' | 'lobby' | 'main'>('splash');
+  const [hasSavedToken, setHasSavedToken] = useState<boolean>(false);
+  const [username, setUsername] = useState<string>('Menajer');
+  const [selectedSeason, setSelectedSeason] = useState<string>('2010-11');
+  const [inviteCode, setInviteCode] = useState<string>('RF0001');
   const [activeTab, setActiveTab] = useState<TabKey>('merkez');
   const [inLiveMatch, setInLiveMatch] = useState<boolean>(false);
+
+  useEffect(() => {
+    void loadAuthToken().then((token) => {
+      if (token) setHasSavedToken(true);
+    });
+  }, []);
+
+  if (stage === 'splash') {
+    return (
+      <SplashScreen
+        onFinish={() => setStage(hasSavedToken ? 'setup' : 'auth')}
+      />
+    );
+  }
+
+  if (stage === 'auth') {
+    return (
+      <AuthScreen
+        onAuthenticated={(u) => {
+          setUsername(u.username);
+          setStage('setup');
+        }}
+      />
+    );
+  }
+
+  if (stage === 'setup') {
+    return (
+      <SeasonSetupScreen
+        onContinue={({ seasonKey, inviteCode: code }) => {
+          setSelectedSeason(seasonKey);
+          if (code) setInviteCode(code);
+          setStage('lobby');
+        }}
+      />
+    );
+  }
+
+  if (stage === 'lobby') {
+    return (
+      <GroupLobbyScreen
+        seasonKey={selectedSeason}
+        inviteCode={inviteCode}
+        currentUsername={username}
+        onStartSeason={() => setStage('main')}
+      />
+    );
+  }
 
   if (inLiveMatch) {
     return <MatchBroadcastScreen onBack={() => setInLiveMatch(false)} />;

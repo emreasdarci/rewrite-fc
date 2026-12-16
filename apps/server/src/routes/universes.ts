@@ -12,7 +12,11 @@ import {
 } from '@rewrite-fc/engine';
 import type { ServerEnv } from '../config.js';
 import type { SeededClub, SeededPlayer } from '../seeder/seasonSeeder.js';
-import type { InMemoryUniverseStore, StoredUniverse } from '../store/universeStore.js';
+import {
+  ClubAlreadyTakenError,
+  type InMemoryUniverseStore,
+  type StoredUniverse,
+} from '../store/universeStore.js';
 
 const CreateUniverseBodySchema = z.object({
   name: z.string().min(1).max(80),
@@ -175,6 +179,8 @@ export function registerUniverseRoutes(
         id: universe.id,
         name: universe.name,
         seasonKey: universe.seasonKey,
+        inviteCode: universe.inviteCode,
+        status: universe.status,
         currentRound: universe.currentRound,
         displayNameMode: mode,
         clubCount: universe.clubs.length,
@@ -191,6 +197,89 @@ export function registerUniverseRoutes(
       return reply.code(400).send({ error: 'BAD_REQUEST', message });
     }
   });
+
+  // POST /v1/universes/join — join a group league via 6-char invite code
+  app.post('/v1/universes/join', async (req, reply) => {
+    const userId = getRequestUserId(req);
+    if (!userId) {
+      return reply.code(401).send({ error: 'UNAUTHORIZED' });
+    }
+    const body = z
+      .object({
+        inviteCode: z.string().length(6),
+        username: z.string().min(2).max(32).default('Menajer'),
+      })
+      .safeParse(req.body);
+    if (!body.success) {
+      return reply.code(400).send({ error: 'VALIDATION_ERROR', issues: body.error.issues });
+    }
+
+    const universe = store.getUniverseByInviteCode(body.data.inviteCode);
+    if (!universe) {
+      return reply.code(404).send({ error: 'INVALID_INVITE_CODE', message: 'Davet kodu bulunamadı.' });
+    }
+
+    store.joinUniverse(universe.id, userId, body.data.username);
+    return reply.send({
+      joined: true,
+      universeId: universe.id,
+      seasonKey: universe.seasonKey,
+      inviteCode: universe.inviteCode,
+      clubs: universe.clubs.map((c) => toPublicClub(c, mode)),
+      members: Array.from(universe.members.values()),
+    });
+  });
+
+  // POST /v1/universes/:id/clubs/:clubId/claim — strict unique club claim (409 on conflict)
+  app.post<{ Params: { id: string; clubId: string } }>(
+    '/v1/universes/:id/clubs/:clubId/claim',
+    async (req, reply) => {
+      const universe = requireUniverseMember(req, reply, store, req.params.id);
+      if (!universe) return;
+      const userId = getRequestUserId(req)!;
+
+      try {
+        const club = await store.claimClubAtomic(universe.id, userId, req.params.clubId);
+        return reply.send({
+          claimed: true,
+          club: toPublicClub(club, mode),
+        });
+      } catch (err: unknown) {
+        if (err instanceof ClubAlreadyTakenError) {
+          return reply.code(409).send({
+            error: 'CLUB_ALREADY_TAKEN',
+            message: err.message,
+          });
+        }
+        return reply.code(404).send({ error: 'CLUB_NOT_FOUND' });
+      }
+    },
+  );
+
+  // POST /v1/universes/:id/start — creator starts season, unclaimed clubs -> AI
+  app.post<{ Params: { id: string } }>(
+    '/v1/universes/:id/start',
+    async (req, reply) => {
+      const universe = requireUniverseMember(req, reply, store, req.params.id);
+      if (!universe) return;
+      const userId = getRequestUserId(req)!;
+      if (universe.ownerUserId !== userId) {
+        return reply.code(403).send({
+          error: 'ONLY_OWNER_CAN_START',
+          message: 'Sezonu yalnızca grup kurucusu başlatabilir.',
+        });
+      }
+
+      universe.status = 'ACTIVE';
+      const aiClubCount = universe.clubs.filter((c) => c.managerUserId === null).length;
+      return reply.send({
+        started: true,
+        status: universe.status,
+        humanClubCount: universe.clubs.length - aiClubCount,
+        aiClubCount,
+      });
+    },
+  );
 
   // GET /v1/universes/:id/standings
   app.get<{ Params: { id: string } }>(

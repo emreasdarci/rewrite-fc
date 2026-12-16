@@ -128,6 +128,21 @@ export {
 } from './economy/training.js';
 
 export {
+  MATCHDAY_KICKOFF_SLOTS,
+  getKickoffSlotForMatchIndex,
+  classifyInjuryRisk,
+  evaluateIndividualTraining,
+  evaluateMatchInjuryRisk,
+  type IndividualTrainingFocus,
+  type InjuryRiskTier,
+  type KickoffSlot,
+  type IndividualTrainingInput,
+  type IndividualTrainingResult,
+  type MatchInjuryRiskInput,
+  type MatchInjuryRiskResult,
+} from './economy/healthAndInjury.js';
+
+export {
   generateScoutReport,
   type ScoutReportInput,
   type ScoutReport,
@@ -152,6 +167,13 @@ export {
   type PressConferenceTemplate,
   type QuickReaction,
 } from './multiplayer/social.js';
+
+export {
+  normalizeForProfanityCheck,
+  checkTurkishProfanity,
+  computeEscalatingMuteDurationMs,
+  type ProfanityCheckResult,
+} from './multiplayer/moderation.js';
 
 export {
   getAvailableEuropeanTiers,

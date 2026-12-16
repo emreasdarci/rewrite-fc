@@ -9,15 +9,58 @@ datasource db {
 }
 
 model AppUser {
-  id          String     @id @default(uuid()) @db.Uuid
-  email       String     @unique
-  displayName String     @map("display_name")
-  createdAt   DateTime   @default(now()) @map("created_at")
-  updatedAt   DateTime   @updatedAt @map("updated_at")
-  universes   Universe[] @relation("UniverseOwner")
-  clubs       Club[]     @relation("ClubManagerUser")
+  id           String           @id @default(uuid()) @db.Uuid
+  email        String           @unique
+  username     String?          @unique
+  displayName  String           @map("display_name")
+  passwordHash String?          @map("password_hash")
+  publicKey    String?          @map("public_key")
+  createdAt    DateTime         @default(now()) @map("created_at")
+  updatedAt    DateTime         @updatedAt @map("updated_at")
+  universes    Universe[]       @relation("UniverseOwner")
+  clubs        Club[]           @relation("ClubManagerUser")
+  auditLogs    AccessAuditLog[]
 
   @@map("app_user")
+}
+
+model SocialMessage {
+  id         String   @id @default(uuid()) @db.Uuid
+  universeId String   @map("universe_id") @db.Uuid
+  senderId   String   @map("sender_id") @db.Uuid
+  ciphertext String
+  nonce      String
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([universeId, createdAt])
+  @@map("social_message")
+}
+
+model ChatModerationState {
+  universeId  String    @map("universe_id") @db.Uuid
+  userId      String    @map("user_id") @db.Uuid
+  strikeCount Int       @default(0) @map("strike_count")
+  mutedUntil  DateTime? @map("muted_until")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@id([universeId, userId])
+  @@map("chat_moderation_state")
+}
+
+model AccessAuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String?  @map("user_id") @db.Uuid
+  action     String
+  ipAddress  String   @map("ip_address")
+  remotePort Int?     @map("remote_port")
+  userAgent  String?  @map("user_agent")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user       AppUser? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+  @@map("access_audit_log")
 }
 
 model Universe {

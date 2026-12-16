@@ -1,5 +1,5 @@
 import React, { useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber/native';
+import { Canvas, useFrame } from '@react-three/fiber';
 import type * as THREE from 'three';
 import { TOKENS } from '../theme/tokens';
 
