@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import {
+  getSeasonData,
   getSeasonRule,
   selectInternationalCallUps,
   type PreMatchTrainingFocus,
@@ -16,6 +17,8 @@ import {
 } from '@rewrite-fc/engine';
 import { APP_LOGO } from '../assets/visualPack';
 import { ClubShield } from '../components/ClubShield';
+import { LockerRoomModal } from '../components/LockerRoomModal';
+import { PressConferenceModal } from '../components/PressConferenceModal';
 import { formatScheduleBadge, resolveManagedClub } from '../store/careerStore';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
@@ -77,6 +80,7 @@ export function HubScreen({
   onOpenMatchPrep,
   onOpenTransfers,
 }: HubScreenProps): React.JSX.Element {
+  const season = getSeasonData(seasonKey);
   const { managedClub: homeClub, opponentClub: awayClub } = resolveManagedClub(
     seasonKey,
     selectedClubSourceKey,
@@ -88,6 +92,40 @@ export function HubScreen({
   const [preMatchDone, setPreMatchDone] = useState<boolean>(false);
   const [selectedPreMatch, setSelectedPreMatch] =
     useState<PreMatchTrainingFocus>('TAKTIK_PROVA');
+  const [moralePct, setMoralePct] = useState<number>(86);
+  const [pressOpen, setPressOpen] = useState<boolean>(false);
+  const [lockerOpen, setLockerOpen] = useState<boolean>(false);
+  const [clubNotice, setClubNotice] = useState<string | null>(null);
+
+  const miniStandings = useMemo(() => {
+    const sorted = [...season.clubs].sort((a, b) => b.reputation - a.reputation);
+    const idx = Math.max(
+      0,
+      sorted.findIndex((c) => c.sourceKey === homeClub.sourceKey),
+    );
+    const start = Math.max(0, Math.min(idx - 1, sorted.length - 3));
+    return sorted.slice(start, start + 3).map((club, offset) => {
+      const rank = start + offset + 1;
+      return {
+        rank,
+        club,
+        played: 12,
+        gd: 14 - rank * 2,
+        pts: 30 - rank * 2,
+        isManaged: club.sourceKey === homeClub.sourceKey,
+      };
+    });
+  }, [homeClub.sourceKey, season.clubs]);
+
+  const weekDays = [
+    { day: 'PZT', tag: 'İdman', active: false },
+    { day: 'SAL', tag: 'Taktik', active: false },
+    { day: 'ÇAR', tag: 'Scout', active: false },
+    { day: 'PER', tag: 'Basın', active: true },
+    { day: 'CUM', tag: 'Ter', active: false },
+    { day: 'CMT', tag: 'MAÇ', active: false, isMatch: true },
+    { day: 'PAZ', tag: 'Dinl.', active: false },
+  ] as const;
 
   const intlReport = useMemo(() => {
     const candidates = homeClub.keyPlayers.map((p) => ({
@@ -248,9 +286,11 @@ export function HubScreen({
         <View style={styles.kpiCard}>
           <Text style={styles.kpiLabel}>LİG SIRASI</Text>
           <Text style={[styles.kpiValue, TABULAR_NUMS, { color: TOKENS.colors.emeraldSoft }]}>
-            1.
+            {miniStandings.find((r) => r.isManaged)?.rank ?? 1}.
           </Text>
-          <Text style={[styles.kpiSub, TABULAR_NUMS]}>28 Puan</Text>
+          <Text style={[styles.kpiSub, TABULAR_NUMS]}>
+            {miniStandings.find((r) => r.isManaged)?.pts ?? 28} Puan
+          </Text>
         </View>
         <View style={styles.kpiCard}>
           <Text style={styles.kpiLabel}>BÜTÇE</Text>
@@ -260,10 +300,112 @@ export function HubScreen({
         <View style={styles.kpiCard}>
           <Text style={styles.kpiLabel}>MORAL</Text>
           <Text style={[styles.kpiValue, TABULAR_NUMS, { color: TOKENS.colors.amberSoft }]}>
-            %86
+            %{moralePct}
           </Text>
-          <Text style={styles.kpiSub}>Çok İyi</Text>
+          <Text style={styles.kpiSub}>{moralePct >= 85 ? 'Çok İyi' : 'İyi'}</Text>
         </View>
+      </View>
+
+      {clubNotice && (
+        <View style={styles.noticeBanner}>
+          <Text style={styles.noticeBannerText}>✓ {clubNotice}</Text>
+        </View>
+      )}
+
+      {/* Quick Action Cards (Press Conference & Locker Room Talk) */}
+      <View style={styles.quickRow}>
+        <Pressable style={styles.quickCard} onPress={() => setPressOpen(true)}>
+          <Text style={styles.quickEyebrow}>MEDYA SALONU</Text>
+          <Text style={styles.quickTitle}>Basın Toplantısı</Text>
+          <Text style={styles.quickSub}>Muhabirlere yanıt ver, moral kazan</Text>
+        </Pressable>
+        <Pressable style={styles.quickCard} onPress={() => setLockerOpen(true)}>
+          <Text style={[styles.quickEyebrow, { color: TOKENS.colors.emerald }]}>
+            MAÇ ÖNCESİ
+          </Text>
+          <Text style={styles.quickTitle}>Soyunma Odası</Text>
+          <Text style={styles.quickSub}>Takım konuşması & taktik tahtası</Text>
+        </Pressable>
+      </View>
+
+      {/* Mini Live Standings Window (3-Row Rival Snapshot) */}
+      <View style={styles.miniStandCard}>
+        <View style={styles.miniStandHeader}>
+          <Text style={styles.miniStandTitle}>CANLI PUAN DURUMU</Text>
+          <Text style={styles.miniStandMeta}>O • AV • P</Text>
+        </View>
+        {miniStandings.map((row) => (
+          <View
+            key={row.club.sourceKey}
+            style={[styles.miniStandRow, row.isManaged && styles.miniStandRowMe]}
+          >
+            <Text style={[styles.miniRank, TABULAR_NUMS]}>{row.rank}</Text>
+            <ClubShield
+              sourceKey={row.club.sourceKey}
+              primaryColor={row.club.visuals.primaryColor}
+              secondaryColor={row.club.visuals.secondaryColor}
+              pattern={row.club.visuals.pattern}
+              size={22}
+            />
+            <Text
+              style={[styles.miniClubName, row.isManaged && { color: TOKENS.colors.gold }]}
+              numberOfLines={1}
+            >
+              {row.club.realName}
+            </Text>
+            <Text style={[styles.miniStat, TABULAR_NUMS]}>{row.played}</Text>
+            <Text style={[styles.miniStat, TABULAR_NUMS]}>
+              {row.gd >= 0 ? `+${row.gd}` : row.gd}
+            </Text>
+            <Text style={[styles.miniPts, TABULAR_NUMS]}>{row.pts}</Text>
+          </View>
+        ))}
+      </View>
+
+      {/* Weekly Mini-Calendar Strip */}
+      <View style={styles.weekCard}>
+        <Text style={styles.miniStandTitle}>HAFTALIK KULÜP TAKVİMİ</Text>
+        <View style={styles.weekRow}>
+          {weekDays.map((w) => (
+            <View
+              key={w.day}
+              style={[
+                styles.weekCell,
+                w.active && styles.weekCellActive,
+                'isMatch' in w && w.isMatch && styles.weekCellMatch,
+              ]}
+            >
+              <Text style={styles.weekDay}>{w.day}</Text>
+              <Text
+                style={[
+                  styles.weekTag,
+                  'isMatch' in w && w.isMatch && { color: TOKENS.colors.emerald },
+                ]}
+              >
+                {w.tag}
+              </Text>
+            </View>
+          ))}
+        </View>
+      </View>
+
+      {/* Retro Turkish Sports Newspaper Headline Card ("REWRITE SPOR") */}
+      <View style={styles.paperCard}>
+        <View style={styles.paperMasthead}>
+          <Text style={styles.paperBrand}>REWRITE SPOR</Text>
+          <Text style={[styles.paperIssue, TABULAR_NUMS]}>
+            {seasonKey} • ÖZEL BASKI
+          </Text>
+        </View>
+        <Text style={styles.paperKicker}>
+          {homeClub.realName.toUpperCase()} — {awayClub.realName.toUpperCase()} DERBİ ÖNCESİ
+        </Text>
+        <Text style={styles.paperHeadline}>
+          ZİRVE YARIŞINDA NEFESLER TUTULDU!
+        </Text>
+        <Text style={styles.paperDeck}>
+          {homeClub.realName} cephesinde tüm gözler hafta sonu oynanacak kritik randevuda. Teknik heyetin taktik hamlesi tribünlerde büyük merak uyandırıyor.
+        </Text>
       </View>
 
       {/* Club Feed */}
@@ -290,6 +432,29 @@ export function HubScreen({
           </View>
         ))}
       </View>
+
+      <PressConferenceModal
+        visible={pressOpen}
+        clubName={homeClub.realName}
+        opponentName={awayClub.realName}
+        seasonKey={seasonKey}
+        onComplete={(delta, summary) => {
+          setMoralePct((m) => Math.max(40, Math.min(99, m + delta)));
+          setClubNotice(summary);
+        }}
+        onClose={() => setPressOpen(false)}
+      />
+
+      <LockerRoomModal
+        visible={lockerOpen}
+        clubName={homeClub.realName}
+        contextLabel={`${awayClub.realName} Maçı Öncesi`}
+        onDeliverTalk={(delta, message) => {
+          setMoralePct((m) => Math.max(40, Math.min(99, m + delta)));
+          setClubNotice(message);
+        }}
+        onClose={() => setLockerOpen(false)}
+      />
     </ScrollView>
   );
 }
@@ -613,5 +778,198 @@ const styles = StyleSheet.create({
   intlTag: {
     color: TOKENS.colors.textSecondary,
     fontSize: 11,
+  },
+  noticeBanner: {
+    backgroundColor: TOKENS.colors.emeraldBg,
+    borderRadius: 12,
+    padding: 10,
+    borderWidth: 1,
+    borderColor: 'rgba(184,243,74,0.3)',
+  },
+  noticeBannerText: {
+    color: TOKENS.colors.emeraldSoft,
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  quickRow: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  quickCard: {
+    flex: 1,
+    backgroundColor: TOKENS.colors.card,
+    borderRadius: 14,
+    padding: 13,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.borderStrong,
+  },
+  quickEyebrow: {
+    color: TOKENS.colors.gold,
+    fontSize: 9.5,
+    fontWeight: '900',
+    letterSpacing: 0.9,
+  },
+  quickTitle: {
+    color: TOKENS.colors.textPrimary,
+    fontSize: 14,
+    fontWeight: '900',
+    marginTop: 4,
+  },
+  quickSub: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 11,
+    marginTop: 3,
+    lineHeight: 15,
+  },
+  miniStandCard: {
+    backgroundColor: TOKENS.colors.card,
+    borderRadius: 14,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.border,
+    gap: 6,
+  },
+  miniStandHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 2,
+  },
+  miniStandTitle: {
+    color: TOKENS.colors.textMuted,
+    fontSize: 10,
+    fontWeight: '900',
+    letterSpacing: 0.9,
+  },
+  miniStandMeta: {
+    color: TOKENS.colors.textMuted,
+    fontSize: 10,
+    fontWeight: '800',
+  },
+  miniStandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 8,
+    borderRadius: 10,
+    backgroundColor: TOKENS.colors.cardElevated,
+  },
+  miniStandRowMe: {
+    borderWidth: 1,
+    borderColor: 'rgba(212,175,55,0.45)',
+    backgroundColor: 'rgba(212,175,55,0.08)',
+  },
+  miniRank: {
+    width: 18,
+    color: TOKENS.colors.textSecondary,
+    fontSize: 12,
+    fontWeight: '900',
+  },
+  miniClubName: {
+    flex: 1,
+    color: TOKENS.colors.textPrimary,
+    fontSize: 12,
+    fontWeight: '800',
+  },
+  miniStat: {
+    width: 24,
+    textAlign: 'right',
+    color: TOKENS.colors.textSecondary,
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  miniPts: {
+    width: 26,
+    textAlign: 'right',
+    color: TOKENS.colors.textPrimary,
+    fontSize: 12,
+    fontWeight: '900',
+  },
+  weekCard: {
+    backgroundColor: TOKENS.colors.card,
+    borderRadius: 14,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.border,
+    gap: 8,
+  },
+  weekRow: {
+    flexDirection: 'row',
+    gap: 5,
+  },
+  weekCell: {
+    flex: 1,
+    backgroundColor: TOKENS.colors.cardElevated,
+    borderRadius: 9,
+    paddingVertical: 7,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: TOKENS.colors.border,
+  },
+  weekCellActive: {
+    borderColor: TOKENS.colors.gold,
+    backgroundColor: TOKENS.colors.goldBg,
+  },
+  weekCellMatch: {
+    borderColor: TOKENS.colors.emerald,
+    backgroundColor: TOKENS.colors.emeraldBg,
+  },
+  weekDay: {
+    color: TOKENS.colors.textMuted,
+    fontSize: 9,
+    fontWeight: '800',
+  },
+  weekTag: {
+    color: TOKENS.colors.textPrimary,
+    fontSize: 9.5,
+    fontWeight: '800',
+    marginTop: 2,
+  },
+  paperCard: {
+    backgroundColor: '#F3EAD8',
+    borderRadius: 14,
+    padding: 14,
+    borderWidth: 2,
+    borderColor: '#C8B896',
+  },
+  paperMasthead: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderBottomWidth: 2,
+    borderBottomColor: '#1E242B',
+    paddingBottom: 6,
+    marginBottom: 8,
+  },
+  paperBrand: {
+    color: '#991B1B',
+    fontSize: 15,
+    fontWeight: '900',
+    letterSpacing: 1.5,
+  },
+  paperIssue: {
+    color: '#374151',
+    fontSize: 10,
+    fontWeight: '800',
+  },
+  paperKicker: {
+    color: '#991B1B',
+    fontSize: 10,
+    fontWeight: '900',
+    letterSpacing: 0.6,
+  },
+  paperHeadline: {
+    color: '#111827',
+    fontSize: 18,
+    fontWeight: '900',
+    marginTop: 2,
+    letterSpacing: -0.3,
+  },
+  paperDeck: {
+    color: '#374151',
+    fontSize: 12,
+    lineHeight: 17,
+    marginTop: 5,
+    fontWeight: '600',
   },
 });

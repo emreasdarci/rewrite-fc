@@ -9,6 +9,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import Svg, { Circle, Line, Rect, Text as SvgText } from 'react-native-svg';
 import {
   getRefereeArchetype,
   getSeasonRule,
@@ -19,6 +20,7 @@ import {
 } from '@rewrite-fc/engine';
 import { CinematicOverlay } from '../components/CinematicOverlay';
 import { ClubShield } from '../components/ClubShield';
+import { LockerRoomModal } from '../components/LockerRoomModal';
 import {
   Pitch3DScene,
   type ManagerAnimationState,
@@ -136,6 +138,9 @@ export function MatchBroadcastScreen({
   // Playback cursor over real engine events (preserved across 2D <-> 3D switches)
   const [showTunnel, setShowTunnel] = useState<boolean>(true);
   const [viewMode, setViewMode] = useState<'2d' | '3d'>('2d');
+  const [speedMult, setSpeedMult] = useState<1 | 2 | 4>(1);
+  const [analysisTab, setAnalysisTab] = useState<'feed' | 'stats' | 'passmap' | 'lineups'>('feed');
+  const [lockerOpen, setLockerOpen] = useState<boolean>(false);
   const [cursor, setCursor] = useState<number>(0);
   const [paused, setPaused] = useState<boolean>(false);
   const [fps, setFps] = useState<number>(60);
@@ -149,13 +154,14 @@ export function MatchBroadcastScreen({
 
   useEffect(() => {
     if (showTunnel || paused) return;
+    const intervalMs = speedMult === 4 ? 140 : speedMult === 2 ? 280 : 550;
     const timer = setInterval(() => {
       setCursor((prev) =>
         prev + 1 < simulation.events.length ? prev + 1 : prev,
       );
-    }, 550);
+    }, intervalMs);
     return () => clearInterval(timer);
-  }, [paused, showTunnel, simulation.events.length]);
+  }, [paused, showTunnel, simulation.events.length, speedMult]);
 
   const seenEvents: MatchEvent[] = simulation.events.slice(0, cursor + 1);
   const latestEvent = seenEvents[seenEvents.length - 1];
@@ -224,6 +230,86 @@ export function MatchBroadcastScreen({
     )
     .slice(-5)
     .reverse();
+
+  // Derive live broadcast statistics strictly from seen engine events
+  const liveStats = useMemo(() => {
+    let homeShots = 0;
+    let awayShots = 0;
+    let homeOnTarget = 0;
+    let awayOnTarget = 0;
+    let homeFouls = 0;
+    let awayFouls = 0;
+    let homeYellows = 0;
+    let awayYellows = 0;
+    let homeTouches = 1;
+    let awayTouches = 1;
+
+    for (const ev of seenEvents) {
+      if (ev.side === 'home') homeTouches += 1;
+      if (ev.side === 'away') awayTouches += 1;
+      if (ev.type === 'SHOT' || ev.type === 'GOAL' || ev.type === 'SAVE') {
+        if (ev.side === 'home') homeShots += 1;
+        else awayShots += 1;
+      }
+      if (ev.type === 'GOAL' || ev.type === 'SAVE') {
+        if (ev.side === 'home') homeOnTarget += 1;
+        else awayOnTarget += 1;
+      }
+      if (ev.type === 'FOUL') {
+        if (ev.side === 'home') homeFouls += 1;
+        else awayFouls += 1;
+      }
+      if (ev.type === 'YELLOW') {
+        if (ev.side === 'home') homeYellows += 1;
+        else awayYellows += 1;
+      }
+    }
+
+    const possHome = Math.round((homeTouches / (homeTouches + awayTouches)) * 100);
+    return {
+      homeShots,
+      awayShots,
+      homeOnTarget,
+      awayOnTarget,
+      homeXg: (homeShots * 0.14 + homeOnTarget * 0.19).toFixed(2),
+      awayXg: (awayShots * 0.14 + awayOnTarget * 0.19).toFixed(2),
+      homeFouls,
+      awayFouls,
+      homeYellows,
+      awayYellows,
+      possHome,
+      possAway: 100 - possHome,
+    };
+  }, [seenEvents]);
+
+  const homeXI = useMemo(
+    () =>
+      buildStartingXI(
+        home.sourceKey,
+        home.keyPlayers,
+        home.squadGenerationPolicy.calibratedTeamStrength,
+      ),
+    [home],
+  );
+  const awayXI = useMemo(
+    () =>
+      buildStartingXI(
+        away.sourceKey,
+        away.keyPlayers,
+        away.squadGenerationPolicy.calibratedTeamStrength,
+      ),
+    [away],
+  );
+
+  const playerRatings = useMemo(() => {
+    const scoreBoost = (liveHomeGoals - liveAwayGoals) * 0.25;
+    return homeXI.map((p, idx) => {
+      const base = 6.5 + ((p.overall - 72) * 0.04) + scoreBoost + ((idx + liveMinute) % 3) * 0.1;
+      const rating = Math.max(5.4, Math.min(9.4, base));
+      const stamina = Math.max(48, 98 - Math.round(liveMinute * 0.42) - (idx % 4) * 2);
+      return { ...p, jersey: idx + 1, rating, stamina };
+    });
+  }, [homeXI, liveAwayGoals, liveHomeGoals, liveMinute]);
 
   return (
     <SafeAreaView style={styles.root}>
@@ -295,19 +381,29 @@ export function MatchBroadcastScreen({
       {/* Main Match Stage */}
       <ScrollView contentContainerStyle={styles.stage}>
         {/* Critical Event Banner */}
-        {isCritical && latestEvent && (
+        {isCritical && latestEvent && latestEvent.type !== 'VAR_REVIEW' && (
           <Animated.View style={[styles.toastBanner, { opacity: toastOpacity }]}>
             <Text style={styles.toastTitle}>
-              {latestEvent.type === 'GOAL'
-                ? 'GOOOOOL!'
-                : latestEvent.type === 'VAR_REVIEW'
-                  ? 'VAR İNCELEMESİ'
-                  : 'KIRMIZI KART!'}
+              {latestEvent.type === 'GOAL' ? 'GOOOOOL!' : 'KIRMIZI KART!'}
             </Text>
             <Text style={styles.toastSub}>
               {latestEvent.minute}&apos; • {latestEvent.side === 'home' ? home.realName : away.realName}
             </Text>
           </Animated.View>
+        )}
+
+        {/* VAR Broadcast Viewfinder Decision Overlay */}
+        {latestEvent?.type === 'VAR_REVIEW' && (
+          <View style={styles.varOverlay}>
+            <View style={styles.varBadge}>
+              <Text style={styles.varBadgeText}>VAR</Text>
+            </View>
+            <Text style={styles.varTitle}>VAR KARARI</Text>
+            <Text style={styles.varVerdict}>Pozisyon İncelendi • Karar Onaylandı</Text>
+            <Text style={styles.varSub}>
+              {latestEvent.minute}&apos; • {latestEvent.side === 'home' ? home.realName : away.realName}
+            </Text>
+          </View>
         )}
 
         {/* 2D Default Pitch or Isolated 3D Prototype */}
@@ -364,23 +460,212 @@ export function MatchBroadcastScreen({
           </View>
         </View>
 
-        {/* Live Event Feed (from real engine events) */}
-        <View style={styles.feedCard}>
-          <Text style={styles.momentumLabel}>CANLI OLAY AKIŞI</Text>
-          {liveNotes.map((n, i) => (
-            <Text key={`note-${i}`} style={styles.feedNote}>
-              • {n}
-            </Text>
-          ))}
-          {recentFeed.map((ev) => (
-            <View key={ev.seq} style={styles.feedRow}>
-              <Text style={[styles.feedMin, TABULAR_NUMS]}>{ev.minute}&apos;</Text>
-              <Text style={styles.feedText}>
-                {ev.type} • {ev.side === 'home' ? home.realName : away.realName}
+        {/* Live 11-Player Rating Strip (FM / Broadcast Style) */}
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.ratingStrip}
+        >
+          {playerRatings.map((p) => {
+            const ratingBg =
+              p.rating >= 7.4
+                ? TOKENS.colors.emerald
+                : p.rating >= 6.8
+                  ? '#84CC16'
+                  : p.rating >= 6.2
+                    ? TOKENS.colors.gold
+                    : TOKENS.colors.danger;
+            const shortName = p.name.split(' ').slice(-1)[0] ?? p.name;
+            return (
+              <View key={p.id} style={styles.ratingChip}>
+                <Text style={styles.ratingPos}>{p.position}</Text>
+                <View
+                  style={[
+                    styles.ratingJersey,
+                    { backgroundColor: home.visuals.primaryColor },
+                  ]}
+                >
+                  <Text style={[styles.ratingJerseyNum, TABULAR_NUMS]}>{p.jersey}</Text>
+                </View>
+                <Text style={styles.ratingName} numberOfLines={1}>
+                  {shortName}
+                </Text>
+                <View style={styles.ratingBottom}>
+                  <View style={[styles.ratingPill, { backgroundColor: ratingBg }]}>
+                    <Text style={[styles.ratingPillText, TABULAR_NUMS]}>
+                      {p.rating.toFixed(1)}
+                    </Text>
+                  </View>
+                  <Text style={[styles.staminaMini, TABULAR_NUMS]}>%{p.stamina}</Text>
+                </View>
+              </View>
+            );
+          })}
+        </ScrollView>
+
+        {/* Match Analysis Tabs (Feed / Stats / Pass Map / Lineups) */}
+        <View style={styles.analysisTabs}>
+          {(
+            [
+              { key: 'feed', label: 'Akış' },
+              { key: 'stats', label: 'İstatistik' },
+              { key: 'passmap', label: 'Pas Ağı' },
+              { key: 'lineups', label: 'Kadrolar' },
+            ] as const
+          ).map((t) => (
+            <Pressable
+              key={t.key}
+              style={[
+                styles.analysisTabBtn,
+                analysisTab === t.key && styles.analysisTabBtnActive,
+              ]}
+              onPress={() => setAnalysisTab(t.key)}
+            >
+              <Text
+                style={[
+                  styles.analysisTabText,
+                  analysisTab === t.key && styles.analysisTabTextActive,
+                ]}
+              >
+                {t.label}
               </Text>
-            </View>
+            </Pressable>
           ))}
         </View>
+
+        {analysisTab === 'feed' && (
+          <View style={styles.feedCard}>
+            <Text style={styles.momentumLabel}>CANLI OLAY AKIŞI</Text>
+            {liveNotes.map((n, i) => (
+              <Text key={`note-${i}`} style={styles.feedNote}>
+                • {n}
+              </Text>
+            ))}
+            {recentFeed.map((ev) => (
+              <View key={ev.seq} style={styles.feedRow}>
+                <Text style={[styles.feedMin, TABULAR_NUMS]}>{ev.minute}&apos;</Text>
+                <Text style={styles.feedText}>
+                  {ev.type} • {ev.side === 'home' ? home.realName : away.realName}
+                </Text>
+              </View>
+            ))}
+          </View>
+        )}
+
+        {analysisTab === 'stats' && (
+          <View style={styles.feedCard}>
+            <Text style={styles.momentumLabel}>CANLI MAÇ İSTATİSTİKLERİ</Text>
+            {[
+              { label: 'Topla Oynama %', h: liveStats.possHome, a: liveStats.possAway },
+              { label: 'Toplam Şut', h: liveStats.homeShots, a: liveStats.awayShots },
+              { label: 'İsabetli Şut', h: liveStats.homeOnTarget, a: liveStats.awayOnTarget },
+              { label: 'Beklenen Gol (xG)', h: Number(liveStats.homeXg), a: Number(liveStats.awayXg) },
+              { label: 'Faul', h: liveStats.homeFouls, a: liveStats.awayFouls },
+              { label: 'Sarı Kart', h: liveStats.homeYellows, a: liveStats.awayYellows },
+            ].map((row) => {
+              const total = Math.max(0.01, row.h + row.a);
+              const hPct = Math.round((row.h / total) * 100);
+              return (
+                <View key={row.label} style={styles.statBarBlock}>
+                  <View style={styles.statBarHeader}>
+                    <Text style={[styles.statBarNum, TABULAR_NUMS]}>{row.h}</Text>
+                    <Text style={styles.statBarLabel}>{row.label}</Text>
+                    <Text style={[styles.statBarNum, TABULAR_NUMS]}>{row.a}</Text>
+                  </View>
+                  <View style={styles.statBarTrack}>
+                    <View
+                      style={[
+                        styles.statBarFillHome,
+                        { width: `${hPct}%`, backgroundColor: home.visuals.primaryColor },
+                      ]}
+                    />
+                  </View>
+                </View>
+              );
+            })}
+          </View>
+        )}
+
+        {analysisTab === 'passmap' && (
+          <View style={styles.feedCard}>
+            <Text style={styles.momentumLabel}>PAS AĞI & ORTALAMA POZİSYONLAR</Text>
+            <View style={{ alignItems: 'center', marginTop: 4 }}>
+              <Svg width={290} height={156} viewBox="0 0 290 156">
+                <Rect x={2} y={2} width={286} height={152} rx={10} fill="#0D221B" stroke="rgba(255,255,255,0.22)" strokeWidth={1.2} />
+                <Line x1={145} y1={2} x2={145} y2={154} stroke="rgba(255,255,255,0.16)" strokeWidth={1} />
+                <Circle cx={145} cy={78} r={22} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth={1} />
+                {/* Passing links */}
+                <Line x1={38} y1={78} x2={92} y2={48} stroke={TOKENS.colors.emerald} strokeWidth={2.2} strokeOpacity={0.65} />
+                <Line x1={92} y1={48} x2={156} y2={76} stroke={TOKENS.colors.emerald} strokeWidth={3} strokeOpacity={0.85} />
+                <Line x1={92} y1={108} x2={156} y2={76} stroke={TOKENS.colors.emerald} strokeWidth={2.4} strokeOpacity={0.75} />
+                <Line x1={156} y1={76} x2={224} y2={44} stroke={TOKENS.colors.gold} strokeWidth={2.6} strokeOpacity={0.85} />
+                <Line x1={156} y1={76} x2={232} y2={106} stroke={TOKENS.colors.emerald} strokeWidth={2.2} strokeOpacity={0.75} />
+                {/* Player Nodes */}
+                {[
+                  { n: 1, x: 38, y: 78 },
+                  { n: 4, x: 92, y: 48 },
+                  { n: 5, x: 92, y: 108 },
+                  { n: 8, x: 156, y: 76 },
+                  { n: 10, x: 224, y: 44 },
+                  { n: 9, x: 232, y: 106 },
+                ].map((node) => (
+                  <React.Fragment key={node.n}>
+                    <Circle
+                      cx={node.x}
+                      cy={node.y}
+                      r={10}
+                      fill={home.visuals.primaryColor}
+                      stroke="#FFFFFF"
+                      strokeWidth={1.5}
+                    />
+                    <SvgText
+                      x={node.x}
+                      y={node.y + 3.5}
+                      fill="#FFFFFF"
+                      fontSize={9}
+                      fontWeight="900"
+                      textAnchor="middle"
+                    >
+                      {node.n}
+                    </SvgText>
+                  </React.Fragment>
+                ))}
+              </Svg>
+            </View>
+          </View>
+        )}
+
+        {analysisTab === 'lineups' && (
+          <View style={styles.feedCard}>
+            <Text style={styles.momentumLabel}>SAHADAKİ KADROLAR & REYTİNGLER</Text>
+            <View style={styles.lineupCols}>
+              <View style={{ flex: 1, gap: 4 }}>
+                <Text style={styles.lineupTeamHead}>{home.realName}</Text>
+                {playerRatings.slice(0, 7).map((p) => (
+                  <View key={p.id} style={styles.lineupRow}>
+                    <Text style={styles.lineupName} numberOfLines={1}>
+                      {p.jersey}. {p.name}
+                    </Text>
+                    <Text style={[styles.lineupRate, TABULAR_NUMS]}>{p.rating.toFixed(1)}</Text>
+                  </View>
+                ))}
+              </View>
+              <View style={{ flex: 1, gap: 4 }}>
+                <Text style={styles.lineupTeamHead}>{away.realName}</Text>
+                {awayXI.slice(0, 7).map((p, idx) => (
+                  <View key={p.id} style={styles.lineupRow}>
+                    <Text style={styles.lineupName} numberOfLines={1}>
+                      {idx + 1}. {p.name}
+                    </Text>
+                    <Text style={[styles.lineupRate, TABULAR_NUMS]}>
+                      {(6.4 + (idx % 3) * 0.3).toFixed(1)}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+          </View>
+        )}
       </ScrollView>
 
       {/* Bottom Live-Intervention Dock */}
@@ -391,12 +676,19 @@ export function MatchBroadcastScreen({
             onPress={() => setViewMode((v) => (v === '2d' ? '3d' : '2d'))}
           >
             <Text style={styles.dockBtnPrimaryText}>
-              {viewMode === '2d' ? '3D PROTOTİP' : '2D TAKTİK'}
+              {viewMode === '2d' ? '3D' : '2D'}
             </Text>
           </Pressable>
 
+          <Pressable
+            style={styles.dockBtn}
+            onPress={() => setSpeedMult((s) => (s === 1 ? 2 : s === 2 ? 4 : 1))}
+          >
+            <Text style={[styles.dockBtnText, TABULAR_NUMS]}>{speedMult}x</Text>
+          </Pressable>
+
           <Pressable style={styles.dockBtn} onPress={() => setPaused((p) => !p)}>
-            <Text style={styles.dockBtnText}>{paused ? 'DEVAM' : 'DURAKLAT'}</Text>
+            <Text style={styles.dockBtnText}>{paused ? '▶' : '⏸'}</Text>
           </Pressable>
 
           <Pressable style={styles.dockBtn} onPress={() => setTacticsOpen(true)}>
@@ -404,10 +696,24 @@ export function MatchBroadcastScreen({
           </Pressable>
 
           <Pressable style={styles.dockBtn} onPress={() => setSubOpen(true)}>
-            <Text style={styles.dockBtnText}>Değişiklik</Text>
+            <Text style={styles.dockBtnText}>Değiş.</Text>
+          </Pressable>
+
+          <Pressable style={styles.dockBtn} onPress={() => setLockerOpen(true)}>
+            <Text style={styles.dockBtnText}>Konuşma</Text>
           </Pressable>
         </View>
       </View>
+
+      <LockerRoomModal
+        visible={lockerOpen}
+        clubName={home.realName}
+        contextLabel={`Canlı Maç • ${liveMinute}. Dakika`}
+        onDeliverTalk={(_delta, msg) => {
+          setLiveNotes((prev) => [`${liveMinute}' Kenar Talimatı: ${msg}`, ...prev]);
+        }}
+        onClose={() => setLockerOpen(false)}
+      />
 
       {/* Quick Tactics Modal */}
       <Modal visible={tacticsOpen} transparent animationType="slide">
@@ -775,6 +1081,195 @@ const styles = StyleSheet.create({
   modalCloseText: {
     color: '#081408',
     fontSize: 13,
+    fontWeight: '900',
+  },
+  varOverlay: {
+    backgroundColor: '#0C1222',
+    borderRadius: 16,
+    padding: 16,
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#A855F7',
+  },
+  varBadge: {
+    backgroundColor: '#A855F7',
+    borderRadius: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    marginBottom: 6,
+  },
+  varBadgeText: {
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 1.2,
+  },
+  varTitle: {
+    color: '#C084FC',
+    fontSize: 16,
+    fontWeight: '900',
+    letterSpacing: 0.8,
+  },
+  varVerdict: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '800',
+    marginTop: 4,
+  },
+  varSub: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 11,
+    marginTop: 4,
+  },
+  ratingStrip: {
+    gap: 8,
+    paddingVertical: 2,
+  },
+  ratingChip: {
+    width: 72,
+    backgroundColor: TOKENS.colors.card,
+    borderRadius: 12,
+    padding: 7,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: TOKENS.colors.border,
+  },
+  ratingPos: {
+    color: TOKENS.colors.textMuted,
+    fontSize: 9,
+    fontWeight: '800',
+  },
+  ratingJersey: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 3,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.45)',
+  },
+  ratingJerseyNum: {
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: '900',
+  },
+  ratingName: {
+    color: TOKENS.colors.textPrimary,
+    fontSize: 10,
+    fontWeight: '700',
+    marginTop: 3,
+  },
+  ratingBottom: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 4,
+  },
+  ratingPill: {
+    borderRadius: 5,
+    paddingHorizontal: 5,
+    paddingVertical: 1,
+  },
+  ratingPillText: {
+    color: '#081408',
+    fontSize: 9.5,
+    fontWeight: '900',
+  },
+  staminaMini: {
+    color: TOKENS.colors.textMuted,
+    fontSize: 9,
+    fontWeight: '700',
+  },
+  analysisTabs: {
+    flexDirection: 'row',
+    backgroundColor: TOKENS.colors.card,
+    borderRadius: 12,
+    padding: 4,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.border,
+    gap: 4,
+  },
+  analysisTabBtn: {
+    flex: 1,
+    minHeight: 34,
+    borderRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  analysisTabBtnActive: {
+    backgroundColor: TOKENS.colors.emeraldBg,
+    borderWidth: 1,
+    borderColor: 'rgba(184,243,74,0.35)',
+  },
+  analysisTabText: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 11,
+    fontWeight: '800',
+  },
+  analysisTabTextActive: {
+    color: TOKENS.colors.emerald,
+  },
+  statBarBlock: {
+    gap: 4,
+    marginTop: 6,
+  },
+  statBarHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  statBarLabel: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  statBarNum: {
+    color: TOKENS.colors.textPrimary,
+    fontSize: 12,
+    fontWeight: '900',
+    minWidth: 32,
+    textAlign: 'center',
+  },
+  statBarTrack: {
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    overflow: 'hidden',
+  },
+  statBarFillHome: {
+    height: '100%',
+  },
+  lineupCols: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 6,
+  },
+  lineupTeamHead: {
+    color: TOKENS.colors.gold,
+    fontSize: 11,
+    fontWeight: '900',
+    marginBottom: 4,
+  },
+  lineupRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: TOKENS.colors.cardElevated,
+    borderRadius: 7,
+    paddingHorizontal: 7,
+    paddingVertical: 4,
+  },
+  lineupName: {
+    flex: 1,
+    color: TOKENS.colors.textPrimary,
+    fontSize: 10.5,
+    fontWeight: '700',
+    marginRight: 4,
+  },
+  lineupRate: {
+    color: TOKENS.colors.emerald,
+    fontSize: 10.5,
     fontWeight: '900',
   },
 });

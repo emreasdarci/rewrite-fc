@@ -10,6 +10,7 @@ export type HistoricalVisualEra = 'retro' | 'transition' | 'modern';
 export const TOKENS = {
   colors: {
     bg: '#080D14',
+    bgSoft: '#0D1522',
     card: '#111923',
     cardElevated: '#192431',
     border: 'rgba(244,246,250,0.08)',
@@ -18,6 +19,7 @@ export const TOKENS = {
     emeraldSoft: '#B8F34A',
     emeraldBg: 'rgba(184,243,74,0.13)',
     gold: '#D4AF37',
+    goldBg: 'rgba(212,175,55,0.15)',
     amber: '#D4AF37',
     amberSoft: '#E6C96E',
     amberBg: 'rgba(212,175,55,0.14)',
