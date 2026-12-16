@@ -7,6 +7,11 @@ import {
 } from '@rewrite-fc/engine';
 import { PlayerProfileModal } from '../components/PlayerProfileModal';
 import { resolveManagedClub } from '../store/careerStore';
+import {
+  confirmDeparturePlayer,
+  keepDepartingPlayer,
+  useClubTransferState,
+} from '../store/squadTransferStore';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
 export interface SquadScreenProps {
@@ -34,9 +39,37 @@ export function SquadScreen({
 }: SquadScreenProps): React.JSX.Element {
   const { managedClub: club } = resolveManagedClub(seasonKey, selectedClubSourceKey);
   const rule = getSeasonRule(seasonKey);
+  const transferState = useClubTransferState(seasonKey, club.sourceKey);
   const [selectedPlayer, setSelectedPlayer] = useState<KeyPlayer | null>(null);
+  const [squadNotice, setSquadNotice] = useState<string | null>(null);
 
-  const foreignOnPitch = club.keyPlayers.filter((p) => p.isForeign).length;
+  const soldSet = useMemo(
+    () => new Set(transferState.soldPlayerKeys),
+    [transferState.soldPlayerKeys],
+  );
+  const keptDeparturePlayers = useMemo(
+    () =>
+      transferState.departures
+        .filter((d) => d.decision === 'KEPT_IN_SQUAD')
+        .map((d) => d.player),
+    [transferState.departures],
+  );
+  const signedSet = useMemo(
+    () => new Set(transferState.signedPlayers.map((p) => p.sourceKey)),
+    [transferState.signedPlayers],
+  );
+  const keptSet = useMemo(
+    () => new Set(keptDeparturePlayers.map((p) => p.sourceKey)),
+    [keptDeparturePlayers],
+  );
+
+  // Geniş Kadro = Yeni İmzalar + Gönderilmekten Vazgeçilenler + Satılmamış Mevcut Kadro
+  const activeWideSquad = useMemo(() => {
+    const base = club.keyPlayers.filter((p) => !soldSet.has(p.sourceKey));
+    return [...transferState.signedPlayers, ...keptDeparturePlayers, ...base];
+  }, [club.keyPlayers, keptDeparturePlayers, soldSet, transferState.signedPlayers]);
+
+  const foreignOnPitch = activeWideSquad.filter((p) => p.isForeign).length;
   const maxOnPitch = rule.foreignRule.onPitchMax;
 
   const intlReport = useMemo(() => {
@@ -102,9 +135,20 @@ export function SquadScreen({
         </Text>
       </View>
 
+      {squadNotice && (
+        <View style={styles.noticeBox}>
+          <Text style={styles.noticeText}>✓ {squadNotice}</Text>
+        </View>
+      )}
+
+      {/* Active Wide Squad Header */}
+      <Text style={styles.sectionEyebrow}>
+        GENİŞ KADRO ({activeWideSquad.length} OYUNCU)
+      </Text>
+
       {/* Player List */}
       <View style={styles.listCard}>
-        {club.keyPlayers.map((player, idx) => {
+        {activeWideSquad.map((player, idx) => {
           const posStyle = getPositionBadgeColors(player.position);
           const fitness = Math.max(76, 98 - (idx % 5) * 4);
           const moraleHigh = idx % 3 !== 2;
@@ -155,6 +199,16 @@ export function SquadScreen({
                       <Text style={styles.intlPillText}>MİLLİ</Text>
                     </View>
                   )}
+                  {signedSet.has(player.sourceKey) && (
+                    <View style={styles.signedPill}>
+                      <Text style={styles.signedPillText}>YENİ</Text>
+                    </View>
+                  )}
+                  {keptSet.has(player.sourceKey) && (
+                    <View style={styles.keptPill}>
+                      <Text style={styles.keptPillText}>TUTULDU</Text>
+                    </View>
+                  )}
                 </View>
 
                 <View style={styles.metaRow}>
@@ -190,6 +244,83 @@ export function SquadScreen({
                 <Text style={styles.ovrLabel}>OVR</Text>
               </View>
             </Pressable>
+          );
+        })}
+      </View>
+
+      {/* Historical Window Departures — User Can Choose NOT to Send Them Away */}
+      <Text style={styles.sectionEyebrow}>
+        TRANSFER DÖNEMİNDE GÖNDERİLEN / AYRILACAK OYUNCULAR
+      </Text>
+      <Text style={styles.sectionHelp}>
+        Bu dönemde ayrılması planlanan oyuncuları görebilir, istersen &quot;Takımda Tut&quot; diyerek göndermekten vazgeçebilirsin.
+      </Text>
+      <View style={styles.listCard}>
+        {transferState.departures.map((dep, idx) => {
+          const feeM = (Number(dep.plannedFeeMinor) / 10_000_000).toFixed(1);
+          return (
+            <View
+              key={dep.id}
+              style={[styles.depRow, idx > 0 && styles.playerRowBorder]}
+            >
+              <View style={{ flex: 1 }}>
+                <View style={styles.nameRow}>
+                  <Text style={styles.playerName}>{dep.player.realName}</Text>
+                  <Text style={styles.depMetaPill}>
+                    {dep.player.position} • OVR {dep.player.overall}
+                  </Text>
+                </View>
+                <Text style={styles.depSub}>
+                  {dep.transferType} • Hedef: {dep.plannedDestination} • {feeM}M €
+                </Text>
+              </View>
+
+              {dep.decision === 'PENDING_EXIT' ? (
+                <View style={styles.depActions}>
+                  <Pressable
+                    style={styles.keepBtn}
+                    onPress={() => {
+                      keepDepartingPlayer(seasonKey, club.sourceKey, dep.id);
+                      setSquadNotice(
+                        `${dep.player.realName} gönderilmedi ve geniş kadroda tutuldu!`,
+                      );
+                    }}
+                  >
+                    <Text style={styles.keepBtnText}>TAKIMDA TUT</Text>
+                  </Pressable>
+                  <Pressable
+                    style={styles.sendBtn}
+                    onPress={() => {
+                      confirmDeparturePlayer(seasonKey, club.sourceKey, dep.id);
+                      setSquadNotice(
+                        `${dep.player.realName} (${dep.plannedDestination}) ayrılışı onaylandı (+${feeM}M €).`,
+                      );
+                    }}
+                  >
+                    <Text style={styles.sendBtnText}>GÖNDER</Text>
+                  </Pressable>
+                </View>
+              ) : (
+                <View
+                  style={[
+                    styles.depStatusPill,
+                    dep.decision === 'KEPT_IN_SQUAD'
+                      ? styles.keptPill
+                      : styles.exitedPill,
+                  ]}
+                >
+                  <Text
+                    style={
+                      dep.decision === 'KEPT_IN_SQUAD'
+                        ? styles.keptPillText
+                        : styles.exitedPillText
+                    }
+                  >
+                    {dep.decision === 'KEPT_IN_SQUAD' ? 'KADRODA TUTULDU' : 'GÖNDERİLDİ'}
+                  </Text>
+                </View>
+              )}
+            </View>
           );
         })}
       </View>
@@ -370,5 +501,114 @@ const styles = StyleSheet.create({
     color: TOKENS.colors.sky,
     fontSize: 9,
     fontWeight: '900',
+  },
+  noticeBox: {
+    backgroundColor: TOKENS.colors.emeraldBg,
+    borderRadius: 12,
+    padding: 10,
+    borderWidth: 1,
+    borderColor: 'rgba(184,243,74,0.35)',
+  },
+  noticeText: {
+    color: TOKENS.colors.emeraldSoft,
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  sectionEyebrow: {
+    color: TOKENS.colors.textMuted,
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 0.9,
+    marginTop: 4,
+  },
+  sectionHelp: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 12,
+    lineHeight: 17,
+    marginTop: -6,
+  },
+  signedPill: {
+    backgroundColor: TOKENS.colors.emeraldBg,
+    borderRadius: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+  },
+  signedPillText: {
+    color: TOKENS.colors.emerald,
+    fontSize: 9,
+    fontWeight: '900',
+  },
+  keptPill: {
+    backgroundColor: TOKENS.colors.goldBg,
+    borderRadius: 6,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+  },
+  keptPillText: {
+    color: TOKENS.colors.gold,
+    fontSize: 9,
+    fontWeight: '900',
+  },
+  exitedPill: {
+    backgroundColor: TOKENS.colors.cardElevated,
+    borderRadius: 6,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+  },
+  exitedPillText: {
+    color: TOKENS.colors.textMuted,
+    fontSize: 9,
+    fontWeight: '900',
+  },
+  depRow: {
+    padding: 12,
+    gap: 8,
+  },
+  depMetaPill: {
+    color: TOKENS.colors.gold,
+    fontSize: 11,
+    fontWeight: '800',
+  },
+  depSub: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 11,
+    marginTop: 2,
+  },
+  depActions: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 4,
+  },
+  keepBtn: {
+    flex: 1,
+    minHeight: 38,
+    borderRadius: 10,
+    backgroundColor: TOKENS.colors.emerald,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+  },
+  keepBtnText: {
+    color: '#081408',
+    fontSize: 11,
+    fontWeight: '900',
+  },
+  sendBtn: {
+    minHeight: 38,
+    borderRadius: 10,
+    backgroundColor: TOKENS.colors.cardElevated,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.borderStrong,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 14,
+  },
+  sendBtnText: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 11,
+    fontWeight: '800',
+  },
+  depStatusPill: {
+    alignSelf: 'flex-start',
   },
 });

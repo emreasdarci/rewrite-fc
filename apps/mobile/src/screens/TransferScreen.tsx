@@ -25,6 +25,16 @@ import {
   SigningCeremonyModal,
   type SigningCandidate,
 } from '../components/SigningCeremonyModal';
+import {
+  acceptIncomingOffer,
+  addSignedPlayerToSquad,
+  confirmDeparturePlayer,
+  keepDepartingPlayer,
+  maybeSpawnIncomingOffer,
+  negotiateIncomingOffer,
+  rejectIncomingOffer,
+  useClubTransferState,
+} from '../store/squadTransferStore';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
 export interface TransferScreenProps {
@@ -103,6 +113,7 @@ export function TransferScreen({
   const myClub =
     season.clubs.find((c) => c.sourceKey === selectedClubSourceKey) ??
     season.clubs[0]!;
+  const clubTransferState = useClubTransferState(seasonKey, myClub.sourceKey);
 
   // 14-Day Transfer Window & Pre-Season Camp Clock
   const [campDay, setCampDay] = useState<number>(1);
@@ -144,8 +155,9 @@ export function TransferScreen({
   const [activeCoachStyle, setActiveCoachStyle] = useState<string>('Gegenpress • 4-2-3-1');
   const [coachBanner, setCoachBanner] = useState<string | null>(null);
 
+  const totalCashMinor = cashMinor + clubTransferState.extraCashMinor;
   const availableBudgetMinor =
-    cashMinor > reservationsMinor ? cashMinor - reservationsMinor : 0n;
+    totalCashMinor > reservationsMinor ? totalCashMinor - reservationsMinor : 0n;
 
   // Combined Transferable Pool: League players + International Foreign Market
   const transferablePlayers = useMemo(() => {
@@ -275,10 +287,19 @@ export function TransferScreen({
       setReservationsMinor((r) => (r >= refundedMinor ? r - refundedMinor : 0n));
     }
 
+    // Every 2nd day in the window, a rival or European club may submit an incoming offer for one of our players
+    let incomingOfferNote = '';
+    if (nextDay % 2 === 0) {
+      const spawned = maybeSpawnIncomingOffer(seasonKey, myClub.sourceKey, nextDay);
+      if (spawned) {
+        incomingOfferNote = ` Ayrıca ${spawned.buyingClubName}, ${spawned.playerName} için teklif gönderdi!`;
+      }
+    }
+
     setDayBanner(
       resolvedCount > 0
-        ? `Gün ${nextDay}: ${resolvedCount} transfer teklifine kulüplerden yanıt geldi! "Teklifler" sekmesine bak.`
-        : `Gün ${nextDay}: Kamp devam ediyor. Yeni idman veya hazırlık maçı planlayabilirsin.`,
+        ? `Gün ${nextDay}: ${resolvedCount} transfer teklifine yanıt geldi!${incomingOfferNote}`
+        : `Gün ${nextDay}: Kamp devam ediyor.${incomingOfferNote || ' Yeni idman veya hazırlık maçı planlayabilirsin.'}`,
     );
   };
 
@@ -347,9 +368,14 @@ export function TransferScreen({
     );
   };
 
-  const pendingOrActionableCount = offers.filter(
-    (o) => o.status === 'PENDING' || o.status === 'ACCEPTED' || o.status === 'COUNTER_OFFER',
+  const openIncomingCount = clubTransferState.incomingOffers.filter(
+    (o) => o.status === 'OPEN',
   ).length;
+  const pendingOrActionableCount =
+    openIncomingCount +
+    offers.filter(
+      (o) => o.status === 'PENDING' || o.status === 'ACCEPTED' || o.status === 'COUNTER_OFFER',
+    ).length;
 
   const signingCandidate: SigningCandidate | null = signingOffer
     ? {
@@ -580,11 +606,164 @@ export function TransferScreen({
         </View>
       )}
 
-      {/* TAB 2: GECİKMELİ TEKLİF SONUÇLARI & İMZA TÖRENİ */}
+      {/* TAB 2: GELEN TEKLİFLER, GÖNDERİLENLER & GİDEN TEKLİFLER */}
       {subTab === 'offers' && (
         <View style={styles.bodySection}>
+          {/* Incoming Offers for OUR Players */}
           <Text style={styles.sectionLabel}>
-            GÖNDERİLEN TEKLİFLER (YANITLAR +1/+2 GÜN SONRA GELİR)
+            KENDİ OYUNCULARIMIZA GELEN TEKLİFLER ({openIncomingCount} AÇIK)
+          </Text>
+          <View style={styles.tableCard}>
+            {clubTransferState.incomingOffers.map((inc, idx) => (
+              <View
+                key={inc.id}
+                style={[styles.offerRowCard, idx > 0 && styles.rowBorder]}
+              >
+                <View style={styles.offerTop}>
+                  <Text style={styles.playerName}>
+                    {inc.playerName} ({inc.position} • OVR {inc.overall})
+                  </Text>
+                  <Text
+                    style={[
+                      styles.statusPill,
+                      inc.status === 'ACCEPTED'
+                        ? { color: TOKENS.colors.emerald }
+                        : inc.status === 'REJECTED'
+                          ? { color: TOKENS.colors.danger }
+                          : { color: TOKENS.colors.gold },
+                    ]}
+                  >
+                    {inc.status === 'OPEN'
+                      ? 'YENİ TEKLİF'
+                      : inc.status === 'ACCEPTED'
+                        ? 'SATILDI'
+                        : 'REDDEDİLDİ'}
+                  </Text>
+                </View>
+                <Text style={styles.clubSub}>
+                  Talip: {inc.buyingClubName} • Teklif: {formatEurM(inc.offeredFeeMinor)} • Gün {inc.receivedOnDay}
+                </Text>
+                <Text style={styles.offerMsg}>{inc.noteTr}</Text>
+
+                {inc.status === 'OPEN' && (
+                  <View style={styles.incomingActionRow}>
+                    <Pressable
+                      style={styles.incAcceptBtn}
+                      onPress={() => {
+                        const gained = acceptIncomingOffer(
+                          seasonKey,
+                          myClub.sourceKey,
+                          inc.id,
+                        );
+                        setDayBanner(
+                          `${inc.playerName}, ${inc.buyingClubName} kulübüne ${formatEurM(gained)} bedelle satıldı!`,
+                        );
+                      }}
+                    >
+                      <Text style={styles.incAcceptText}>KABUL ET (SAT)</Text>
+                    </Pressable>
+                    {!inc.negotiated && (
+                      <Pressable
+                        style={styles.incNegoBtn}
+                        onPress={() => {
+                          const msg = negotiateIncomingOffer(
+                            seasonKey,
+                            myClub.sourceKey,
+                            inc.id,
+                          );
+                          if (msg) setDayBanner(msg);
+                        }}
+                      >
+                        <Text style={styles.incNegoText}>+%20 İSTE</Text>
+                      </Pressable>
+                    )}
+                    <Pressable
+                      style={styles.incRejectBtn}
+                      onPress={() => {
+                        rejectIncomingOffer(seasonKey, myClub.sourceKey, inc.id);
+                        setDayBanner(
+                          `${inc.playerName} için gelen teklif reddedildi, oyuncu kadroda tutuldu.`,
+                        );
+                      }}
+                    >
+                      <Text style={styles.incRejectText}>REDDET</Text>
+                    </Pressable>
+                  </View>
+                )}
+              </View>
+            ))}
+          </View>
+
+          {/* Historical Window Departures — Keep or Send */}
+          <Text style={[styles.sectionLabel, { marginTop: 8 }]}>
+            DÖNEMDE GÖNDERİLECEK OYUNCULARIMIZ (GÖNDERME / TAKIMDA TUT)
+          </Text>
+          <View style={styles.tableCard}>
+            {clubTransferState.departures.map((dep, idx) => (
+              <View
+                key={dep.id}
+                style={[styles.offerRowCard, idx > 0 && styles.rowBorder]}
+              >
+                <View style={styles.offerTop}>
+                  <Text style={styles.playerName}>
+                    {dep.player.realName} ({dep.player.position} • OVR {dep.player.overall})
+                  </Text>
+                  <Text
+                    style={[
+                      styles.statusPill,
+                      dep.decision === 'KEPT_IN_SQUAD'
+                        ? { color: TOKENS.colors.emerald }
+                        : dep.decision === 'CONFIRMED_EXIT'
+                          ? { color: TOKENS.colors.textMuted }
+                          : { color: TOKENS.colors.gold },
+                    ]}
+                  >
+                    {dep.decision === 'PENDING_EXIT'
+                      ? dep.transferType
+                      : dep.decision === 'KEPT_IN_SQUAD'
+                        ? 'TAKIMDA TUTULDU'
+                        : 'GÖNDERİLDİ'}
+                  </Text>
+                </View>
+                <Text style={styles.clubSub}>
+                  Planlanan Kulüp: {dep.plannedDestination} • Bedel: {formatEurM(dep.plannedFeeMinor)}
+                </Text>
+                {dep.decision === 'PENDING_EXIT' && (
+                  <View style={styles.incomingActionRow}>
+                    <Pressable
+                      style={styles.incAcceptBtn}
+                      onPress={() => {
+                        keepDepartingPlayer(seasonKey, myClub.sourceKey, dep.id);
+                        setDayBanner(
+                          `${dep.player.realName} gönderilmedi — geniş kadroda tutuldu!`,
+                        );
+                      }}
+                    >
+                      <Text style={styles.incAcceptText}>TAKIMDA TUT (GÖNDERME)</Text>
+                    </Pressable>
+                    <Pressable
+                      style={styles.incRejectBtn}
+                      onPress={() => {
+                        const fee = confirmDeparturePlayer(
+                          seasonKey,
+                          myClub.sourceKey,
+                          dep.id,
+                        );
+                        setDayBanner(
+                          `${dep.player.realName}, ${dep.plannedDestination} kulübüne gönderildi (+${formatEurM(fee)}).`,
+                        );
+                      }}
+                    >
+                      <Text style={styles.incRejectText}>GÖNDER</Text>
+                    </Pressable>
+                  </View>
+                )}
+              </View>
+            ))}
+          </View>
+
+          <Text style={[styles.sectionLabel, { marginTop: 8 }]}>
+            GİDEN TEKLİFLERİMİZ (ALMAK İSTEDİKLERİMİZ • +1/+2 GÜN)
           </Text>
           {offers.length === 0 ? (
             <View style={styles.emptyCard}>
@@ -984,6 +1163,15 @@ export function TransferScreen({
                 : o,
             ),
           );
+          addSignedPlayerToSquad(seasonKey, myClub.sourceKey, {
+            sourceKey: signingOffer.playerKey,
+            realName: signingOffer.playerName,
+            aliasName: signingOffer.playerName,
+            position: signingOffer.position,
+            overall: signingOffer.overall,
+            isForeign: signingOffer.nationality !== 'Türkiye',
+            verifiedCore: false,
+          });
           setDayBanner(
             `RESMİ İMZA: ${signingOffer.playerName} (#${jerseyNumber}) ${myClub.realName} kadrosuna katıldı!`,
           );
@@ -1458,6 +1646,61 @@ const styles = StyleSheet.create({
   modalConfirmText: {
     color: '#081408',
     fontSize: 12,
+    fontWeight: '900',
+  },
+  offerMsg: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 11.5,
+    marginTop: 4,
+    lineHeight: 16,
+  },
+  incomingActionRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 8,
+  },
+  incAcceptBtn: {
+    flex: 1,
+    minHeight: 38,
+    borderRadius: 10,
+    backgroundColor: TOKENS.colors.emerald,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+  },
+  incAcceptText: {
+    color: '#081408',
+    fontSize: 11,
+    fontWeight: '900',
+  },
+  incNegoBtn: {
+    minHeight: 38,
+    borderRadius: 10,
+    backgroundColor: TOKENS.colors.goldBg,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+  },
+  incNegoText: {
+    color: TOKENS.colors.gold,
+    fontSize: 11,
+    fontWeight: '900',
+  },
+  incRejectBtn: {
+    minHeight: 38,
+    borderRadius: 10,
+    backgroundColor: TOKENS.colors.dangerBg,
+    borderWidth: 1,
+    borderColor: 'rgba(239,68,68,0.45)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 12,
+  },
+  incRejectText: {
+    color: TOKENS.colors.danger,
+    fontSize: 11,
     fontWeight: '900',
   },
 });
