@@ -1,9 +1,11 @@
-import React, { useMemo } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import {
   getSeasonRule,
   selectInternationalCallUps,
+  type KeyPlayer,
 } from '@rewrite-fc/engine';
+import { PlayerProfileModal } from '../components/PlayerProfileModal';
 import { resolveManagedClub } from '../store/careerStore';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
@@ -32,6 +34,7 @@ export function SquadScreen({
 }: SquadScreenProps): React.JSX.Element {
   const { managedClub: club } = resolveManagedClub(seasonKey, selectedClubSourceKey);
   const rule = getSeasonRule(seasonKey);
+  const [selectedPlayer, setSelectedPlayer] = useState<KeyPlayer | null>(null);
 
   const foreignOnPitch = club.keyPlayers.filter((p) => p.isForeign).length;
   const maxOnPitch = rule.foreignRule.onPitchMax;
@@ -107,12 +110,13 @@ export function SquadScreen({
           const moraleHigh = idx % 3 !== 2;
 
           return (
-            <View
+            <Pressable
               key={player.sourceKey}
               style={[
                 styles.playerRow,
                 idx > 0 && styles.playerRowBorder,
               ]}
+              onPress={() => setSelectedPlayer(player)}
             >
               {/* Position Badge */}
               <View style={[styles.posBadge, { backgroundColor: posStyle.bg }]}>
@@ -185,10 +189,17 @@ export function SquadScreen({
                 <Text style={[styles.ovrText, TABULAR_NUMS]}>{player.overall}</Text>
                 <Text style={styles.ovrLabel}>OVR</Text>
               </View>
-            </View>
+            </Pressable>
           );
         })}
       </View>
+
+      <PlayerProfileModal
+        player={selectedPlayer}
+        clubName={club.realName}
+        clubVisuals={club.visuals}
+        onClose={() => setSelectedPlayer(null)}
+      />
     </ScrollView>
   );
 }

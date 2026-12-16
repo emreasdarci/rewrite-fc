@@ -1,7 +1,7 @@
 import React from 'react';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
-export type TabKey = 'merkez' | 'kadro' | 'taktik' | 'transfer' | 'lig';
+export type TabKey = 'merkez' | 'kadro' | 'taktik' | 'transfer' | 'daha';
 
 export interface TabIconProps {
   tab: TabKey;
@@ -68,17 +68,12 @@ export function TabIcon({ tab, color, size = 22 }: TabIconProps): React.JSX.Elem
           />
         </Svg>
       );
-    case 'lig':
+    case 'daha':
       return (
         <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-          <Path
-            d="M8 4H16V10C16 12.21 14.21 14 12 14C9.79 14 8 12.21 8 10V4Z"
-            stroke={color}
-            strokeWidth={1.8}
-          />
-          <Path d="M12 14V19M8.5 19H15.5" stroke={color} strokeWidth={1.8} strokeLinecap="round" />
-          <Path d="M8 6H5V8.5C5 9.88 6.12 11 7.5 11H8" stroke={color} strokeWidth={1.6} />
-          <Path d="M16 6H19V8.5C19 9.88 17.88 11 16.5 11H16" stroke={color} strokeWidth={1.6} />
+          <Circle cx={6} cy={12} r={2} fill={color} />
+          <Circle cx={12} cy={12} r={2} fill={color} />
+          <Circle cx={18} cy={12} r={2} fill={color} />
         </Svg>
       );
   }

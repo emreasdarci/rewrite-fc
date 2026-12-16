@@ -7,12 +7,15 @@ import {
   View,
 } from 'react-native';
 import Svg, { Circle, Line, Rect, Text as SvgText } from 'react-native-svg';
+import type { TeamTactics } from '@rewrite-fc/engine';
 import { resolveManagedClub } from '../store/careerStore';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
 export interface TacticsScreenProps {
   seasonKey: string;
   selectedClubSourceKey: string;
+  tactics: TeamTactics;
+  onChangeTactics: (next: TeamTactics) => void;
 }
 
 type FormationKey = '4-2-3-1' | '4-3-3' | '4-4-2' | '3-5-2';
@@ -131,12 +134,19 @@ function TacticalSliderRow({
 export function TacticsScreen({
   seasonKey,
   selectedClubSourceKey,
+  tactics,
+  onChangeTactics,
 }: TacticsScreenProps): React.JSX.Element {
   const [formation, setFormation] = useState<FormationKey>('4-2-3-1');
-  const [press, setPress] = useState<number>(65);
-  const [tempo, setTempo] = useState<number>(60);
-  const [width, setWidth] = useState<number>(55);
-  const [defLine, setDefLine] = useState<number>(50);
+  const press = Math.round(tactics.press / 100);
+  const tempo = Math.round(tactics.tempo / 100);
+  const width = Math.round(tactics.width / 100);
+  const defLine = Math.round(tactics.defensiveLine / 100);
+
+  const setPress = (v: number) => onChangeTactics({ ...tactics, press: v * 100 });
+  const setTempo = (v: number) => onChangeTactics({ ...tactics, tempo: v * 100 });
+  const setWidth = (v: number) => onChangeTactics({ ...tactics, width: v * 100 });
+  const setDefLine = (v: number) => onChangeTactics({ ...tactics, defensiveLine: v * 100 });
 
   const { managedClub: club } = resolveManagedClub(seasonKey, selectedClubSourceKey);
   const nodes = FORMATIONS[formation];

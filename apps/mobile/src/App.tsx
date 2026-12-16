@@ -11,19 +11,20 @@ import {
   SUPPORTED_SEASON_KEYS,
   type ScheduleConfig,
   type ScheduleMode,
+  type TeamTactics,
 } from '@rewrite-fc/engine';
 import { TabIcon, type TabKey } from './components/TabIcons';
 import { AuthScreen } from './screens/AuthScreen';
 import { GroupLobbyScreen } from './screens/GroupLobbyScreen';
 import { HubScreen } from './screens/HubScreen';
-import { LeagueScreen } from './screens/LeagueScreen';
 import { MatchBroadcastScreen } from './screens/MatchBroadcastScreen';
+import { MoreScreen } from './screens/MoreScreen';
 import { SeasonSetupScreen } from './screens/SeasonSetupScreen';
 import { SplashScreen } from './screens/SplashScreen';
 import { SquadScreen } from './screens/SquadScreen';
 import { TacticsScreen } from './screens/TacticsScreen';
 import { TransferScreen } from './screens/TransferScreen';
-import { loadAuthToken } from './services/tokenStore';
+import { clearAuthToken, loadAuthToken } from './services/tokenStore';
 import { TOKENS } from './theme/tokens';
 
 export interface MobileAppBootstrap {
@@ -41,12 +42,20 @@ export function getMobileAppBootstrap(): MobileAppBootstrap {
 }
 
 const TABS: ReadonlyArray<{ key: TabKey; label: string }> = [
-  { key: 'merkez', label: 'Merkez' },
+  { key: 'merkez', label: 'Kulüp' },
   { key: 'kadro', label: 'Kadro' },
   { key: 'taktik', label: 'Taktik' },
   { key: 'transfer', label: 'Transfer' },
-  { key: 'lig', label: 'Lig' },
+  { key: 'daha', label: 'Daha Fazla' },
 ];
+
+const INITIAL_TACTICS: TeamTactics = {
+  press: 6500,
+  tempo: 6000,
+  width: 5500,
+  defensiveLine: 5000,
+  mentality: 'balanced',
+};
 
 export default function App(): React.JSX.Element {
   const [stage, setStage] = useState<
@@ -59,6 +68,8 @@ export default function App(): React.JSX.Element {
   const [selectedClubKey, setSelectedClubKey] = useState<string | null>(null);
   const [scheduleMode, setScheduleMode] = useState<ScheduleMode>('INSTANT_READY');
   const [scheduleConfig, setScheduleConfig] = useState<ScheduleConfig>({});
+  const [tactics, setTactics] = useState<TeamTactics>(INITIAL_TACTICS);
+  const [reduceMotion, setReduceMotion] = useState<boolean>(false);
   const [inviteCode, setInviteCode] = useState<string>('RF0001');
   const [activeTab, setActiveTab] = useState<TabKey>('merkez');
   const [inLiveMatch, setInLiveMatch] = useState<boolean>(false);
@@ -142,6 +153,8 @@ export default function App(): React.JSX.Element {
       <MatchBroadcastScreen
         seasonKey={selectedSeason}
         selectedClubSourceKey={selectedClubKey}
+        initialTactics={tactics}
+        reduceMotion={reduceMotion}
         onBack={() => setInLiveMatch(false)}
       />
     );
@@ -172,6 +185,8 @@ export default function App(): React.JSX.Element {
           <TacticsScreen
             seasonKey={selectedSeason}
             selectedClubSourceKey={selectedClubKey}
+            tactics={tactics}
+            onChangeTactics={setTactics}
           />
         )}
         {activeTab === 'transfer' && (
@@ -180,22 +195,30 @@ export default function App(): React.JSX.Element {
             selectedClubSourceKey={selectedClubKey}
           />
         )}
-        {activeTab === 'lig' && (
-          <LeagueScreen
+        {activeTab === 'daha' && (
+          <MoreScreen
             seasonKey={selectedSeason}
             selectedClubSourceKey={selectedClubKey}
             scheduleMode={scheduleMode}
             scheduleConfig={scheduleConfig}
+            reduceMotion={reduceMotion}
+            onToggleReduceMotion={() => setReduceMotion((r) => !r)}
+            onChangeSeason={() => setStage('setup')}
+            onLogout={() => {
+              void clearAuthToken();
+              setHasSavedToken(false);
+              setStage('auth');
+            }}
           />
         )}
       </View>
 
-      {/* 5-Tab Bottom Navigation Bar */}
+      {/* 5-Tab Bottom Navigation Bar: Kulüp, Kadro, Taktik, Transfer, Daha Fazla */}
       <View style={styles.tabBar}>
         {TABS.map((tab) => {
           const active = activeTab === tab.key;
           const color = active
-            ? TOKENS.colors.emeraldSoft
+            ? TOKENS.colors.emerald
             : TOKENS.colors.textSecondary;
 
           return (
@@ -256,7 +279,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   tabLabelActive: {
-    color: TOKENS.colors.emeraldSoft,
+    color: TOKENS.colors.emerald,
     fontWeight: '800',
   },
 });

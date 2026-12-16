@@ -1,13 +1,23 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   Modal,
   Pressable,
   SafeAreaView,
+  ScrollView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import {
+  getRefereeArchetype,
+  getSeasonRule,
+  simulateMatch,
+  type MatchEvent,
+  type MatchPlayerInput,
+  type TeamTactics,
+} from '@rewrite-fc/engine';
+import { CinematicOverlay } from '../components/CinematicOverlay';
 import { ClubShield } from '../components/ClubShield';
 import {
   Pitch3DScene,
@@ -15,110 +25,227 @@ import {
 } from '../components/Pitch3DScene';
 import { TacticalPitch2D } from '../components/TacticalPitch2D';
 import { resolveManagedClub } from '../store/careerStore';
-import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
+import {
+  TABULAR_NUMS,
+  TOKENS,
+  getEraLabelTr,
+  getHistoricalVisualEra,
+} from '../theme/tokens';
 
 export interface MatchBroadcastScreenProps {
   seasonKey: string;
   selectedClubSourceKey: string;
+  initialTactics: TeamTactics;
+  reduceMotion?: boolean;
   onBack: () => void;
 }
 
-type BannerKind = 'GOAL' | 'VAR' | 'RED' | 'MANAGER';
-
-interface EventBanner {
-  kind: BannerKind;
-  title: string;
-  subtitle: string;
+function toRoleGroup(pos: string): MatchPlayerInput['position'] {
+  const u = pos.toUpperCase();
+  if (u === 'GK') return 'GK';
+  if (['CB', 'LB', 'RB', 'DEF'].includes(u)) return 'DEF';
+  if (['CDM', 'CM', 'CAM', 'LM', 'RM', 'MID'].includes(u)) return 'MID';
+  return 'FWD';
 }
 
-const BANNER_STYLES: Readonly<Record<BannerKind, { bg: string; accent: string }>> = {
-  GOAL: { bg: TOKENS.colors.emeraldBg, accent: TOKENS.colors.emeraldSoft },
-  VAR: { bg: TOKENS.colors.amberBg, accent: TOKENS.colors.amberSoft },
-  RED: { bg: TOKENS.colors.dangerBg, accent: TOKENS.colors.danger },
-  MANAGER: { bg: TOKENS.colors.skyBg, accent: TOKENS.colors.sky },
-};
-
-const BENCH_PLAYERS = [
-  { id: 'b1', name: 'Semih Şentürk', pos: 'ST', ovr: 79 },
-  { id: 'b2', name: 'Selçuk Şahin', pos: 'CDM', ovr: 76 },
-  { id: 'b3', name: 'Caner Erkin', pos: 'LW', ovr: 78 },
-] as const;
+function buildStartingXI(
+  prefix: string,
+  keyPlayers: ReadonlyArray<{
+    sourceKey: string;
+    realName: string;
+    position: string;
+    overall: number;
+    isForeign: boolean;
+  }>,
+  baseOverall: number,
+): MatchPlayerInput[] {
+  const xi: MatchPlayerInput[] = keyPlayers.slice(0, 11).map((p) => ({
+    id: p.sourceKey,
+    name: p.realName,
+    position: toRoleGroup(p.position),
+    overall: p.overall,
+    isForeign: p.isForeign,
+  }));
+  const fillRoles: readonly MatchPlayerInput['position'][] = [
+    'GK', 'DEF', 'DEF', 'DEF', 'DEF', 'MID', 'MID', 'MID', 'FWD', 'FWD', 'FWD',
+  ];
+  while (xi.length < 11) {
+    const idx = xi.length;
+    xi.push({
+      id: `${prefix}-fill-${idx}`,
+      name: `Oyuncu #${idx + 1}`,
+      position: fillRoles[idx] ?? 'MID',
+      overall: baseOverall,
+      isForeign: false,
+    });
+  }
+  return xi;
+}
 
 export function MatchBroadcastScreen({
   seasonKey,
   selectedClubSourceKey,
+  initialTactics,
+  reduceMotion = false,
   onBack,
 }: MatchBroadcastScreenProps): React.JSX.Element {
   const { managedClub: home, opponentClub: away } = resolveManagedClub(
     seasonKey,
     selectedClubSourceKey,
   );
+  const rule = getSeasonRule(seasonKey);
+  const era = getHistoricalVisualEra(seasonKey);
 
-  // Persistent match state (never reset when toggling 2D <-> 3D)
+  // Run REAL deterministic @rewrite-fc/engine simulation (visual layer never decides outcome!)
+  const simulation = useMemo(() => {
+    return simulateMatch({
+      seed: 202601 + home.reputation * 17 + away.reputation * 13,
+      varEnabled: rule.varEnabled,
+      referee: getRefereeArchetype('ref-05'),
+      home: {
+        teamId: home.sourceKey,
+        name: home.realName,
+        startingXI: buildStartingXI(
+          home.sourceKey,
+          home.keyPlayers,
+          home.squadGenerationPolicy.calibratedTeamStrength,
+        ),
+        bench: [],
+        tactics: initialTactics,
+      },
+      away: {
+        teamId: away.sourceKey,
+        name: away.realName,
+        startingXI: buildStartingXI(
+          away.sourceKey,
+          away.keyPlayers,
+          away.squadGenerationPolicy.calibratedTeamStrength,
+        ),
+        bench: [],
+        tactics: {
+          press: 5200,
+          tempo: 5200,
+          width: 5000,
+          defensiveLine: 5000,
+          mentality: 'balanced',
+        },
+      },
+    });
+  }, [away, home, initialTactics, rule.varEnabled]);
+
+  // Playback cursor over real engine events (preserved across 2D <-> 3D switches)
+  const [showTunnel, setShowTunnel] = useState<boolean>(true);
   const [viewMode, setViewMode] = useState<'2d' | '3d'>('2d');
-  const [cameraMode, setCameraMode] = useState<'full3d' | 'cutscene'>('full3d');
-  const [minute, setMinute] = useState<number>(64);
-  const [homeGoals, setHomeGoals] = useState<number>(2);
-  const [awayGoals] = useState<number>(1);
-  const [ballX, setBallX] = useState<number>(58);
-  const [ballY, setBallY] = useState<number>(46);
+  const [cursor, setCursor] = useState<number>(0);
+  const [paused, setPaused] = useState<boolean>(false);
   const [fps, setFps] = useState<number>(60);
-  const [press, setPress] = useState<number>(65);
-  const [tempo, setTempo] = useState<number>(60);
-  const [homeMgr, setHomeMgr] = useState<ManagerAnimationState>('idle');
-  const [awayMgr, setAwayMgr] = useState<ManagerAnimationState>('idle');
-  const [commentary, setCommentary] = useState<string>(
-    "64' Orta sahada yüksek pres! Ev sahibi hızlı atağa çıkıyor.",
-  );
+  const [pressPct, setPressPct] = useState<number>(Math.round(initialTactics.press / 100));
+  const [tempoPct, setTempoPct] = useState<number>(Math.round(initialTactics.tempo / 100));
   const [tacticsOpen, setTacticsOpen] = useState<boolean>(false);
   const [subOpen, setSubOpen] = useState<boolean>(false);
-  const [usedSubs, setUsedSubs] = useState<Record<string, boolean>>({});
-  const [banner, setBanner] = useState<EventBanner | null>(null);
+  const [liveNotes, setLiveNotes] = useState<string[]>([]);
 
-  const bannerAnim = useRef(new Animated.Value(0)).current;
+  const toastOpacity = useRef(new Animated.Value(0)).current;
 
-  // Smooth 2D ball interpolation & match clock tick (preserved across 2D/3D switches)
   useEffect(() => {
-    const id = setInterval(() => {
-      setMinute((m) => (m < 90 ? m + 1 : 90));
-      setBallX((x) => 25 + ((x + 13) % 55));
-      setBallY((y) => 22 + ((y + 17) % 56));
-    }, 1800);
-    return () => clearInterval(id);
-  }, []);
+    if (showTunnel || paused) return;
+    const timer = setInterval(() => {
+      setCursor((prev) =>
+        prev + 1 < simulation.events.length ? prev + 1 : prev,
+      );
+    }, 550);
+    return () => clearInterval(timer);
+  }, [paused, showTunnel, simulation.events.length]);
 
-  const triggerBanner = (next: EventBanner, mgrState: ManagerAnimationState): void => {
-    setBanner(next);
-    setHomeMgr(mgrState);
-    setAwayMgr(mgrState === 'celebration' ? 'protest' : 'idle');
-    setCameraMode('cutscene');
-    setCommentary(`${minute}' ${next.title} — ${next.subtitle}`);
+  const seenEvents: MatchEvent[] = simulation.events.slice(0, cursor + 1);
+  const latestEvent = seenEvents[seenEvents.length - 1];
 
-    bannerAnim.setValue(0);
-    Animated.sequence([
-      Animated.timing(bannerAnim, {
+  // Derive live score, minute, ball coordinates & momentum strictly from engine events
+  let liveHomeGoals = 0;
+  let liveAwayGoals = 0;
+  let homeMomentumCount = 1;
+  let awayMomentumCount = 1;
+
+  for (const ev of seenEvents) {
+    if (ev.type === 'GOAL') {
+      if (ev.side === 'home') liveHomeGoals += 1;
+      if (ev.side === 'away') liveAwayGoals += 1;
+    }
+  }
+  for (const ev of seenEvents.slice(-14)) {
+    if (ev.side === 'home') homeMomentumCount += 1;
+    if (ev.side === 'away') awayMomentumCount += 1;
+  }
+
+  const momentumHomePct = Math.round(
+    (homeMomentumCount / (homeMomentumCount + awayMomentumCount)) * 100,
+  );
+  const liveMinute = latestEvent?.minute ?? 1;
+  const ballX = latestEvent ? Math.round(latestEvent.pitchPos.x / 10) : 50;
+  const ballY = latestEvent ? Math.round((latestEvent.pitchPos.y / 680) * 100) : 50;
+  const isFinished = cursor >= simulation.events.length - 1;
+
+  const isCritical =
+    latestEvent?.type === 'GOAL' ||
+    latestEvent?.type === 'VAR_REVIEW' ||
+    latestEvent?.type === 'RED';
+
+  useEffect(() => {
+    if (!isCritical) return;
+    toastOpacity.setValue(1);
+    if (!reduceMotion) {
+      Animated.timing(toastOpacity, {
         toValue: 1,
-        duration: 240,
+        duration: 180,
         useNativeDriver: true,
-      }),
-      Animated.delay(2200),
-      Animated.timing(bannerAnim, {
-        toValue: 0,
-        duration: 220,
-        useNativeDriver: true,
-      }),
-    ]).start(() => {
-      setBanner(null);
-      setCameraMode('full3d');
-      setHomeMgr('idle');
-      setAwayMgr('idle');
-    });
-  };
+      }).start();
+    }
+  }, [cursor, isCritical, reduceMotion, toastOpacity]);
+
+  const homeMgrState: ManagerAnimationState =
+    latestEvent?.type === 'GOAL' && latestEvent.side === 'home'
+      ? 'celebration'
+      : latestEvent?.type === 'RED' && latestEvent.side === 'home'
+        ? 'protest'
+        : 'idle';
+
+  const awayMgrState: ManagerAnimationState =
+    latestEvent?.type === 'GOAL' && latestEvent.side === 'away'
+      ? 'celebration'
+      : latestEvent?.type === 'RED' && latestEvent.side === 'away'
+        ? 'protest'
+        : 'idle';
+
+  const recentFeed = [...seenEvents]
+    .filter((e) =>
+      ['GOAL', 'SHOT', 'SAVE', 'YELLOW', 'RED', 'VAR_REVIEW', 'CHANCE'].includes(
+        e.type,
+      ),
+    )
+    .slice(-5)
+    .reverse();
 
   return (
     <SafeAreaView style={styles.root}>
-      {/* Top Broadcast Scoreboard Bar */}
-      <View style={styles.scoreboard}>
+      {/* Skippable Tunnel Walkout Cinematic */}
+      <CinematicOverlay
+        visible={showTunnel}
+        kind="TUNNEL"
+        title={`${home.realName} — ${away.realName}`}
+        subtitle={`${seasonKey} • ${getEraLabelTr(era)} • ${rule.varEnabled ? 'VAR Aktif' : 'VAR Yok'}`}
+        accentColor={TOKENS.colors.emerald}
+        reduceMotion={reduceMotion}
+        onDismiss={() => setShowTunnel(false)}
+      />
+
+      {/* Top Broadcast Scoreboard Bar (Era Styled) */}
+      <View
+        style={[
+          styles.scoreboard,
+          era === 'retro' && styles.scoreboardRetro,
+          era === 'transition' && styles.scoreboardTransition,
+        ]}
+      >
         <Pressable style={styles.backBtn} onPress={onBack}>
           <Text style={styles.backText}>←</Text>
         </Pressable>
@@ -137,10 +264,12 @@ export function MatchBroadcastScreen({
 
           <View style={styles.scoreBox}>
             <Text style={[styles.scoreDigits, TABULAR_NUMS]}>
-              {homeGoals} - {awayGoals}
+              {liveHomeGoals} - {liveAwayGoals}
             </Text>
             <View style={styles.clockPill}>
-              <Text style={[styles.clockText, TABULAR_NUMS]}>{minute}&apos;</Text>
+              <Text style={[styles.clockText, TABULAR_NUMS]}>
+                {isFinished ? 'MS' : `${liveMinute}'`}
+              </Text>
             </View>
           </View>
 
@@ -156,45 +285,32 @@ export function MatchBroadcastScreen({
           </View>
         </View>
 
-        <View style={styles.fpsPill}>
-          <Text style={[styles.fpsText, TABULAR_NUMS]}>{fps}</Text>
+        <View style={styles.eraTag}>
+          <Text style={[styles.eraTagText, TABULAR_NUMS]}>
+            {viewMode === '3d' ? `${fps} FPS` : getEraLabelTr(era).split(' ')[0]}
+          </Text>
         </View>
       </View>
 
-      {/* Main Pitch Stage */}
-      <View style={styles.stage}>
-        {/* Animated Event Banner Toast */}
-        {banner !== null && (
-          <Animated.View
-            style={[
-              styles.toastBanner,
-              {
-                backgroundColor: BANNER_STYLES[banner.kind].bg,
-                borderColor: BANNER_STYLES[banner.kind].accent,
-                opacity: bannerAnim,
-                transform: [
-                  {
-                    translateY: bannerAnim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [-18, 0],
-                    }),
-                  },
-                ],
-              },
-            ]}
-          >
-            <Text
-              style={[
-                styles.toastTitle,
-                { color: BANNER_STYLES[banner.kind].accent },
-              ]}
-            >
-              {banner.title}
+      {/* Main Match Stage */}
+      <ScrollView contentContainerStyle={styles.stage}>
+        {/* Critical Event Banner */}
+        {isCritical && latestEvent && (
+          <Animated.View style={[styles.toastBanner, { opacity: toastOpacity }]}>
+            <Text style={styles.toastTitle}>
+              {latestEvent.type === 'GOAL'
+                ? 'GOOOOOL!'
+                : latestEvent.type === 'VAR_REVIEW'
+                  ? 'VAR İNCELEMESİ'
+                  : 'KIRMIZI KART!'}
             </Text>
-            <Text style={styles.toastSub}>{banner.subtitle}</Text>
+            <Text style={styles.toastSub}>
+              {latestEvent.minute}&apos; • {latestEvent.side === 'home' ? home.realName : away.realName}
+            </Text>
           </Animated.View>
         )}
 
+        {/* 2D Default Pitch or Isolated 3D Prototype */}
         {viewMode === '2d' ? (
           <View style={styles.pitch2dWrap}>
             <TacticalPitch2D
@@ -208,7 +324,7 @@ export function MatchBroadcastScreen({
               }}
               ballX={ballX}
               ballY={ballY}
-              carrierIndex={7}
+              carrierIndex={latestEvent ? latestEvent.zone + 3 : 7}
             />
           </View>
         ) : (
@@ -222,117 +338,100 @@ export function MatchBroadcastScreen({
                 primaryColor: away.visuals.primaryColor,
                 secondaryColor: away.visuals.secondaryColor,
               }}
-              homeManagerState={homeMgr}
-              awayManagerState={awayMgr}
-              cameraMode={cameraMode}
+              homeManagerState={homeMgrState}
+              awayManagerState={awayMgrState}
+              cameraMode={isCritical ? 'cutscene' : 'full3d'}
               onFpsUpdate={setFps}
             />
           </View>
         )}
 
-        {/* Quick Broadcast Event Preview Strip */}
-        <View style={styles.eventTriggerRow}>
-          <Pressable
-            style={styles.eventChip}
-            onPress={() => {
-              setHomeGoals((g) => g + 1);
-              triggerBanner(
-                { kind: 'GOAL', title: 'GOL!', subtitle: `${home.realName} ağları havalandırdı!` },
-                'celebration',
-              );
-            }}
-          >
-            <Text style={[styles.eventChipText, { color: TOKENS.colors.emeraldSoft }]}>
-              + GOL
+        {/* Live Momentum Bar */}
+        <View style={styles.momentumCard}>
+          <View style={styles.momentumTop}>
+            <Text style={styles.momentumLabel}>MOMENTUM</Text>
+            <Text style={[styles.momentumPct, TABULAR_NUMS]}>
+              %{momentumHomePct} — %{100 - momentumHomePct}
             </Text>
-          </Pressable>
-          <Pressable
-            style={styles.eventChip}
-            onPress={() =>
-              triggerBanner(
-                { kind: 'VAR', title: 'VAR İNCELEMESİ', subtitle: 'Ceza sahası pozisyonu kontrol ediliyor.' },
-                'protest',
-              )
-            }
-          >
-            <Text style={[styles.eventChipText, { color: TOKENS.colors.amberSoft }]}>
-              VAR
-            </Text>
-          </Pressable>
-          <Pressable
-            style={styles.eventChip}
-            onPress={() =>
-              triggerBanner(
-                { kind: 'RED', title: 'KIRMIZI KART', subtitle: 'Sert müdahale sonrası oyun dışı!' },
-                'protest',
-              )
-            }
-          >
-            <Text style={[styles.eventChipText, { color: TOKENS.colors.danger }]}>
-              KIRMIZI
-            </Text>
-          </Pressable>
+          </View>
+          <View style={styles.momentumTrack}>
+            <View
+              style={[
+                styles.momentumHome,
+                { width: `${momentumHomePct}%` },
+              ]}
+            />
+          </View>
         </View>
-      </View>
+
+        {/* Live Event Feed (from real engine events) */}
+        <View style={styles.feedCard}>
+          <Text style={styles.momentumLabel}>CANLI OLAY AKIŞI</Text>
+          {liveNotes.map((n, i) => (
+            <Text key={`note-${i}`} style={styles.feedNote}>
+              • {n}
+            </Text>
+          ))}
+          {recentFeed.map((ev) => (
+            <View key={ev.seq} style={styles.feedRow}>
+              <Text style={[styles.feedMin, TABULAR_NUMS]}>{ev.minute}&apos;</Text>
+              <Text style={styles.feedText}>
+                {ev.type} • {ev.side === 'home' ? home.realName : away.realName}
+              </Text>
+            </View>
+          ))}
+        </View>
+      </ScrollView>
 
       {/* Bottom Live-Intervention Dock */}
       <View style={styles.dock}>
-        <View style={styles.tickerBox}>
-          <View style={styles.tickerDot} />
-          <Text style={styles.tickerText} numberOfLines={2}>
-            {commentary}
-          </Text>
-        </View>
-
         <View style={styles.dockActions}>
           <Pressable
             style={[styles.dockBtn, styles.dockBtnPrimary]}
             onPress={() => setViewMode((v) => (v === '2d' ? '3d' : '2d'))}
           >
             <Text style={styles.dockBtnPrimaryText}>
-              {viewMode === '2d' ? '3D GÖRÜNÜM' : '2D TAKTİK'}
+              {viewMode === '2d' ? '3D PROTOTİP' : '2D TAKTİK'}
             </Text>
           </Pressable>
 
-          <Pressable
-            style={styles.dockBtn}
-            onPress={() => setTacticsOpen(true)}
-          >
-            <Text style={styles.dockBtnText}>Taktik ({press}%)</Text>
+          <Pressable style={styles.dockBtn} onPress={() => setPaused((p) => !p)}>
+            <Text style={styles.dockBtnText}>{paused ? 'DEVAM' : 'DURAKLAT'}</Text>
           </Pressable>
 
-          <Pressable
-            style={styles.dockBtn}
-            onPress={() => setSubOpen(true)}
-          >
+          <Pressable style={styles.dockBtn} onPress={() => setTacticsOpen(true)}>
+            <Text style={styles.dockBtnText}>Taktik</Text>
+          </Pressable>
+
+          <Pressable style={styles.dockBtn} onPress={() => setSubOpen(true)}>
             <Text style={styles.dockBtnText}>Değişiklik</Text>
           </Pressable>
         </View>
       </View>
 
-      {/* Quick Tactics Sheet Modal */}
+      {/* Quick Tactics Modal */}
       <Modal visible={tacticsOpen} transparent animationType="slide">
         <View style={styles.modalBackdrop}>
           <View style={styles.modalSheet}>
             <Text style={styles.modalTitle}>CANLI TAKTİK MÜDAHALE</Text>
-            <View style={styles.quickControlRow}>
-              <Text style={styles.quickLabel}>Pres Yoğunluğu: %{press}</Text>
+            <View style={styles.quickRow}>
+              <Text style={styles.quickLabel}>Pres: %{pressPct}</Text>
               <View style={styles.quickBtns}>
-                <Pressable style={styles.miniBtn} onPress={() => setPress((p) => Math.max(20, p - 10))}>
+                <Pressable style={styles.miniBtn} onPress={() => setPressPct((p) => Math.max(20, p - 10))}>
                   <Text style={styles.miniBtnText}>−</Text>
                 </Pressable>
-                <Pressable style={styles.miniBtn} onPress={() => setPress((p) => Math.min(100, p + 10))}>
+                <Pressable style={styles.miniBtn} onPress={() => setPressPct((p) => Math.min(100, p + 10))}>
                   <Text style={styles.miniBtnText}>+</Text>
                 </Pressable>
               </View>
             </View>
-            <View style={styles.quickControlRow}>
-              <Text style={styles.quickLabel}>Oyun Temposu: %{tempo}</Text>
+            <View style={styles.quickRow}>
+              <Text style={styles.quickLabel}>Tempo: %{tempoPct}</Text>
               <View style={styles.quickBtns}>
-                <Pressable style={styles.miniBtn} onPress={() => setTempo((t) => Math.max(20, t - 10))}>
+                <Pressable style={styles.miniBtn} onPress={() => setTempoPct((t) => Math.max(20, t - 10))}>
                   <Text style={styles.miniBtnText}>−</Text>
                 </Pressable>
-                <Pressable style={styles.miniBtn} onPress={() => setTempo((t) => Math.min(100, t + 10))}>
+                <Pressable style={styles.miniBtn} onPress={() => setTempoPct((t) => Math.min(100, t + 10))}>
                   <Text style={styles.miniBtnText}>+</Text>
                 </Pressable>
               </View>
@@ -341,7 +440,10 @@ export function MatchBroadcastScreen({
               style={styles.modalCloseBtn}
               onPress={() => {
                 setTacticsOpen(false);
-                setCommentary(`${minute}' Taktik güncellendi: Pres %${press}, Tempo %${tempo}.`);
+                setLiveNotes((prev) => [
+                  `${liveMinute}' Taktik komutu: Pres %${pressPct}, Tempo %${tempoPct}`,
+                  ...prev.slice(0, 2),
+                ]);
               }}
             >
               <Text style={styles.modalCloseText}>UYGULA</Text>
@@ -355,26 +457,24 @@ export function MatchBroadcastScreen({
         <View style={styles.modalBackdrop}>
           <View style={styles.modalSheet}>
             <Text style={styles.modalTitle}>OYUNCU DEĞİŞİKLİĞİ</Text>
-            {BENCH_PLAYERS.map((p) => {
-              const used = Boolean(usedSubs[p.id]);
-              return (
-                <Pressable
-                  key={p.id}
-                  style={[styles.subRow, used && { opacity: 0.45 }]}
-                  disabled={used}
-                  onPress={() => {
-                    setUsedSubs((prev) => ({ ...prev, [p.id]: true }));
-                    setSubOpen(false);
-                    setCommentary(`${minute}' Değişiklik: ${p.name} (${p.pos}) oyuna girdi!`);
-                  }}
-                >
-                  <Text style={styles.subName}>{p.name}</Text>
-                  <Text style={[styles.subMeta, TABULAR_NUMS]}>
-                    {p.pos} • OVR {p.ovr}
-                  </Text>
-                </Pressable>
-              );
-            })}
+            {home.keyPlayers.slice(0, 3).map((p) => (
+              <Pressable
+                key={p.sourceKey}
+                style={styles.subRow}
+                onPress={() => {
+                  setSubOpen(false);
+                  setLiveNotes((prev) => [
+                    `${liveMinute}' Değişiklik komutu kaydedildi (${p.realName})`,
+                    ...prev.slice(0, 2),
+                  ]);
+                }}
+              >
+                <Text style={styles.subName}>{p.realName}</Text>
+                <Text style={[styles.subMeta, TABULAR_NUMS]}>
+                  {p.position} • OVR {p.overall}
+                </Text>
+              </Pressable>
+            ))}
             <Pressable style={styles.modalCloseBtn} onPress={() => setSubOpen(false)}>
               <Text style={styles.modalCloseText}>KAPAT</Text>
             </Pressable>
@@ -397,8 +497,15 @@ const styles = StyleSheet.create({
     backgroundColor: TOKENS.colors.card,
     borderBottomWidth: 1,
     borderBottomColor: TOKENS.colors.border,
-    paddingHorizontal: 12,
+    paddingHorizontal: 10,
     paddingVertical: 10,
+  },
+  scoreboardRetro: {
+    borderBottomColor: TOKENS.colors.gold,
+    borderBottomWidth: 2,
+  },
+  scoreboardTransition: {
+    borderBottomColor: TOKENS.colors.sky,
   },
   backBtn: {
     width: 44,
@@ -416,7 +523,7 @@ const styles = StyleSheet.create({
   scoreCenter: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 10,
   },
   sideTeam: {
     flexDirection: 'row',
@@ -444,39 +551,37 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   clockText: {
-    color: TOKENS.colors.emeraldSoft,
+    color: TOKENS.colors.emerald,
     fontSize: 11,
     fontWeight: '800',
   },
-  fpsPill: {
-    width: 44,
-    height: 28,
+  eraTag: {
+    paddingHorizontal: 8,
+    paddingVertical: 5,
     borderRadius: 8,
     backgroundColor: TOKENS.colors.cardElevated,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
-  fpsText: {
-    color: TOKENS.colors.textSecondary,
-    fontSize: 11,
-    fontWeight: '700',
+  eraTagText: {
+    color: TOKENS.colors.gold,
+    fontSize: 10,
+    fontWeight: '800',
   },
   stage: {
-    flex: 1,
     padding: TOKENS.spacing.md,
-    justifyContent: 'center',
     gap: 12,
   },
   toastBanner: {
+    backgroundColor: TOKENS.colors.emeraldBg,
     borderWidth: 1,
+    borderColor: TOKENS.colors.emerald,
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
   toastTitle: {
+    color: TOKENS.colors.emerald,
     fontSize: 13,
     fontWeight: '900',
-    letterSpacing: 0.7,
   },
   toastSub: {
     color: TOKENS.colors.textPrimary,
@@ -491,67 +596,89 @@ const styles = StyleSheet.create({
     padding: 8,
   },
   pitch3dWrap: {
-    height: 260,
+    height: 240,
     borderRadius: TOKENS.radius.card,
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: TOKENS.colors.border,
   },
-  eventTriggerRow: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-  eventChip: {
-    flex: 1,
-    minHeight: 40,
-    borderRadius: 10,
+  momentumCard: {
     backgroundColor: TOKENS.colors.card,
+    borderRadius: 14,
     borderWidth: 1,
     borderColor: TOKENS.colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
+    padding: 12,
+    gap: 8,
   },
-  eventChipText: {
+  momentumTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  momentumLabel: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 0.7,
+  },
+  momentumPct: {
+    color: TOKENS.colors.textPrimary,
     fontSize: 11,
     fontWeight: '800',
+  },
+  momentumTrack: {
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: TOKENS.colors.cardElevated,
+    overflow: 'hidden',
+  },
+  momentumHome: {
+    height: '100%',
+    backgroundColor: TOKENS.colors.emerald,
+  },
+  feedCard: {
+    backgroundColor: TOKENS.colors.card,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.border,
+    padding: 12,
+    gap: 6,
+  },
+  feedRow: {
+    flexDirection: 'row',
+    gap: 8,
+    alignItems: 'center',
+  },
+  feedMin: {
+    color: TOKENS.colors.gold,
+    fontSize: 11,
+    fontWeight: '800',
+    width: 28,
+  },
+  feedText: {
+    color: TOKENS.colors.textPrimary,
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  feedNote: {
+    color: TOKENS.colors.emerald,
+    fontSize: 12,
+    fontWeight: '700',
   },
   dock: {
     backgroundColor: TOKENS.colors.card,
     borderTopWidth: 1,
     borderTopColor: TOKENS.colors.border,
-    padding: TOKENS.spacing.md,
-    gap: 12,
-  },
-  tickerBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: TOKENS.colors.bg,
-    borderRadius: 10,
-    padding: 10,
-    borderWidth: 1,
-    borderColor: TOKENS.colors.border,
-  },
-  tickerDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: TOKENS.colors.emerald,
-  },
-  tickerText: {
-    flex: 1,
-    color: TOKENS.colors.textPrimary,
-    fontSize: 12,
-    fontWeight: '600',
+    padding: TOKENS.spacing.sm,
   },
   dockActions: {
     flexDirection: 'row',
-    gap: 8,
+    gap: 6,
   },
   dockBtn: {
     flex: 1,
     minHeight: 44,
-    borderRadius: 12,
+    borderRadius: 10,
     backgroundColor: TOKENS.colors.cardElevated,
     borderWidth: 1,
     borderColor: TOKENS.colors.borderStrong,
@@ -564,17 +691,17 @@ const styles = StyleSheet.create({
   },
   dockBtnText: {
     color: TOKENS.colors.textPrimary,
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '800',
   },
   dockBtnPrimaryText: {
-    color: '#062116',
-    fontSize: 12,
+    color: '#081408',
+    fontSize: 11,
     fontWeight: '900',
   },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.65)',
+    backgroundColor: 'rgba(8,13,20,0.78)',
     justifyContent: 'flex-end',
   },
   modalSheet: {
@@ -590,7 +717,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     letterSpacing: 0.8,
   },
-  quickControlRow: {
+  quickRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -634,7 +761,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   subMeta: {
-    color: TOKENS.colors.emeraldSoft,
+    color: TOKENS.colors.emerald,
     fontSize: 12,
     fontWeight: '800',
   },
@@ -644,10 +771,9 @@ const styles = StyleSheet.create({
     backgroundColor: TOKENS.colors.emerald,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 4,
   },
   modalCloseText: {
-    color: '#062116',
+    color: '#081408',
     fontSize: 13,
     fontWeight: '900',
   },

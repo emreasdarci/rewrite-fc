@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "policy": "All production assets live under apps/mobile/assets/. design/references/ is excluded from builds.",
+  "assets": [
+    {
+      "id": "app-logo",
+      "path": "apps/mobile/assets/rewrite-fc-logo.jpg",
+      "format": "jpg",
+      "sizeBytes": 604836,
+      "source": "project-original",
+      "license": "proprietary-original",
+      "fallback": "svg-competition-emblem",
+      "screens": ["SplashScreen", "AuthScreen", "HubScreen", "AppIcon"]
+    },
+    {
+      "id": "club-visual-pack",
+      "path": "apps/mobile/assets/visual-pack/clubs/*",
+      "format": "png",
+      "count": 46,
+      "source": "Football_Timeline_Renk_Tabanli_Gorsel_Paket_v1",
+      "license": "project-original-color-only",
+      "fallback": "ClubShield-SVG",
+      "screens": ["HubScreen", "GroupLobbyScreen", "TransferScreen", "LeagueScreen", "MatchBroadcastScreen"]
+    },
+    {
+      "id": "organization-visual-pack",
+      "path": "apps/mobile/assets/visual-pack/organizations/*",
+      "format": "png",
+      "count": 14,
+      "source": "Football_Timeline_Renk_Tabanli_Gorsel_Paket_v1",
+      "license": "project-original-color-only",
+      "fallback": "CompetitionEmblem-SVG",
+      "screens": ["SplashScreen", "LeagueScreen", "HubScreen"]
+    }
+  ]
+}

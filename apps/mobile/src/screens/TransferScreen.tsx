@@ -13,6 +13,7 @@ import {
   generateScoutReport,
   getSeasonData,
 } from '@rewrite-fc/engine';
+import { CinematicOverlay } from '../components/CinematicOverlay';
 import { ClubShield } from '../components/ClubShield';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
@@ -67,6 +68,7 @@ export function TransferScreen({
   );
   const [activeCoachStyle, setActiveCoachStyle] = useState<string>('Gegenpress • 4-2-3-1');
   const [coachBanner, setCoachBanner] = useState<string | null>(null);
+  const [signingNotice, setSigningNotice] = useState<{ title: string; subtitle: string } | null>(null);
 
   const availableBudgetMinor =
     cashMinor > reservationsMinor ? cashMinor - reservationsMinor : 0n;
@@ -432,6 +434,10 @@ export function TransferScreen({
                           ...prev,
                           [offerModalTarget.playerKey]: true,
                         }));
+                        setSigningNotice({
+                          title: offerModalTarget.playerName,
+                          subtitle: `${offerModalTarget.clubName} kulübüne ${formatEurM(offerModalTarget.feeMinor)} resmi teklif iletildi!`,
+                        });
                       }
                       setOfferModalTarget(null);
                     }}
@@ -444,6 +450,15 @@ export function TransferScreen({
           </View>
         </View>
       </Modal>
+      {/* Skippable Signing Announcement Cinematic */}
+      <CinematicOverlay
+        visible={signingNotice !== null}
+        kind="SIGNING"
+        title={signingNotice?.title ?? ''}
+        subtitle={signingNotice?.subtitle ?? ''}
+        accentColor={TOKENS.colors.gold}
+        onDismiss={() => setSigningNotice(null)}
+      />
     </ScrollView>
   );
 
