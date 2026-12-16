@@ -245,3 +245,18 @@ export {
   type ResolveDelayedOfferInput,
   type ResolveDelayedOfferResult,
 } from './economy/preseasonCamp.js';
+
+export {
+  buildOpponentAnalysis,
+  evaluateMatchPlanRisk,
+  evaluateLockerRoomEffect,
+  computeTimelineDivergence,
+  generatePostMatchPressQuestions,
+  type MatchPlanKey,
+  type LockerSpeechKey,
+  type OpponentAnalysisReport,
+  type MatchPlanOutcome,
+  type LockerSpeechOutcome,
+  type TimelineDivergenceReport,
+  type DynamicPressQuestion,
+} from './narrativeEngine.js';

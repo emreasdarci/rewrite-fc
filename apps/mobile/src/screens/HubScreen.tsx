@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import {
+  computeTimelineDivergence,
   getSeasonData,
   getSeasonRule,
   selectInternationalCallUps,
@@ -19,6 +20,7 @@ import { APP_LOGO } from '../assets/visualPack';
 import { ClubShield } from '../components/ClubShield';
 import { LockerRoomModal } from '../components/LockerRoomModal';
 import { PressConferenceModal } from '../components/PressConferenceModal';
+import { StadiumBackdrop } from '../components/StadiumBackdrop';
 import { formatScheduleBadge, resolveManagedClub } from '../store/careerStore';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
@@ -127,6 +129,17 @@ export function HubScreen({
     { day: 'PAZ', tag: 'Dinl.', active: false },
   ] as const;
 
+  const divergence = useMemo(() => {
+    const me = miniStandings.find((r) => r.isManaged);
+    return computeTimelineDivergence({
+      seasonKey,
+      clubReputation: homeClub.reputation,
+      userRank: me?.rank ?? 1,
+      userPoints: me?.pts ?? 28,
+      playedRounds: me?.played ?? 12,
+    });
+  }, [homeClub.reputation, miniStandings, seasonKey]);
+
   const intlReport = useMemo(() => {
     const candidates = homeClub.keyPlayers.map((p) => ({
       id: p.sourceKey,
@@ -145,6 +158,13 @@ export function HubScreen({
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
+      {/* 2026 Night Stadium Floodlight Backdrop */}
+      <StadiumBackdrop
+        primaryColor={homeClub.visuals.primaryColor}
+        secondaryColor={homeClub.visuals.secondaryColor}
+        height={220}
+      />
+
       {/* Top Broadcast Header */}
       <View style={styles.header}>
         <View style={styles.brandRow}>
@@ -259,6 +279,37 @@ export function HubScreen({
         >
           <Text style={styles.ctaText}>MAÇ HAZIRLIĞI</Text>
         </Pressable>
+      </View>
+
+      {/* Timeline Divergence Card ("Gerçek Tarih vs. Senin Tarihin") */}
+      <View
+        style={[
+          styles.divergenceCard,
+          divergence.status === 'AHEAD_OF_HISTORY'
+            ? { borderColor: 'rgba(184,243,74,0.45)', backgroundColor: 'rgba(184,243,74,0.08)' }
+            : divergence.status === 'CRISIS'
+              ? { borderColor: 'rgba(239,68,68,0.5)', backgroundColor: 'rgba(239,68,68,0.1)' }
+              : { borderColor: 'rgba(212,175,55,0.4)', backgroundColor: 'rgba(212,175,55,0.08)' },
+        ]}
+      >
+        <View style={styles.divergenceTop}>
+          <Text
+            style={[
+              styles.divergenceBadge,
+              divergence.status === 'AHEAD_OF_HISTORY'
+                ? { color: TOKENS.colors.emerald }
+                : divergence.status === 'CRISIS'
+                  ? { color: TOKENS.colors.danger }
+                  : { color: TOKENS.colors.gold },
+            ]}
+          >
+            ⚡ {divergence.badgeTr}
+          </Text>
+          <Text style={[styles.divergenceDelta, TABULAR_NUMS]}>
+            Gerçek: {divergence.historicalRank}. ({divergence.historicalPointsAtStage}P) • Sen: {divergence.userRank}. ({divergence.userPoints}P)
+          </Text>
+        </View>
+        <Text style={styles.divergenceHeadline}>{divergence.headlineTr}</Text>
       </View>
 
       {/* International Break Report Card */}
@@ -971,5 +1022,34 @@ const styles = StyleSheet.create({
     lineHeight: 17,
     marginTop: 5,
     fontWeight: '600',
+  },
+  divergenceCard: {
+    borderRadius: 14,
+    padding: 13,
+    borderWidth: 1,
+    gap: 5,
+  },
+  divergenceTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  divergenceBadge: {
+    fontSize: 10.5,
+    fontWeight: '900',
+    letterSpacing: 0.9,
+  },
+  divergenceDelta: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 10.5,
+    fontWeight: '800',
+  },
+  divergenceHeadline: {
+    color: TOKENS.colors.textPrimary,
+    fontSize: 12.5,
+    fontWeight: '700',
+    lineHeight: 17,
   },
 });

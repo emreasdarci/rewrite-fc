@@ -1,5 +1,18 @@
 # Rewrite FC — Changelog
 
+## v3.2.0 ("Tarihi Yeniden Yaz" Futbol Matematiği, Rakip Analizi, Animasyonlu Soyunma Odası & Maç Sonu Basın — Faz A–E)
+- **Faz A (`@rewrite-fc/engine`):**
+  - `narrativeEngine.ts` eklendi: deterministik `buildOpponentAnalysis()`, risk/ödül çarpıştırmalı `evaluateMatchPlanRisk()` (analiz tutarsa `+2..+4` taktik etki, ters teperse `-2..-3` açık!), `evaluateLockerRoomEffect()`, `computeTimelineDivergence()` (*Gerçek Tarih vs. Senin Tarihin*) ve maç olaylarından otomatik dinamik soru üreten `generatePostMatchPressQuestions()`.
+  - 3 yeni birim test (`narrativeEngine.test.ts`), toplam **66/66 test** geçti.
+- **Faz B–C (2026 Stadyum Atmosferi & Rakip Analizi):**
+  - `StadiumBackdrop.tsx`: Kulüp renkli gece stadyum projektör gradyanı ve tribün silueti.
+  - `OpponentAnalysisScreen.tsx`: Rakip son 5 maç formu, 3 bölgeli hücum ısı haritası SVG'si, kilit oyuncu, zayıf karın ve 5 farklı risk/ödüllü Maç Planı seçimi (Hızlı Geç destekli).
+  - `HubScreen.tsx`: 2026 gece stadyum başlığı ve canlı **Tarihten Sapma** göstergesi eklendi.
+- **Faz D–E (Animasyonlu Soyunma Odası, Canlı Maç & Maç Sonu Basın Toplantısı):**
+  - `LockerRoomModal.tsx`: **Taktik Tahtası** kademeli çizim animasyonu, **"Ortalığı Alevlendir"** kıvılcım/alev parçacıkları + titreşim animasyonu, sakin/sert tepki baloncukları.
+  - `MatchBroadcastScreen.tsx`: Rakip analizi ve soyunma odası etkileri doğrudan `simulateMatch()` futbol matematiğine bağlandı; maç sonu **"Basın Toplantısına Çık"** paneli eklendi.
+  - `PressConferenceModal.tsx`: Kamera flaşı patlamaları, canlı Yönetim/Taraftar güven sayaçları, maç olaylarından otomatik gelen dinamik sorular ve sonunda **REWRITE SPOR — Ertesi Gün Gazetesi Manşeti** eklendi.
+
 ## v3.1.0 (fc.rar Arayüz Referansları — Özgün Mobil UI/UX Entegrasyonu)
 - **Referans İlhamlı Özgün Ekranlar (Kopyalama/Marka Kullanımı Yok):**
   - `PressConferenceModal.tsx`: Muhabir katılımcı şeridi, canlı atmosfer göstergesi, beden dili/tavir seçici (`Sakin / Gülümse / Ellerini Aç / Sert Bak`) ve 3 tonlu yanıt kartları (`POZİTİF / TEMKİNLİ / SERT`).

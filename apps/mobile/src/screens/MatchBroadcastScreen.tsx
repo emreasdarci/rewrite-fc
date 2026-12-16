@@ -11,10 +11,13 @@ import {
 } from 'react-native';
 import Svg, { Circle, Line, Rect, Text as SvgText } from 'react-native-svg';
 import {
+  generatePostMatchPressQuestions,
   getRefereeArchetype,
   getSeasonRule,
   simulateMatch,
+  type LockerSpeechOutcome,
   type MatchEvent,
+  type MatchPlanOutcome,
   type MatchPlayerInput,
   type TeamTactics,
 } from '@rewrite-fc/engine';
@@ -25,6 +28,7 @@ import {
   Pitch3DScene,
   type ManagerAnimationState,
 } from '../components/Pitch3DScene';
+import { PressConferenceModal } from '../components/PressConferenceModal';
 import { TacticalPitch2D } from '../components/TacticalPitch2D';
 import { resolveManagedClub } from '../store/careerStore';
 import {
@@ -38,6 +42,8 @@ export interface MatchBroadcastScreenProps {
   seasonKey: string;
   selectedClubSourceKey: string;
   initialTactics: TeamTactics;
+  matchPlanOutcome?: MatchPlanOutcome | null;
+  preMatchSpeech?: LockerSpeechOutcome | null;
   reduceMotion?: boolean;
   onBack: () => void;
 }
@@ -88,6 +94,8 @@ export function MatchBroadcastScreen({
   seasonKey,
   selectedClubSourceKey,
   initialTactics,
+  matchPlanOutcome = null,
+  preMatchSpeech = null,
   reduceMotion = false,
   onBack,
 }: MatchBroadcastScreenProps): React.JSX.Element {
@@ -98,22 +106,38 @@ export function MatchBroadcastScreen({
   const rule = getSeasonRule(seasonKey);
   const era = getHistoricalVisualEra(seasonKey);
 
+  // Pure football math modifier from pre-match opponent analysis + locker room talk
+  const preMatchOverallDelta =
+    (matchPlanOutcome?.effectiveOverallDelta ?? 0) +
+    (preMatchSpeech?.effectiveOverallDelta ?? 0);
+
   // Run REAL deterministic @rewrite-fc/engine simulation (visual layer never decides outcome!)
   const simulation = useMemo(() => {
+    const clampTactic = (v: number) => Math.max(1500, Math.min(9500, v));
+    const effectiveTactics: TeamTactics = {
+      ...initialTactics,
+      press: clampTactic(initialTactics.press + (matchPlanOutcome?.pressDelta ?? 0)),
+      tempo: clampTactic(initialTactics.tempo + (matchPlanOutcome?.tempoDelta ?? 0)),
+    };
+    const homeBaseXI = buildStartingXI(
+      home.sourceKey,
+      home.keyPlayers,
+      home.squadGenerationPolicy.calibratedTeamStrength,
+    ).map((p) => ({
+      ...p,
+      overall: Math.max(55, Math.min(96, p.overall + preMatchOverallDelta)),
+    }));
+
     return simulateMatch({
-      seed: 202601 + home.reputation * 17 + away.reputation * 13,
+      seed: 202601 + home.reputation * 17 + away.reputation * 13 + preMatchOverallDelta * 7,
       varEnabled: rule.varEnabled,
       referee: getRefereeArchetype('ref-05'),
       home: {
         teamId: home.sourceKey,
         name: home.realName,
-        startingXI: buildStartingXI(
-          home.sourceKey,
-          home.keyPlayers,
-          home.squadGenerationPolicy.calibratedTeamStrength,
-        ),
+        startingXI: homeBaseXI,
         bench: [],
-        tactics: initialTactics,
+        tactics: effectiveTactics,
       },
       away: {
         teamId: away.sourceKey,
@@ -133,7 +157,7 @@ export function MatchBroadcastScreen({
         },
       },
     });
-  }, [away, home, initialTactics, rule.varEnabled]);
+  }, [away, home, initialTactics, matchPlanOutcome, preMatchOverallDelta, rule.varEnabled]);
 
   // Playback cursor over real engine events (preserved across 2D <-> 3D switches)
   const [showTunnel, setShowTunnel] = useState<boolean>(true);
@@ -141,6 +165,7 @@ export function MatchBroadcastScreen({
   const [speedMult, setSpeedMult] = useState<1 | 2 | 4>(1);
   const [analysisTab, setAnalysisTab] = useState<'feed' | 'stats' | 'passmap' | 'lineups'>('feed');
   const [lockerOpen, setLockerOpen] = useState<boolean>(false);
+  const [postPressOpen, setPostPressOpen] = useState<boolean>(false);
   const [cursor, setCursor] = useState<number>(0);
   const [paused, setPaused] = useState<boolean>(false);
   const [fps, setFps] = useState<number>(60);
@@ -190,6 +215,19 @@ export function MatchBroadcastScreen({
   const ballX = latestEvent ? Math.round(latestEvent.pitchPos.x / 10) : 50;
   const ballY = latestEvent ? Math.round((latestEvent.pitchPos.y / 680) * 100) : 50;
   const isFinished = cursor >= simulation.events.length - 1;
+
+  const postMatchQuestions = useMemo(
+    () =>
+      generatePostMatchPressQuestions({
+        clubName: home.realName,
+        opponentName: away.realName,
+        homeGoals: simulation.homeGoals,
+        awayGoals: simulation.awayGoals,
+        events: simulation.events,
+        analysisMatched: matchPlanOutcome?.analysisMatched ?? true,
+      }),
+    [away.realName, home.realName, matchPlanOutcome?.analysisMatched, simulation],
+  );
 
   const isCritical =
     latestEvent?.type === 'GOAL' ||
@@ -380,6 +418,53 @@ export function MatchBroadcastScreen({
 
       {/* Main Match Stage */}
       <ScrollView contentContainerStyle={styles.stage}>
+        {/* Pre-Match Analysis & Locker Room Effect Pill */}
+        {matchPlanOutcome && (
+          <View
+            style={[
+              styles.analysisPill,
+              matchPlanOutcome.analysisMatched
+                ? { borderColor: TOKENS.colors.emerald, backgroundColor: TOKENS.colors.emeraldBg }
+                : { borderColor: TOKENS.colors.danger, backgroundColor: TOKENS.colors.dangerBg },
+            ]}
+          >
+            <Text
+              style={[
+                styles.analysisPillTitle,
+                {
+                  color: matchPlanOutcome.analysisMatched
+                    ? TOKENS.colors.emerald
+                    : TOKENS.colors.danger,
+                },
+              ]}
+            >
+              {matchPlanOutcome.headlineTr}
+            </Text>
+            <Text style={styles.analysisPillSub}>{matchPlanOutcome.detailTr}</Text>
+          </View>
+        )}
+
+        {/* Full-Time Post-Match Press Conference CTA */}
+        {isFinished && (
+          <View style={styles.fullTimeCard}>
+            <Text style={styles.fullTimeEyebrow}>MAÇ SONA ERDİ</Text>
+            <Text style={[styles.fullTimeScore, TABULAR_NUMS]}>
+              {home.realName} {liveHomeGoals} - {liveAwayGoals} {away.realName}
+            </Text>
+            <View style={styles.fullTimeActions}>
+              <Pressable
+                style={styles.pressCtaBtn}
+                onPress={() => setPostPressOpen(true)}
+              >
+                <Text style={styles.pressCtaText}>📷 BASIN TOPLANTISINA ÇIK</Text>
+              </Pressable>
+              <Pressable style={styles.exitCtaBtn} onPress={onBack}>
+                <Text style={styles.exitCtaText}>KULÜBE DÖN</Text>
+              </Pressable>
+            </View>
+          </View>
+        )}
+
         {/* Critical Event Banner */}
         {isCritical && latestEvent && latestEvent.type !== 'VAR_REVIEW' && (
           <Animated.View style={[styles.toastBanner, { opacity: toastOpacity }]}>
@@ -709,10 +794,28 @@ export function MatchBroadcastScreen({
         visible={lockerOpen}
         clubName={home.realName}
         contextLabel={`Canlı Maç • ${liveMinute}. Dakika`}
+        isTrailingAtHalfTime={liveHomeGoals < liveAwayGoals}
+        reduceMotion={reduceMotion}
         onDeliverTalk={(_delta, msg) => {
-          setLiveNotes((prev) => [`${liveMinute}' Kenar Talimatı: ${msg}`, ...prev]);
+          setLiveNotes((prev) => [`${liveMinute}' Soyunma Odası / Kenar: ${msg}`, ...prev]);
         }}
         onClose={() => setLockerOpen(false)}
+      />
+
+      <PressConferenceModal
+        visible={postPressOpen}
+        clubName={home.realName}
+        opponentName={away.realName}
+        seasonKey={seasonKey}
+        dynamicQuestions={postMatchQuestions}
+        reduceMotion={reduceMotion}
+        onComplete={(_delta, summary, headline) => {
+          setLiveNotes((prev) => [
+            `Basın: ${headline ?? summary}`,
+            ...prev,
+          ]);
+        }}
+        onClose={() => setPostPressOpen(false)}
       />
 
       {/* Quick Tactics Modal */}
@@ -1271,5 +1374,75 @@ const styles = StyleSheet.create({
     color: TOKENS.colors.emerald,
     fontSize: 10.5,
     fontWeight: '900',
+  },
+  analysisPill: {
+    borderRadius: 12,
+    padding: 10,
+    borderWidth: 1,
+    gap: 3,
+  },
+  analysisPillTitle: {
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 0.7,
+  },
+  analysisPillSub: {
+    color: TOKENS.colors.textPrimary,
+    fontSize: 11.5,
+  },
+  fullTimeCard: {
+    backgroundColor: 'rgba(17,25,35,0.96)',
+    borderRadius: 16,
+    padding: 16,
+    borderWidth: 1.5,
+    borderColor: TOKENS.colors.gold,
+    alignItems: 'center',
+    gap: 10,
+  },
+  fullTimeEyebrow: {
+    color: TOKENS.colors.gold,
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 1.2,
+  },
+  fullTimeScore: {
+    color: TOKENS.colors.textPrimary,
+    fontSize: 18,
+    fontWeight: '900',
+    textAlign: 'center',
+  },
+  fullTimeActions: {
+    flexDirection: 'row',
+    gap: 10,
+    width: '100%',
+  },
+  pressCtaBtn: {
+    flex: 2,
+    minHeight: 44,
+    borderRadius: 12,
+    backgroundColor: TOKENS.colors.emerald,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+  },
+  pressCtaText: {
+    color: '#081408',
+    fontSize: 12,
+    fontWeight: '900',
+  },
+  exitCtaBtn: {
+    flex: 1,
+    minHeight: 44,
+    borderRadius: 12,
+    backgroundColor: TOKENS.colors.cardElevated,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.borderStrong,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  exitCtaText: {
+    color: TOKENS.colors.textPrimary,
+    fontSize: 12,
+    fontWeight: '800',
   },
 });

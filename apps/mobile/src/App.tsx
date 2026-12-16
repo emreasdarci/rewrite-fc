@@ -10,16 +10,20 @@ import {
 } from 'react-native';
 import {
   SUPPORTED_SEASON_KEYS,
+  type LockerSpeechOutcome,
+  type MatchPlanOutcome,
   type ScheduleConfig,
   type ScheduleMode,
   type TeamTactics,
 } from '@rewrite-fc/engine';
+import { LockerRoomModal } from './components/LockerRoomModal';
 import { TabIcon, type TabKey } from './components/TabIcons';
 import { AuthScreen } from './screens/AuthScreen';
 import { GroupLobbyScreen } from './screens/GroupLobbyScreen';
 import { HubScreen } from './screens/HubScreen';
 import { MatchBroadcastScreen } from './screens/MatchBroadcastScreen';
 import { MoreScreen } from './screens/MoreScreen';
+import { OpponentAnalysisScreen } from './screens/OpponentAnalysisScreen';
 import { SeasonSetupScreen } from './screens/SeasonSetupScreen';
 import { SplashScreen } from './screens/SplashScreen';
 import { SquadScreen } from './screens/SquadScreen';
@@ -73,7 +77,9 @@ export default function App(): React.JSX.Element {
   const [reduceMotion, setReduceMotion] = useState<boolean>(false);
   const [inviteCode, setInviteCode] = useState<string>('RF0001');
   const [activeTab, setActiveTab] = useState<TabKey>('merkez');
-  const [inLiveMatch, setInLiveMatch] = useState<boolean>(false);
+  const [matchFlow, setMatchFlow] = useState<'none' | 'analysis' | 'locker' | 'live'>('none');
+  const [pendingPlanOutcome, setPendingPlanOutcome] = useState<MatchPlanOutcome | null>(null);
+  const [pendingLockerOutcome, setPendingLockerOutcome] = useState<LockerSpeechOutcome | null>(null);
   const [updatingNotice, setUpdatingNotice] = useState<boolean>(false);
   const loadedVersionRef = useRef<string | null>(null);
 
@@ -123,7 +129,7 @@ export default function App(): React.JSX.Element {
         if (loadedVersionRef.current !== nextVersion) {
           redirecting = true;
           setUpdatingNotice(true);
-          setInLiveMatch(false);
+          setMatchFlow('none');
           setStage('splash');
           setTimeout(() => {
             const origin = win.location?.origin ?? '';
@@ -233,14 +239,56 @@ export default function App(): React.JSX.Element {
     );
   }
 
-  if (inLiveMatch) {
+  if (matchFlow === 'analysis') {
+    return (
+      <OpponentAnalysisScreen
+        seasonKey={selectedSeason}
+        selectedClubSourceKey={selectedClubKey}
+        onConfirmPlan={(outcome) => {
+          setPendingPlanOutcome(outcome);
+          setMatchFlow('locker');
+        }}
+        onSkip={() => {
+          setPendingPlanOutcome(null);
+          setPendingLockerOutcome(null);
+          setMatchFlow('live');
+        }}
+        onBack={() => setMatchFlow('none')}
+      />
+    );
+  }
+
+  if (matchFlow === 'locker') {
+    return (
+      <SafeAreaView style={styles.root}>
+        <LockerRoomModal
+          visible
+          clubName={selectedClubKey.toUpperCase()}
+          contextLabel="ADIM 2/2 • Maç Öncesi Soyunma Odası"
+          reduceMotion={reduceMotion}
+          onDeliverTalk={(_delta, _msg, outcome) => {
+            if (outcome) setPendingLockerOutcome(outcome);
+          }}
+          onClose={() => setMatchFlow('live')}
+        />
+      </SafeAreaView>
+    );
+  }
+
+  if (matchFlow === 'live') {
     return (
       <MatchBroadcastScreen
         seasonKey={selectedSeason}
         selectedClubSourceKey={selectedClubKey}
         initialTactics={tactics}
+        matchPlanOutcome={pendingPlanOutcome}
+        preMatchSpeech={pendingLockerOutcome}
         reduceMotion={reduceMotion}
-        onBack={() => setInLiveMatch(false)}
+        onBack={() => {
+          setMatchFlow('none');
+          setPendingPlanOutcome(null);
+          setPendingLockerOutcome(null);
+        }}
       />
     );
   }
@@ -256,7 +304,7 @@ export default function App(): React.JSX.Element {
             selectedClubSourceKey={selectedClubKey}
             scheduleMode={scheduleMode}
             scheduleConfig={scheduleConfig}
-            onOpenMatchPrep={() => setInLiveMatch(true)}
+            onOpenMatchPrep={() => setMatchFlow('analysis')}
             onOpenTransfers={() => setActiveTab('transfer')}
           />
         )}

@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
+  Animated,
   Modal,
   Pressable,
   ScrollView,
@@ -7,6 +8,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import type { DynamicPressQuestion } from '@rewrite-fc/engine';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
 export interface PressConferenceModalProps {
@@ -14,24 +16,13 @@ export interface PressConferenceModalProps {
   clubName: string;
   opponentName: string;
   seasonKey: string;
-  onComplete: (moraleDelta: number, summary: string) => void;
+  dynamicQuestions?: readonly DynamicPressQuestion[];
+  reduceMotion?: boolean;
+  onComplete: (moraleDelta: number, summary: string, newspaperHeadline?: string) => void;
   onClose: () => void;
 }
 
 type GestureKey = 'CALM' | 'SMILE' | 'OPEN_ARMS' | 'FIRM';
-
-interface PressQuestion {
-  id: string;
-  reporter: string;
-  outlet: string;
-  question: string;
-  options: ReadonlyArray<{
-    tone: 'POZİTİF' | 'TEMKİNLİ' | 'SERT';
-    text: string;
-    moraleDelta: number;
-    reaction: string;
-  }>;
-}
 
 const GESTURES: ReadonlyArray<{ key: GestureKey; label: string }> = [
   { key: 'CALM', label: 'Sakin' },
@@ -45,39 +36,60 @@ export function PressConferenceModal({
   clubName,
   opponentName,
   seasonKey,
+  dynamicQuestions,
+  reduceMotion = false,
   onComplete,
   onClose,
 }: PressConferenceModalProps): React.JSX.Element {
   const [questionIdx, setQuestionIdx] = useState<number>(0);
   const [gesture, setGesture] = useState<GestureKey>('SMILE');
-  const [atmosphere, setAtmosphere] = useState<number>(62);
+  const [boardTrust, setBoardTrust] = useState<number>(72);
+  const [fanTrust, setFanTrust] = useState<number>(76);
   const [totalMorale, setTotalMorale] = useState<number>(0);
-  const [lastReaction, setLastReaction] = useState<string | null>(null);
+  const [finalHeadline, setFinalHeadline] = useState<string | null>(null);
 
-  const questions: PressQuestion[] = [
+  const flashOpacity = useRef(new Animated.Value(0)).current;
+
+  const triggerCameraFlash = () => {
+    if (reduceMotion) return;
+    flashOpacity.setValue(0.65);
+    Animated.timing(flashOpacity, {
+      toValue: 0,
+      duration: 280,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  const fallbackQuestions: DynamicPressQuestion[] = [
     {
       id: 'q1',
       reporter: 'Kerem Aydın',
-      outlet: 'Süper Spor',
-      question: `${seasonKey} sezonunda ${clubName} kadrosunun şu anki form durumundan memnun musunuz?`,
+      outlet: 'REWRITE SPOR',
+      questionTr: `${seasonKey} sezonunda ${clubName} kadrosunun şu anki form durumundan memnun musunuz?`,
       options: [
         {
           tone: 'POZİTİF',
-          text: 'Oyuncularıma güvenim tam. Sahada bunu gösterecek kaliteye sahibiz.',
+          textTr: 'Oyuncularıma güvenim tam. Sahada bunu gösterecek kaliteye sahibiz.',
+          boardDelta: 2,
+          fanDelta: 3,
           moraleDelta: 3,
-          reaction: 'Kadro ve taraftar açıklamadan büyük moral buldu.',
+          headlineSnippetTr: 'HOCADAN KADROYA TAM GÜVEN!',
         },
         {
           tone: 'TEMKİNLİ',
-          text: 'Henüz yolun başındayız. Herkes formasını antrenmanda hak etmek zorunda.',
+          textTr: 'Henüz yolun başındayız. Herkes formasını antrenmanda hak etmek zorunda.',
+          boardDelta: 2,
+          fanDelta: 1,
           moraleDelta: 1,
-          reaction: 'Basın dengeli yaklaşımı olumlu karşıladı.',
+          headlineSnippetTr: 'FORMALAR ANTRENMANDA KAZANILIR',
         },
         {
           tone: 'SERT',
-          text: 'Eksiklerimiz var ve transfer döneminde gereken hamleleri yapacağız.',
+          textTr: 'Eksiklerimiz var ve gereken hamleleri yapacağız.',
+          boardDelta: 0,
+          fanDelta: 1,
           moraleDelta: -1,
-          reaction: 'Soyunma odasında rekabet gerilimi yükseldi.',
+          headlineSnippetTr: 'KULÜPTE REKABET ÇANLARI!',
         },
       ],
     },
@@ -85,56 +97,54 @@ export function PressConferenceModal({
       id: 'q2',
       reporter: 'Selin Karaca',
       outlet: 'Tribün TV',
-      question: `${opponentName} karşısında nasıl bir oyun planı izleyeceksiniz?`,
+      questionTr: `${opponentName} karşısında nasıl bir oyun planı izleyeceksiniz?`,
       options: [
         {
           tone: 'POZİTİF',
-          text: 'Önde baskı yapan, taraftarı ayağa kaldıran cesur bir futbol oynayacağız.',
+          textTr: 'Önde baskı yapan, taraftarı ayağa kaldıran cesur bir futbol oynayacağız.',
+          boardDelta: 2,
+          fanDelta: 4,
           moraleDelta: 2,
-          reaction: 'Taraftarlar hücum futbolu sözünü alkışladı.',
+          headlineSnippetTr: 'CESUR FUTBOL SÖZÜ!',
         },
         {
           tone: 'TEMKİNLİ',
-          text: 'Rakibe saygı duyuyoruz ama disiplinli kalarak 3 puanı hedefliyoruz.',
+          textTr: 'Rakibe saygı duyuyoruz ama disiplinli kalarak 3 puanı hedefliyoruz.',
+          boardDelta: 3,
+          fanDelta: 1,
           moraleDelta: 2,
-          reaction: 'Taktik olgunluk basında takdir topladı.',
+          headlineSnippetTr: 'DİSİPLİNLE 3 PUAN HEDEFİ',
         },
         {
           tone: 'SERT',
-          text: 'Rakibin ne yaptığı bizi ilgilendirmiyor, sahaya çıkıp kazanacağız.',
+          textTr: 'Rakibin ne yaptığı bizi ilgilendirmiyor, sahaya çıkıp kazanacağız.',
+          boardDelta: 1,
+          fanDelta: 4,
           moraleDelta: 1,
-          reaction: 'Derbi öncesi iddialı sözler manşetlere taşındı.',
+          headlineSnippetTr: 'RAKİBE AÇIK MEYDAN OKUMA!',
         },
       ],
     },
   ];
 
+  const questions =
+    dynamicQuestions && dynamicQuestions.length > 0
+      ? dynamicQuestions
+      : fallbackQuestions;
   const currentQ = questions[questionIdx];
-  const reporters = [
-    { name: 'Kerem Aydın', outlet: 'Süper Spor', mood: atmosphere >= 60 ? 'Olumlu' : 'Temkinli' },
-    { name: 'Selin Karaca', outlet: 'Tribün TV', mood: atmosphere >= 65 ? 'Destekleyici' : 'Nötr' },
-    { name: 'Murat Demir', outlet: 'Maç Analiz', mood: atmosphere >= 55 ? 'İlgili' : 'Gergin' },
-  ];
 
-  const handleAnswer = (moraleDelta: number, reaction: string) => {
-    const gestureBonus = gesture === 'SMILE' ? 1 : gesture === 'FIRM' ? 0 : 0;
-    const nextMorale = totalMorale + moraleDelta + gestureBonus;
-    const nextAtmo = Math.max(20, Math.min(98, atmosphere + moraleDelta * 4));
+  const handleAnswer = (opt: DynamicPressQuestion['options'][number]) => {
+    triggerCameraFlash();
+    const gestureBonus = gesture === 'SMILE' ? 1 : 0;
+    const nextMorale = totalMorale + opt.moraleDelta + gestureBonus;
     setTotalMorale(nextMorale);
-    setAtmosphere(nextAtmo);
-    setLastReaction(reaction);
+    setBoardTrust((v) => Math.max(15, Math.min(99, v + opt.boardDelta)));
+    setFanTrust((v) => Math.max(15, Math.min(99, v + opt.fanDelta)));
 
     if (questionIdx + 1 < questions.length) {
       setQuestionIdx((prev) => prev + 1);
     } else {
-      onComplete(
-        nextMorale,
-        `Basın toplantısı tamamlandı (Moral ${nextMorale >= 0 ? `+${nextMorale}` : nextMorale}%).`,
-      );
-      setQuestionIdx(0);
-      setTotalMorale(0);
-      setLastReaction(null);
-      onClose();
+      setFinalHeadline(opt.headlineSnippetTr);
     }
   };
 
@@ -142,103 +152,128 @@ export function PressConferenceModal({
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <View style={styles.backdrop}>
         <View style={styles.sheet}>
+          {/* Animated Camera Flash Burst Overlay */}
+          <Animated.View
+            pointerEvents="none"
+            style={[styles.flashOverlay, { opacity: flashOpacity }]}
+          />
+
           <ScrollView showsVerticalScrollIndicator={false}>
-            {/* Top Bar */}
+            {/* Top Bar + Live Board / Fan Trust Meters */}
             <View style={styles.topBar}>
-              <View>
+              <View style={{ flex: 1 }}>
                 <Text style={styles.eyebrow}>BASIN TOPLANTISI SALONU</Text>
                 <Text style={styles.title}>{clubName} • Medya Oturumu</Text>
               </View>
-              <View style={styles.atmoBadge}>
-                <Text style={styles.atmoLabel}>ATMOSFER</Text>
-                <Text style={[styles.atmoVal, TABULAR_NUMS]}>%{atmosphere}</Text>
-              </View>
-            </View>
-
-            {/* Journalist Attendance Strip */}
-            <View style={styles.reporterRow}>
-              {reporters.map((r) => (
-                <View key={r.name} style={styles.reporterCard}>
-                  <Text style={styles.reporterName} numberOfLines={1}>
-                    {r.name}
-                  </Text>
-                  <Text style={styles.reporterOutlet} numberOfLines={1}>
-                    {r.outlet}
-                  </Text>
-                  <View style={styles.moodPill}>
-                    <Text style={styles.moodText}>{r.mood}</Text>
-                  </View>
+              <View style={styles.trustRow}>
+                <View style={styles.trustPill}>
+                  <Text style={styles.trustLabel}>YÖNETİM</Text>
+                  <Text style={[styles.trustVal, TABULAR_NUMS]}>%{boardTrust}</Text>
                 </View>
-              ))}
+                <View style={styles.trustPill}>
+                  <Text style={styles.trustLabel}>TARAFTAR</Text>
+                  <Text style={[styles.trustVal, TABULAR_NUMS, { color: TOKENS.colors.gold }]}>
+                    %{fanTrust}
+                  </Text>
+                </View>
+              </View>
             </View>
 
-            {/* Question Card */}
-            {currentQ && (
-              <View style={styles.questionBox}>
-                <Text style={styles.qMeta}>
-                  SORU {questionIdx + 1}/{questions.length} • {currentQ.reporter} ({currentQ.outlet})
+            {finalHeadline ? (
+              /* Ertesi Gün REWRITE SPOR Gazete Manşeti */
+              <View style={styles.paperReveal}>
+                <View style={styles.paperMasthead}>
+                  <Text style={styles.paperBrand}>REWRITE SPOR</Text>
+                  <Text style={styles.paperTag}>ERTESİ GÜN MANŞETİ</Text>
+                </View>
+                <Text style={styles.paperHeadline}>{finalHeadline}</Text>
+                <Text style={styles.paperBody}>
+                  {clubName} teknik direktörünün açıklamaları spor gündemine damga vurdu. Yönetim güveni %{boardTrust}, taraftar desteği %{fanTrust} seviyesinde!
                 </Text>
-                <Text style={styles.qText}>“{currentQ.question}”</Text>
-              </View>
-            )}
-
-            {lastReaction && (
-              <View style={styles.reactionBanner}>
-                <Text style={styles.reactionText}>✓ {lastReaction}</Text>
-              </View>
-            )}
-
-            {/* Body Language / Gesture Strip */}
-            <Text style={styles.sectionLabel}>BEDEN DİLİ / TAVIR</Text>
-            <View style={styles.gestureRow}>
-              {GESTURES.map((g) => {
-                const active = gesture === g.key;
-                return (
-                  <Pressable
-                    key={g.key}
-                    style={[styles.gestureChip, active && styles.gestureChipActive]}
-                    onPress={() => setGesture(g.key)}
-                  >
-                    <Text style={[styles.gestureText, active && styles.gestureTextActive]}>
-                      {g.label}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-
-            {/* 3 Response Cards */}
-            <Text style={styles.sectionLabel}>YANIT SEÇENEKLERİ</Text>
-            <View style={styles.optionsCol}>
-              {currentQ?.options.map((opt) => (
                 <Pressable
-                  key={opt.tone}
-                  style={styles.optionCard}
-                  onPress={() => handleAnswer(opt.moraleDelta, opt.reaction)}
+                  style={styles.finishBtn}
+                  onPress={() => {
+                    const hl = finalHeadline;
+                    const delta = totalMorale;
+                    setFinalHeadline(null);
+                    setQuestionIdx(0);
+                    setTotalMorale(0);
+                    onComplete(
+                      delta,
+                      `Basın toplantısı tamamlandı (Moral ${delta >= 0 ? `+${delta}` : delta}%).`,
+                      hl,
+                    );
+                    onClose();
+                  }}
                 >
-                  <View style={styles.optionHeader}>
-                    <Text
-                      style={[
-                        styles.optionTone,
-                        opt.tone === 'POZİTİF'
-                          ? { color: TOKENS.colors.emerald }
-                          : opt.tone === 'TEMKİNLİ'
-                            ? { color: TOKENS.colors.gold }
-                            : { color: TOKENS.colors.danger },
-                      ]}
-                    >
-                      {opt.tone}
-                    </Text>
-                    <Text style={styles.optionArrow}>Yanıtla →</Text>
-                  </View>
-                  <Text style={styles.optionText}>{opt.text}</Text>
+                  <Text style={styles.finishText}>BASIN ODASINDAN AYRIL →</Text>
                 </Pressable>
-              ))}
-            </View>
+              </View>
+            ) : (
+              <>
+                {/* Question Card */}
+                {currentQ && (
+                  <View style={styles.questionBox}>
+                    <Text style={styles.qMeta}>
+                      📷 SORU {questionIdx + 1}/{questions.length} • {currentQ.reporter} ({currentQ.outlet})
+                    </Text>
+                    <Text style={styles.qText}>“{currentQ.questionTr}”</Text>
+                  </View>
+                )}
 
-            <Pressable style={styles.closeBtn} onPress={onClose}>
-              <Text style={styles.closeText}>Toplantıdan Ayrıl (Yorum Yok)</Text>
-            </Pressable>
+                {/* Body Language / Gesture Strip */}
+                <Text style={styles.sectionLabel}>BEDEN DİLİ / TAVIR</Text>
+                <View style={styles.gestureRow}>
+                  {GESTURES.map((g) => {
+                    const active = gesture === g.key;
+                    return (
+                      <Pressable
+                        key={g.key}
+                        style={[styles.gestureChip, active && styles.gestureChipActive]}
+                        onPress={() => setGesture(g.key)}
+                      >
+                        <Text style={[styles.gestureText, active && styles.gestureTextActive]}>
+                          {g.label}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+
+                {/* 3 Response Cards */}
+                <Text style={styles.sectionLabel}>YANIT SEÇENEKLERİ</Text>
+                <View style={styles.optionsCol}>
+                  {currentQ?.options.map((opt) => (
+                    <Pressable
+                      key={opt.tone}
+                      style={styles.optionCard}
+                      onPress={() => handleAnswer(opt)}
+                    >
+                      <View style={styles.optionHeader}>
+                        <Text
+                          style={[
+                            styles.optionTone,
+                            opt.tone === 'POZİTİF'
+                              ? { color: TOKENS.colors.emerald }
+                              : opt.tone === 'TEMKİNLİ'
+                                ? { color: TOKENS.colors.gold }
+                                : { color: TOKENS.colors.danger },
+                          ]}
+                        >
+                          {opt.tone}
+                        </Text>
+                        <Text style={styles.optionArrow}>Yanıtla →</Text>
+                      </View>
+                      <Text style={styles.optionText}>{opt.textTr}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+
+                <Pressable style={styles.closeBtn} onPress={onClose}>
+                  <Text style={styles.closeText}>Yardımcıya Bırak (Toplantıdan Ayrıl)</Text>
+                </Pressable>
+              </>
+            )}
           </ScrollView>
         </View>
       </View>
@@ -249,7 +284,7 @@ export function PressConferenceModal({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(4,8,15,0.86)',
+    backgroundColor: 'rgba(4,8,15,0.88)',
     justifyContent: 'flex-end',
   },
   sheet: {
@@ -259,13 +294,24 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderColor: TOKENS.colors.borderStrong,
     padding: 18,
-    maxHeight: '90%',
+    maxHeight: '92%',
+    overflow: 'hidden',
+  },
+  flashOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: '#FFFFFF',
+    zIndex: 20,
   },
   topBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 14,
+    gap: 8,
   },
   eyebrow: {
     color: TOKENS.colors.gold,
@@ -275,71 +321,39 @@ const styles = StyleSheet.create({
   },
   title: {
     color: TOKENS.colors.textPrimary,
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '900',
     marginTop: 2,
   },
-  atmoBadge: {
-    backgroundColor: TOKENS.colors.emeraldBg,
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderWidth: 1,
-    borderColor: 'rgba(184,243,74,0.3)',
-    alignItems: 'center',
-  },
-  atmoLabel: {
-    color: TOKENS.colors.textMuted,
-    fontSize: 9,
-    fontWeight: '800',
-  },
-  atmoVal: {
-    color: TOKENS.colors.emerald,
-    fontSize: 14,
-    fontWeight: '900',
-  },
-  reporterRow: {
+  trustRow: {
     flexDirection: 'row',
-    gap: 8,
-    marginBottom: 14,
+    gap: 6,
   },
-  reporterCard: {
-    flex: 1,
+  trustPill: {
     backgroundColor: TOKENS.colors.cardElevated,
-    borderRadius: 12,
-    padding: 8,
+    borderRadius: 10,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
     borderWidth: 1,
     borderColor: TOKENS.colors.border,
+    alignItems: 'center',
   },
-  reporterName: {
-    color: TOKENS.colors.textPrimary,
-    fontSize: 11,
-    fontWeight: '800',
-  },
-  reporterOutlet: {
+  trustLabel: {
     color: TOKENS.colors.textMuted,
-    fontSize: 9,
-    marginTop: 1,
-  },
-  moodPill: {
-    marginTop: 6,
-    backgroundColor: TOKENS.colors.bgSoft,
-    borderRadius: 6,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    alignSelf: 'flex-start',
-  },
-  moodText: {
-    color: TOKENS.colors.emeraldSoft,
-    fontSize: 9,
+    fontSize: 8.5,
     fontWeight: '800',
+  },
+  trustVal: {
+    color: TOKENS.colors.emerald,
+    fontSize: 12.5,
+    fontWeight: '900',
   },
   questionBox: {
     backgroundColor: 'rgba(99,102,241,0.16)',
     borderRadius: 14,
     padding: 14,
     borderWidth: 1,
-    borderColor: 'rgba(129,140,248,0.35)',
+    borderColor: 'rgba(129,140,248,0.38)',
     marginBottom: 12,
   },
   qMeta: {
@@ -353,17 +367,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
     lineHeight: 20,
-  },
-  reactionBanner: {
-    backgroundColor: TOKENS.colors.emeraldBg,
-    borderRadius: 10,
-    padding: 9,
-    marginBottom: 10,
-  },
-  reactionText: {
-    color: TOKENS.colors.emeraldSoft,
-    fontSize: 11,
-    fontWeight: '700',
   },
   sectionLabel: {
     color: TOKENS.colors.textMuted,
@@ -444,5 +447,58 @@ const styles = StyleSheet.create({
     color: TOKENS.colors.textSecondary,
     fontSize: 12,
     fontWeight: '800',
+  },
+  paperReveal: {
+    backgroundColor: '#F3EAD8',
+    borderRadius: 16,
+    padding: 16,
+    borderWidth: 2,
+    borderColor: '#C8B896',
+    gap: 10,
+  },
+  paperMasthead: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderBottomWidth: 2,
+    borderBottomColor: '#1E242B',
+    paddingBottom: 6,
+  },
+  paperBrand: {
+    color: '#991B1B',
+    fontSize: 16,
+    fontWeight: '900',
+    letterSpacing: 1.4,
+  },
+  paperTag: {
+    color: '#374151',
+    fontSize: 10,
+    fontWeight: '900',
+  },
+  paperHeadline: {
+    color: '#111827',
+    fontSize: 20,
+    fontWeight: '900',
+    letterSpacing: -0.3,
+  },
+  paperBody: {
+    color: '#374151',
+    fontSize: 12.5,
+    lineHeight: 18,
+    fontWeight: '600',
+  },
+  finishBtn: {
+    minHeight: 46,
+    borderRadius: 12,
+    backgroundColor: '#111827',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 4,
+  },
+  finishText: {
+    color: '#F4F6FA',
+    fontSize: 13,
+    fontWeight: '900',
+    letterSpacing: 0.6,
   },
 });
