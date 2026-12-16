@@ -10,11 +10,21 @@ import {
 } from 'react-native';
 import {
   FREE_AGENT_COACH_POOL,
+  FRIENDLY_OPPONENTS,
+  INTERNATIONAL_FOREIGN_MARKET,
   generateScoutReport,
+  getRefereeArchetype,
   getSeasonData,
+  resolveDelayedTransferOffer,
+  simulateMatch,
+  type FriendlyOpponent,
+  type MatchPlayerInput,
 } from '@rewrite-fc/engine';
-import { CinematicOverlay } from '../components/CinematicOverlay';
 import { ClubShield } from '../components/ClubShield';
+import {
+  SigningCeremonyModal,
+  type SigningCandidate,
+} from '../components/SigningCeremonyModal';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
 export interface TransferScreenProps {
@@ -24,7 +34,38 @@ export interface TransferScreenProps {
   onProceedToClub?: () => void;
 }
 
+type SubTab = 'players' | 'offers' | 'camp' | 'coaches';
 type PositionFilter = 'ALL' | 'GK' | 'DEF' | 'MID' | 'FWD';
+type OriginFilter = 'ALL' | 'DOMESTIC' | 'FOREIGN';
+
+interface PendingTransferOffer {
+  id: string;
+  playerKey: string;
+  playerName: string;
+  position: string;
+  overall: number;
+  nationality: string;
+  fromClubName: string;
+  offeredFeeMinor: bigint;
+  askingFeeMinor: bigint;
+  weeklyWageMinor: bigint;
+  resolveOnDay: number;
+  status: 'PENDING' | 'ACCEPTED' | 'COUNTER_OFFER' | 'REJECTED' | 'SIGNED';
+  counterFeeMinor?: bigint;
+  messageTr: string;
+  signedNumber?: number;
+}
+
+interface FriendlyResultRecord {
+  id: string;
+  day: number;
+  opponentName: string;
+  scope: 'ULUSAL' | 'ULUSLARARASI';
+  homeGoals: number;
+  awayGoals: number;
+}
+
+const TOTAL_WINDOW_DAYS = 14;
 
 function mapPosGroup(pos: string): Exclude<PositionFilter, 'ALL'> {
   const u = pos.toUpperCase();
@@ -39,6 +80,19 @@ function formatEurM(minor: bigint): string {
   return `${millions.toFixed(1)}M €`;
 }
 
+function buildFriendlyXI(prefix: string, avgOverall: number): MatchPlayerInput[] {
+  const roles: readonly MatchPlayerInput['position'][] = [
+    'GK', 'DEF', 'DEF', 'DEF', 'DEF', 'MID', 'MID', 'MID', 'FWD', 'FWD', 'FWD',
+  ];
+  return roles.map((position, i) => ({
+    id: `${prefix}-${i + 1}`,
+    name: `${prefix} #${i + 1}`,
+    position,
+    overall: avgOverall,
+    isForeign: i % 3 === 0,
+  }));
+}
+
 export function TransferScreen({
   seasonKey = '2010-11',
   selectedClubSourceKey,
@@ -50,58 +104,121 @@ export function TransferScreen({
     season.clubs.find((c) => c.sourceKey === selectedClubSourceKey) ??
     season.clubs[0]!;
 
-  const [subTab, setSubTab] = useState<'players' | 'coaches'>('players');
+  // 14-Day Transfer Window & Pre-Season Camp Clock
+  const [campDay, setCampDay] = useState<number>(1);
+  const [subTab, setSubTab] = useState<SubTab>('players');
+  const [originFilter, setOriginFilter] = useState<OriginFilter>('ALL');
   const [posFilter, setPosFilter] = useState<PositionFilter>('ALL');
+
+  // Financials
   const [cashMinor, setCashMinor] = useState<bigint>(BigInt(myClub.budgetMinor));
   const [reservationsMinor, setReservationsMinor] = useState<bigint>(0n);
   const [wageLimitMinor] = useState<bigint>(BigInt(myClub.wageLimitMinor));
-  const [offeredIds, setOfferedIds] = useState<Record<string, boolean>>({});
+
+  // Delayed offers & Signing Ceremony
+  const [offers, setOffers] = useState<PendingTransferOffer[]>([]);
   const [offerModalTarget, setOfferModalTarget] = useState<{
     playerKey: string;
     playerName: string;
+    position: string;
+    overall: number;
+    nationality: string;
     clubName: string;
-    feeMinor: bigint;
+    askingFeeMinor: bigint;
+    weeklyWageMinor: bigint;
   } | null>(null);
+  const [signingOffer, setSigningOffer] = useState<PendingTransferOffer | null>(null);
 
+  // Camp training & Friendlies
+  const [trainedToday, setTrainedToday] = useState<boolean>(false);
+  const [campSharpness, setCampSharpness] = useState<number>(62);
+  const [campFatigue, setCampFatigue] = useState<number>(24);
+  const [friendlyScope, setFriendlyScope] = useState<'ULUSAL' | 'ULUSLARARASI'>('ULUSLARARASI');
+  const [friendlyHistory, setFriendlyHistory] = useState<FriendlyResultRecord[]>([]);
+  const [dayBanner, setDayBanner] = useState<string | null>(null);
+
+  // Coaches
   const [activeCoachName, setActiveCoachName] = useState<string | null>(
     myClub.manager ?? `${myClub.realName} Teknik Direktörü`,
   );
   const [activeCoachStyle, setActiveCoachStyle] = useState<string>('Gegenpress • 4-2-3-1');
   const [coachBanner, setCoachBanner] = useState<string | null>(null);
-  const [signingNotice, setSigningNotice] = useState<{ title: string; subtitle: string } | null>(null);
 
   const availableBudgetMinor =
     cashMinor > reservationsMinor ? cashMinor - reservationsMinor : 0n;
 
+  // Combined Transferable Pool: League players + International Foreign Market
   const transferablePlayers = useMemo(() => {
-    return season.clubs
+    const domesticPool = season.clubs
       .filter((c) => c.sourceKey !== myClub.sourceKey)
-      .slice(0, 8)
+      .slice(0, 6)
       .flatMap((club, cIdx) =>
         club.keyPlayers.slice(0, 2).map((player, pIdx) => {
           const scout = generateScoutReport({
             playerId: player.sourceKey,
             trueOverall: player.overall,
             truePotential: Math.min(95, player.overall + 5),
-            scoutLevel: 68,
+            scoutLevel: 70,
             seed: 201011 + cIdx * 31 + pIdx * 7,
           });
-          const feeMinor = BigInt((15 + (player.overall - 68) * 3) * 1_000_000);
+          const feeMinor = BigInt(Math.max(8, 15 + (player.overall - 68) * 3) * 1_000_000);
           return {
-            club,
-            player,
+            key: player.sourceKey,
+            playerName: player.realName,
+            clubName: club.realName,
+            clubSourceKey: club.sourceKey,
+            visuals: club.visuals,
+            position: player.position,
             posGroup: mapPosGroup(player.position),
+            overall: player.overall,
+            isForeign: player.isForeign,
+            nationality: player.isForeign ? 'Yabancı' : 'Türkiye',
             scout,
-            feeMinor: feeMinor > 5_000_000n ? feeMinor : 5_000_000n,
+            askingFeeMinor: feeMinor,
+            weeklyWageMinor: BigInt(player.overall) * 3_500n,
           };
         }),
       );
+
+    const internationalPool = INTERNATIONAL_FOREIGN_MARKET.map((intl, idx) => {
+      const scout = generateScoutReport({
+        playerId: intl.id,
+        trueOverall: intl.overall,
+        truePotential: Math.min(96, intl.overall + 4),
+        scoutLevel: 68,
+        seed: 9090 + idx * 17,
+      });
+      return {
+        key: intl.id,
+        playerName: intl.realName,
+        clubName: `${intl.clubName} (${intl.nationality})`,
+        clubSourceKey: undefined as string | undefined,
+        visuals: {
+          badgeType: 'color_shield_only' as const,
+          primaryColor: '#1E3A8A',
+          secondaryColor: '#D4AF37',
+          pattern: 'sash' as const,
+        },
+        position: intl.position,
+        posGroup: mapPosGroup(intl.position),
+        overall: intl.overall,
+        isForeign: true,
+        nationality: intl.nationality,
+        scout,
+        askingFeeMinor: intl.askingFeeMinor,
+        weeklyWageMinor: intl.weeklyWageMinor,
+      };
+    });
+
+    return [...internationalPool, ...domesticPool];
   }, [myClub.sourceKey, season.clubs]);
 
-  const filteredPlayers =
-    posFilter === 'ALL'
-      ? transferablePlayers
-      : transferablePlayers.filter((item) => item.posGroup === posFilter);
+  const filteredPlayers = transferablePlayers.filter((item) => {
+    if (originFilter === 'DOMESTIC' && item.isForeign) return false;
+    if (originFilter === 'FOREIGN' && !item.isForeign) return false;
+    if (posFilter !== 'ALL' && item.posGroup !== posFilter) return false;
+    return true;
+  });
 
   const rivalCoaches = useMemo(() => {
     return season.clubs
@@ -119,6 +236,133 @@ export function TransferScreen({
       }));
   }, [myClub.sourceKey, season.clubs]);
 
+  const advanceCampDay = (): void => {
+    if (campDay >= TOTAL_WINDOW_DAYS) {
+      setDayBanner('Yaz Transfer Dönemi sona erdi! Artık lige geçebilirsin.');
+      return;
+    }
+    const nextDay = campDay + 1;
+    setCampDay(nextDay);
+    setTrainedToday(false);
+    setCampFatigue((f) => Math.max(12, f - 6));
+
+    // Resolve any pending transfer offers whose response arrives on nextDay
+    let resolvedCount = 0;
+    let refundedMinor = 0n;
+
+    setOffers((prev) =>
+      prev.map((o, idx) => {
+        if (o.status !== 'PENDING' || o.resolveOnDay > nextDay) return o;
+        resolvedCount += 1;
+        const outcome = resolveDelayedTransferOffer({
+          offeredFeeMinor: o.offeredFeeMinor,
+          askingFeeMinor: o.askingFeeMinor,
+          seed: 7000 + nextDay * 43 + idx * 17,
+        });
+        if (outcome.decision === 'REJECTED') {
+          refundedMinor += o.offeredFeeMinor;
+        }
+        return {
+          ...o,
+          status: outcome.decision,
+          counterFeeMinor: outcome.counterFeeMinor,
+          messageTr: outcome.responseMessageTr,
+        };
+      }),
+    );
+
+    if (refundedMinor > 0n) {
+      setReservationsMinor((r) => (r >= refundedMinor ? r - refundedMinor : 0n));
+    }
+
+    setDayBanner(
+      resolvedCount > 0
+        ? `Gün ${nextDay}: ${resolvedCount} transfer teklifine kulüplerden yanıt geldi! "Teklifler" sekmesine bak.`
+        : `Gün ${nextDay}: Kamp devam ediyor. Yeni idman veya hazırlık maçı planlayabilirsin.`,
+    );
+  };
+
+  const runCampTraining = (label: string, sharpnessGain: number, fatigueDelta: number): void => {
+    if (trainedToday) {
+      setDayBanner('Bugünkü kamp idmanı tamamlandı. Yeni idman için günü ilerlet.');
+      return;
+    }
+    setTrainedToday(true);
+    setCampSharpness((s) => Math.min(100, s + sharpnessGain));
+    setCampFatigue((f) => Math.max(10, Math.min(95, f + fatigueDelta)));
+    setDayBanner(`Gün ${campDay} İdmanı (${label}) tamamlandı! Maç keskinliği +${sharpnessGain}%.`);
+  };
+
+  const playFriendlyMatch = (opp: FriendlyOpponent): void => {
+    const sim = simulateMatch({
+      seed: 55000 + campDay * 101 + opp.strength * 7,
+      varEnabled: false,
+      referee: getRefereeArchetype('ref-02'),
+      home: {
+        teamId: myClub.sourceKey,
+        name: myClub.realName,
+        startingXI: buildFriendlyXI(
+          myClub.sourceKey,
+          myClub.squadGenerationPolicy.calibratedTeamStrength,
+        ),
+        bench: [],
+        tactics: {
+          press: 5800,
+          tempo: 5600,
+          width: 5200,
+          defensiveLine: 5000,
+          mentality: 'balanced',
+        },
+      },
+      away: {
+        teamId: opp.id,
+        name: opp.name,
+        startingXI: buildFriendlyXI(opp.id, opp.strength),
+        bench: [],
+        tactics: {
+          press: 5200,
+          tempo: 5200,
+          width: 5000,
+          defensiveLine: 5000,
+          mentality: 'balanced',
+        },
+      },
+    });
+
+    setFriendlyHistory((prev) => [
+      {
+        id: `fr-${campDay}-${prev.length + 1}`,
+        day: campDay,
+        opponentName: opp.name,
+        scope: opp.scope,
+        homeGoals: sim.homeGoals,
+        awayGoals: sim.awayGoals,
+      },
+      ...prev,
+    ]);
+    setCampSharpness((s) => Math.min(100, s + 8));
+    setCampFatigue((f) => Math.min(95, f + 14));
+    setDayBanner(
+      `Hazırlık Maçı Bitti: ${myClub.realName} ${sim.homeGoals} - ${sim.awayGoals} ${opp.name}!`,
+    );
+  };
+
+  const pendingOrActionableCount = offers.filter(
+    (o) => o.status === 'PENDING' || o.status === 'ACCEPTED' || o.status === 'COUNTER_OFFER',
+  ).length;
+
+  const signingCandidate: SigningCandidate | null = signingOffer
+    ? {
+        id: signingOffer.id,
+        playerName: signingOffer.playerName,
+        position: signingOffer.position,
+        overall: signingOffer.overall,
+        nationality: signingOffer.nationality,
+        feeText: formatEurM(signingOffer.counterFeeMinor ?? signingOffer.offeredFeeMinor),
+        wageText: `${(Number(signingOffer.weeklyWageMinor) / 1000).toFixed(0)}K €/hf`,
+      }
+    : null;
+
   const severanceFeeMinor = 15_000_000n;
 
   const content = (
@@ -128,24 +372,31 @@ export function TransferScreen({
       stickyHeaderIndices={[0]}
       showsVerticalScrollIndicator={false}
     >
-      {/* Sticky Financial & Transfer Window Header */}
+      {/* Sticky Transfer Window & Camp Header */}
       <View style={styles.stickyFinance}>
         <View style={styles.financeTop}>
           <View style={styles.windowBadge}>
             <View style={styles.liveDot} />
-            <Text style={styles.windowText}>YAZ TRANSFER DÖNEMİ AÇIK</Text>
+            <Text style={[styles.windowText, TABULAR_NUMS]}>
+              TRANSFER DÖNEMİ • GÜN {campDay}/{TOTAL_WINDOW_DAYS}
+            </Text>
           </View>
-          {isPreSeasonEntry && onProceedToClub && (
-            <Pressable style={styles.proceedBtn} onPress={onProceedToClub}>
-              <Text style={styles.proceedBtnText}>Kadro & Fikstüre Geç →</Text>
+          <View style={styles.topActions}>
+            <Pressable style={styles.advanceBtn} onPress={advanceCampDay}>
+              <Text style={styles.advanceBtnText}>+1 GÜN</Text>
             </Pressable>
-          )}
+            {isPreSeasonEntry && onProceedToClub && (
+              <Pressable style={styles.proceedBtn} onPress={onProceedToClub}>
+                <Text style={styles.proceedBtnText}>Lige Geç →</Text>
+              </Pressable>
+            )}
+          </View>
         </View>
 
         <View style={styles.financeRow}>
           <View style={styles.financeBox}>
             <Text style={styles.financeLabel}>KULLANILABİLİR BÜTÇE</Text>
-            <Text style={[styles.financeVal, TABULAR_NUMS, { color: TOKENS.colors.emeraldSoft }]}>
+            <Text style={[styles.financeVal, TABULAR_NUMS, { color: TOKENS.colors.emerald }]}>
               {formatEurM(availableBudgetMinor)}
             </Text>
           </View>
@@ -157,115 +408,169 @@ export function TransferScreen({
           </View>
         </View>
 
-        {/* Sub-tab Switcher: Futbolcular | Teknik Direktörler */}
+        {/* 4 Sub-Tabs */}
         <View style={styles.subTabRow}>
-          <Pressable
-            style={[styles.subTabBtn, subTab === 'players' && styles.subTabActive]}
-            onPress={() => setSubTab('players')}
-          >
-            <Text style={[styles.subTabText, subTab === 'players' && styles.subTabTextActive]}>
-              Futbolcular
-            </Text>
-          </Pressable>
-          <Pressable
-            style={[styles.subTabBtn, subTab === 'coaches' && styles.subTabActive]}
-            onPress={() => setSubTab('coaches')}
-          >
-            <Text style={[styles.subTabText, subTab === 'coaches' && styles.subTabTextActive]}>
-              Teknik Direktörler
-            </Text>
-          </Pressable>
+          {(
+            [
+              { key: 'players', label: 'Futbolcular' },
+              {
+                key: 'offers',
+                label:
+                  pendingOrActionableCount > 0
+                    ? `Teklifler (${pendingOrActionableCount})`
+                    : 'Teklifler',
+              },
+              { key: 'camp', label: 'Kamp & Maç' },
+              { key: 'coaches', label: 'TD' },
+            ] as const
+          ).map((t) => {
+            const active = subTab === t.key;
+            return (
+              <Pressable
+                key={t.key}
+                style={[styles.subTabBtn, active && styles.subTabActive]}
+                onPress={() => setSubTab(t.key)}
+              >
+                <Text style={[styles.subTabText, active && styles.subTabTextActive]}>
+                  {t.label}
+                </Text>
+              </Pressable>
+            );
+          })}
         </View>
       </View>
 
-      {subTab === 'players' ? (
+      {dayBanner !== null && (
+        <View style={styles.dayToast}>
+          <Text style={styles.dayToastText}>{dayBanner}</Text>
+        </View>
+      )}
+
+      {/* TAB 1: FUTBOLCULAR (YERLİ + ULUSLARARASI YABANCI) */}
+      {subTab === 'players' && (
         <View style={styles.bodySection}>
-          {/* Position Filter */}
           <View style={styles.filterRow}>
-            {(['ALL', 'GK', 'DEF', 'MID', 'FWD'] as const).map((pos) => {
-              const active = posFilter === pos;
-              return (
-                <Pressable
-                  key={pos}
-                  style={[styles.filterChip, active && styles.filterChipActive]}
-                  onPress={() => setPosFilter(pos)}
+            {(
+              [
+                { key: 'ALL', label: 'Tümü' },
+                { key: 'FOREIGN', label: 'Yabancı / Uluslararası' },
+                { key: 'DOMESTIC', label: 'Yerli' },
+              ] as const
+            ).map((opt) => (
+              <Pressable
+                key={opt.key}
+                style={[
+                  styles.filterChip,
+                  originFilter === opt.key && styles.filterChipActive,
+                ]}
+                onPress={() => setOriginFilter(opt.key)}
+              >
+                <Text
+                  style={[
+                    styles.filterText,
+                    originFilter === opt.key && styles.filterTextActive,
+                  ]}
                 >
-                  <Text
-                    style={[
-                      styles.filterText,
-                      active && styles.filterTextActive,
-                    ]}
-                  >
-                    {pos === 'ALL' ? 'Tümü' : pos}
-                  </Text>
-                </Pressable>
-              );
-            })}
+                  {opt.label}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+
+          <View style={styles.filterRow}>
+            {(['ALL', 'GK', 'DEF', 'MID', 'FWD'] as const).map((pos) => (
+              <Pressable
+                key={pos}
+                style={[
+                  styles.filterChip,
+                  posFilter === pos && styles.filterChipActive,
+                ]}
+                onPress={() => setPosFilter(pos)}
+              >
+                <Text
+                  style={[
+                    styles.filterText,
+                    posFilter === pos && styles.filterTextActive,
+                  ]}
+                >
+                  {pos === 'ALL' ? 'Tüm Mevki' : pos}
+                </Text>
+              </Pressable>
+            ))}
           </View>
 
           <View style={styles.tableCard}>
-            {filteredPlayers.map(({ club, player, scout, feeMinor }, idx) => {
-              const sent = Boolean(offeredIds[player.sourceKey]);
+            {filteredPlayers.map((item, idx) => {
+              const existing = offers.find((o) => o.playerKey === item.key);
               return (
                 <View
-                  key={player.sourceKey}
+                  key={item.key}
                   style={[styles.row, idx > 0 && styles.rowBorder]}
                 >
                   <View style={styles.playerCol}>
                     <ClubShield
-                      sourceKey={club.sourceKey}
-                      primaryColor={club.visuals.primaryColor}
-                      secondaryColor={club.visuals.secondaryColor}
-                      pattern={club.visuals.pattern}
+                      sourceKey={item.clubSourceKey}
+                      primaryColor={item.visuals.primaryColor}
+                      secondaryColor={item.visuals.secondaryColor}
+                      pattern={item.visuals.pattern}
                       size={28}
                     />
                     <View style={styles.playerTextCol}>
                       <View style={styles.nameRow}>
                         <Text style={styles.playerName} numberOfLines={1}>
-                          {player.realName}
+                          {item.playerName}
                         </Text>
                         <Text
                           style={[
                             styles.natBadge,
                             {
-                              color: player.isForeign
-                                ? TOKENS.colors.amberSoft
-                                : TOKENS.colors.emeraldSoft,
+                              color: item.isForeign
+                                ? TOKENS.colors.gold
+                                : TOKENS.colors.emerald,
                             },
                           ]}
                         >
-                          {player.isForeign ? 'YAB' : 'YER'}
+                          {item.isForeign ? 'YAB' : 'YER'}
                         </Text>
                       </View>
                       <Text style={styles.clubSub} numberOfLines={1}>
-                        {club.realName} • {player.position} • OVR {player.overall}
+                        {item.clubName} • {item.position} • OVR {item.overall}
                       </Text>
                     </View>
                   </View>
 
                   <View style={styles.scoutCol}>
                     <Text style={[styles.scoutRange, TABULAR_NUMS]}>
-                      {scout.overallMin}–{scout.overallMax}
+                      {item.scout.overallMin}–{item.scout.overallMax}
                     </Text>
                     <Text style={[styles.feeText, TABULAR_NUMS]}>
-                      {formatEurM(feeMinor)}
+                      {formatEurM(item.askingFeeMinor)}
                     </Text>
                   </View>
 
                   <Pressable
-                    style={[styles.offerBtn, sent && styles.offerBtnSent]}
-                    disabled={sent}
+                    style={[styles.offerBtn, existing && styles.offerBtnSent]}
+                    disabled={Boolean(existing)}
                     onPress={() =>
                       setOfferModalTarget({
-                        playerKey: player.sourceKey,
-                        playerName: player.realName,
-                        clubName: club.realName,
-                        feeMinor,
+                        playerKey: item.key,
+                        playerName: item.playerName,
+                        position: item.position,
+                        overall: item.overall,
+                        nationality: item.nationality,
+                        clubName: item.clubName,
+                        askingFeeMinor: item.askingFeeMinor,
+                        weeklyWageMinor: item.weeklyWageMinor,
                       })
                     }
                   >
-                    <Text style={[styles.offerBtnText, sent && styles.offerBtnTextSent]}>
-                      {sent ? 'İLETİLDİ' : 'TEKLİF YAP'}
+                    <Text
+                      style={[
+                        styles.offerBtnText,
+                        existing && styles.offerBtnTextSent,
+                      ]}
+                    >
+                      {existing ? 'TEKLİFTE' : 'TEKLİF YAP'}
                     </Text>
                   </Pressable>
                 </View>
@@ -273,7 +578,192 @@ export function TransferScreen({
             })}
           </View>
         </View>
-      ) : (
+      )}
+
+      {/* TAB 2: GECİKMELİ TEKLİF SONUÇLARI & İMZA TÖRENİ */}
+      {subTab === 'offers' && (
+        <View style={styles.bodySection}>
+          <Text style={styles.sectionLabel}>
+            GÖNDERİLEN TEKLİFLER (YANITLAR +1/+2 GÜN SONRA GELİR)
+          </Text>
+          {offers.length === 0 ? (
+            <View style={styles.emptyCard}>
+              <Text style={styles.emptyText}>
+                Henüz transfer teklifi göndermedin. Futbolcular sekmesinden yerli veya uluslararası oyunculara teklif yap, ardından "+1 GÜN" ile kulüp cevabını al!
+              </Text>
+            </View>
+          ) : (
+            <View style={styles.tableCard}>
+              {offers.map((o, idx) => (
+                <View
+                  key={o.id}
+                  style={[styles.offerRowCard, idx > 0 && styles.rowBorder]}
+                >
+                  <View style={styles.offerTop}>
+                    <Text style={styles.playerName}>
+                      {o.playerName} ({o.position})
+                    </Text>
+                    <Text
+                      style={[
+                        styles.statusPill,
+                        o.status === 'ACCEPTED' || o.status === 'SIGNED'
+                          ? { color: TOKENS.colors.emerald }
+                          : o.status === 'REJECTED'
+                            ? { color: TOKENS.colors.danger }
+                            : { color: TOKENS.colors.gold },
+                      ]}
+                    >
+                      {o.status === 'PENDING'
+                        ? `BEKLEMEDE (GÜN ${o.resolveOnDay})`
+                        : o.status === 'ACCEPTED'
+                          ? 'KABUL EDİLDİ'
+                          : o.status === 'COUNTER_OFFER'
+                            ? `KARŞI TEKLİF (${formatEurM(o.counterFeeMinor ?? o.offeredFeeMinor)})`
+                            : o.status === 'SIGNED'
+                              ? `İMZALANDI (#${o.signedNumber ?? 10})`
+                              : 'REDDEDİLDİ'}
+                    </Text>
+                  </View>
+                  <Text style={styles.clubSub}>{o.messageTr}</Text>
+
+                  {(o.status === 'ACCEPTED' || o.status === 'COUNTER_OFFER') && (
+                    <View style={styles.offerActions}>
+                      <Pressable
+                        style={styles.signCta}
+                        onPress={() => setSigningOffer(o)}
+                      >
+                        <Text style={styles.signCtaText}>İMZA TÖRENİNE GEÇ ✍️</Text>
+                      </Pressable>
+                    </View>
+                  )}
+                </View>
+              ))}
+            </View>
+          )}
+        </View>
+      )}
+
+      {/* TAB 3: KAMP İDMANI & ULUSAL / ULUSLARARASI HAZIRLIK MAÇLARI */}
+      {subTab === 'camp' && (
+        <View style={styles.bodySection}>
+          <View style={styles.campKpiRow}>
+            <View style={styles.financeBox}>
+              <Text style={styles.financeLabel}>MAÇ KESKİNLİĞİ</Text>
+              <Text style={[styles.financeVal, TABULAR_NUMS, { color: TOKENS.colors.emerald }]}>
+                %{campSharpness}
+              </Text>
+            </View>
+            <View style={styles.financeBox}>
+              <Text style={styles.financeLabel}>TAKIM YORGUNLUĞU</Text>
+              <Text style={[styles.financeVal, TABULAR_NUMS, { color: TOKENS.colors.gold }]}>
+                %{campFatigue}
+              </Text>
+            </View>
+          </View>
+
+          <Text style={styles.sectionLabel}>GÜNLÜK KAMP İDMANI (GÜN {campDay})</Text>
+          <View style={styles.campGrid}>
+            <Pressable
+              style={[styles.campBtn, trainedToday && { opacity: 0.45 }]}
+              onPress={() => runCampTraining('Kondisyon Kampı', 6, 12)}
+            >
+              <Text style={styles.campBtnTitle}>Kondisyon Kampı</Text>
+              <Text style={styles.campBtnSub}>Keskinlik +6 • Yorgunluk +12</Text>
+            </Pressable>
+            <Pressable
+              style={[styles.campBtn, trainedToday && { opacity: 0.45 }]}
+              onPress={() => runCampTraining('Taktik Prova', 5, 7)}
+            >
+              <Text style={styles.campBtnTitle}>Taktik Prova</Text>
+              <Text style={styles.campBtnSub}>Keskinlik +5 • Yorgunluk +7</Text>
+            </Pressable>
+            <Pressable
+              style={[styles.campBtn, trainedToday && { opacity: 0.45 }]}
+              onPress={() => runCampTraining('Duran Top', 4, 5)}
+            >
+              <Text style={styles.campBtnTitle}>Duran Top</Text>
+              <Text style={styles.campBtnSub}>Keskinlik +4 • Yorgunluk +5</Text>
+            </Pressable>
+            <Pressable
+              style={[styles.campBtn, trainedToday && { opacity: 0.45 }]}
+              onPress={() => runCampTraining('Rejenerasyon', 1, -14)}
+            >
+              <Text style={styles.campBtnTitle}>Rejenerasyon</Text>
+              <Text style={styles.campBtnSub}>Yorgunluk -14</Text>
+            </Pressable>
+          </View>
+
+          <Text style={styles.sectionLabel}>HAZIRLIK MAÇI ORGANİZE ET</Text>
+          <View style={styles.filterRow}>
+            {(['ULUSLARARASI', 'ULUSAL'] as const).map((sc) => (
+              <Pressable
+                key={sc}
+                style={[
+                  styles.filterChip,
+                  friendlyScope === sc && styles.filterChipActive,
+                ]}
+                onPress={() => setFriendlyScope(sc)}
+              >
+                <Text
+                  style={[
+                    styles.filterText,
+                    friendlyScope === sc && styles.filterTextActive,
+                  ]}
+                >
+                  {sc === 'ULUSLARARASI' ? 'Uluslararası Rakipler' : 'Ulusal Rakipler'}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+
+          <View style={styles.tableCard}>
+            {FRIENDLY_OPPONENTS.filter((o) => o.scope === friendlyScope).map(
+              (opp, idx) => (
+                <View
+                  key={opp.id}
+                  style={[styles.row, idx > 0 && styles.rowBorder]}
+                >
+                  <ClubShield
+                    primaryColor={opp.primaryColor}
+                    secondaryColor={opp.secondaryColor}
+                    pattern="halves"
+                    size={28}
+                  />
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.playerName}>{opp.name}</Text>
+                    <Text style={styles.clubSub}>
+                      {opp.country} • Güç {opp.strength}
+                    </Text>
+                  </View>
+                  <Pressable
+                    style={styles.offerBtn}
+                    onPress={() => playFriendlyMatch(opp)}
+                  >
+                    <Text style={styles.offerBtnText}>MAÇ YAP</Text>
+                  </Pressable>
+                </View>
+              ),
+            )}
+          </View>
+
+          {friendlyHistory.length > 0 && (
+            <View style={styles.tableCard}>
+              {friendlyHistory.map((m, idx) => (
+                <View key={m.id} style={[styles.row, idx > 0 && styles.rowBorder]}>
+                  <Text style={[styles.clubSub, TABULAR_NUMS]}>Gün {m.day}</Text>
+                  <Text style={[styles.playerName, { flex: 1 }]}>
+                    {myClub.realName} {m.homeGoals} - {m.awayGoals} {m.opponentName}
+                  </Text>
+                  <Text style={styles.natBadge}>{m.scope}</Text>
+                </View>
+              ))}
+            </View>
+          )}
+        </View>
+      )}
+
+      {/* TAB 4: TEKNİK DİREKTÖRLER */}
+      {subTab === 'coaches' && (
         <View style={styles.bodySection}>
           {coachBanner !== null && (
             <View style={styles.bannerInfo}>
@@ -281,7 +771,6 @@ export function TransferScreen({
             </View>
           )}
 
-          {/* Current Head Coach Card (Fire / Severance) */}
           <View style={styles.coachCard}>
             <Text style={styles.sectionLabel}>MEVCUT TEKNİK DİREKTÖR</Text>
             {activeCoachName ? (
@@ -315,7 +804,6 @@ export function TransferScreen({
             )}
           </View>
 
-          {/* Free Agent Coaches */}
           <Text style={styles.sectionLabel}>BOŞTAKİ TEKNİK DİREKTÖRLER (SERBEST)</Text>
           <View style={styles.tableCard}>
             {FREE_AGENT_COACH_POOL.map((coach, idx) => (
@@ -355,7 +843,6 @@ export function TransferScreen({
             ))}
           </View>
 
-          {/* Rival Club Coaches (Poaching) */}
           <Text style={styles.sectionLabel}>BAŞKA TAKIMDAKİ TEKNİK DİREKTÖRLER (TAZMİNATLA)</Text>
           <View style={styles.tableCard}>
             {rivalCoaches.map((coach, idx) => (
@@ -406,7 +893,7 @@ export function TransferScreen({
         </View>
       )}
 
-      {/* Instant Transfer Offer Modal */}
+      {/* Submit Delayed Transfer Offer Modal */}
       <Modal visible={offerModalTarget !== null} transparent animationType="fade">
         <View style={styles.modalBackdrop}>
           <View style={styles.modalCard}>
@@ -414,9 +901,14 @@ export function TransferScreen({
             {offerModalTarget && (
               <>
                 <Text style={styles.modalPlayer}>{offerModalTarget.playerName}</Text>
-                <Text style={styles.clubSub}>{offerModalTarget.clubName}</Text>
+                <Text style={styles.clubSub}>
+                  {offerModalTarget.clubName} • {offerModalTarget.position} • OVR {offerModalTarget.overall}
+                </Text>
                 <Text style={[styles.modalFee, TABULAR_NUMS]}>
-                  Bonservis: {formatEurM(offerModalTarget.feeMinor)}
+                  Teklif Edilen Bonservis: {formatEurM(offerModalTarget.askingFeeMinor)}
+                </Text>
+                <Text style={styles.clubSub}>
+                  Kulübün yanıtı 1–2 gün içinde "Teklifler" sekmesine düşecektir.
                 </Text>
                 <View style={styles.modalActions}>
                   <Pressable
@@ -428,16 +920,32 @@ export function TransferScreen({
                   <Pressable
                     style={styles.modalConfirm}
                     onPress={() => {
-                      if (availableBudgetMinor >= offerModalTarget.feeMinor) {
-                        setReservationsMinor((r) => r + offerModalTarget.feeMinor);
-                        setOfferedIds((prev) => ({
+                      if (availableBudgetMinor >= offerModalTarget.askingFeeMinor) {
+                        const delay = (offers.length % 2) + 1;
+                        setReservationsMinor((r) => r + offerModalTarget.askingFeeMinor);
+                        setOffers((prev) => [
+                          {
+                            id: `off-${prev.length + 1}`,
+                            playerKey: offerModalTarget.playerKey,
+                            playerName: offerModalTarget.playerName,
+                            position: offerModalTarget.position,
+                            overall: offerModalTarget.overall,
+                            nationality: offerModalTarget.nationality,
+                            fromClubName: offerModalTarget.clubName,
+                            offeredFeeMinor: offerModalTarget.askingFeeMinor,
+                            askingFeeMinor: offerModalTarget.askingFeeMinor,
+                            weeklyWageMinor: offerModalTarget.weeklyWageMinor,
+                            resolveOnDay: Math.min(TOTAL_WINDOW_DAYS, campDay + delay),
+                            status: 'PENDING',
+                            messageTr: `${offerModalTarget.clubName} teklifi inceliyor. Yanıt için "+1 GÜN" ilerleyin.`,
+                          },
                           ...prev,
-                          [offerModalTarget.playerKey]: true,
-                        }));
-                        setSigningNotice({
-                          title: offerModalTarget.playerName,
-                          subtitle: `${offerModalTarget.clubName} kulübüne ${formatEurM(offerModalTarget.feeMinor)} resmi teklif iletildi!`,
-                        });
+                        ]);
+                        setDayBanner(
+                          `${offerModalTarget.playerName} için teklif iletildi! Yanıt Gün ${Math.min(TOTAL_WINDOW_DAYS, campDay + delay)}'de gelecek.`,
+                        );
+                      } else {
+                        setDayBanner('Bu teklif için kullanılabilir bütçen yetersiz.');
                       }
                       setOfferModalTarget(null);
                     }}
@@ -450,14 +958,37 @@ export function TransferScreen({
           </View>
         </View>
       </Modal>
-      {/* Skippable Signing Announcement Cinematic */}
-      <CinematicOverlay
-        visible={signingNotice !== null}
-        kind="SIGNING"
-        title={signingNotice?.title ?? ''}
-        subtitle={signingNotice?.subtitle ?? ''}
-        accentColor={TOKENS.colors.gold}
-        onDismiss={() => setSigningNotice(null)}
+
+      {/* Interactive Contract Signing Ceremony Modal */}
+      <SigningCeremonyModal
+        candidate={signingCandidate}
+        clubName={myClub.realName}
+        clubSourceKey={myClub.sourceKey}
+        clubVisuals={myClub.visuals}
+        onConfirmSign={(jerseyNumber) => {
+          if (!signingOffer) return;
+          const finalFee = signingOffer.counterFeeMinor ?? signingOffer.offeredFeeMinor;
+          setReservationsMinor((r) =>
+            r >= signingOffer.offeredFeeMinor ? r - signingOffer.offeredFeeMinor : 0n,
+          );
+          setCashMinor((c) => (c >= finalFee ? c - finalFee : 0n));
+          setOffers((prev) =>
+            prev.map((o) =>
+              o.id === signingOffer.id
+                ? {
+                    ...o,
+                    status: 'SIGNED',
+                    signedNumber: jerseyNumber,
+                    messageTr: `#${jerseyNumber} numaralı forma ile resmi sözleşme imzalandı!`,
+                  }
+                : o,
+            ),
+          );
+          setDayBanner(
+            `RESMİ İMZA: ${signingOffer.playerName} (#${jerseyNumber}) ${myClub.realName} kadrosuna katıldı!`,
+          );
+        }}
+        onClose={() => setSigningOffer(null)}
       />
     </ScrollView>
   );
@@ -489,6 +1020,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
+  topActions: {
+    flexDirection: 'row',
+    gap: 6,
+  },
   windowBadge: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -505,21 +1040,35 @@ const styles = StyleSheet.create({
     backgroundColor: TOKENS.colors.emerald,
   },
   windowText: {
-    color: TOKENS.colors.emeraldSoft,
+    color: TOKENS.colors.emerald,
     fontSize: 10,
     fontWeight: '800',
-    letterSpacing: 0.6,
+  },
+  advanceBtn: {
+    minHeight: 36,
+    paddingHorizontal: 10,
+    borderRadius: 10,
+    backgroundColor: TOKENS.colors.amberBg,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  advanceBtnText: {
+    color: TOKENS.colors.gold,
+    fontSize: 11,
+    fontWeight: '900',
   },
   proceedBtn: {
-    minHeight: 38,
-    paddingHorizontal: 12,
+    minHeight: 36,
+    paddingHorizontal: 10,
     borderRadius: 10,
     backgroundColor: TOKENS.colors.emerald,
     alignItems: 'center',
     justifyContent: 'center',
   },
   proceedBtnText: {
-    color: '#062116',
+    color: '#081408',
     fontSize: 11,
     fontWeight: '900',
   },
@@ -557,7 +1106,7 @@ const styles = StyleSheet.create({
   },
   subTabBtn: {
     flex: 1,
-    minHeight: 40,
+    minHeight: 38,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
@@ -567,12 +1116,26 @@ const styles = StyleSheet.create({
   },
   subTabText: {
     color: TOKENS.colors.textSecondary,
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '700',
   },
   subTabTextActive: {
-    color: TOKENS.colors.emeraldSoft,
+    color: TOKENS.colors.emerald,
     fontWeight: '800',
+  },
+  dayToast: {
+    marginHorizontal: TOKENS.spacing.md,
+    marginTop: 12,
+    backgroundColor: TOKENS.colors.emeraldBg,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.emerald,
+    padding: 10,
+  },
+  dayToastText: {
+    color: TOKENS.colors.emerald,
+    fontSize: 12,
+    fontWeight: '700',
   },
   bodySection: {
     padding: TOKENS.spacing.md,
@@ -584,13 +1147,14 @@ const styles = StyleSheet.create({
   },
   filterChip: {
     flex: 1,
-    minHeight: 38,
+    minHeight: 36,
     borderRadius: 10,
     backgroundColor: TOKENS.colors.card,
     borderWidth: 1,
     borderColor: TOKENS.colors.border,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 6,
   },
   filterChipActive: {
     borderColor: TOKENS.colors.emerald,
@@ -602,7 +1166,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   filterTextActive: {
-    color: TOKENS.colors.emeraldSoft,
+    color: TOKENS.colors.emerald,
     fontWeight: '800',
   },
   tableCard: {
@@ -647,6 +1211,7 @@ const styles = StyleSheet.create({
   natBadge: {
     fontSize: 9,
     fontWeight: '900',
+    color: TOKENS.colors.gold,
   },
   clubSub: {
     color: TOKENS.colors.textSecondary,
@@ -658,7 +1223,7 @@ const styles = StyleSheet.create({
     marginRight: 4,
   },
   scoutRange: {
-    color: TOKENS.colors.emeraldSoft,
+    color: TOKENS.colors.emerald,
     fontSize: 11,
     fontWeight: '800',
   },
@@ -683,12 +1248,80 @@ const styles = StyleSheet.create({
     borderColor: TOKENS.colors.borderStrong,
   },
   offerBtnText: {
-    color: TOKENS.colors.emeraldSoft,
+    color: TOKENS.colors.emerald,
     fontSize: 10,
     fontWeight: '800',
   },
   offerBtnTextSent: {
     color: TOKENS.colors.textSecondary,
+  },
+  emptyCard: {
+    backgroundColor: TOKENS.colors.card,
+    borderRadius: TOKENS.radius.card,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.border,
+    padding: 16,
+  },
+  emptyText: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 13,
+    lineHeight: 19,
+  },
+  offerRowCard: {
+    padding: 12,
+    gap: 6,
+  },
+  offerTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 8,
+  },
+  statusPill: {
+    fontSize: 10,
+    fontWeight: '900',
+  },
+  offerActions: {
+    marginTop: 6,
+  },
+  signCta: {
+    minHeight: 42,
+    borderRadius: 10,
+    backgroundColor: TOKENS.colors.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  signCtaText: {
+    color: '#1A1102',
+    fontSize: 12,
+    fontWeight: '900',
+  },
+  campKpiRow: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  campGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  campBtn: {
+    width: '48%',
+    backgroundColor: TOKENS.colors.card,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.border,
+    padding: 12,
+    gap: 4,
+  },
+  campBtnTitle: {
+    color: TOKENS.colors.textPrimary,
+    fontSize: 13,
+    fontWeight: '800',
+  },
+  campBtnSub: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 11,
   },
   coachCard: {
     backgroundColor: TOKENS.colors.card,
@@ -740,12 +1373,12 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: TOKENS.colors.amberBg,
     borderWidth: 1,
-    borderColor: TOKENS.colors.amber,
+    borderColor: TOKENS.colors.gold,
     alignItems: 'center',
     justifyContent: 'center',
   },
   poachBtnText: {
-    color: TOKENS.colors.amberSoft,
+    color: TOKENS.colors.gold,
     fontSize: 10,
     fontWeight: '900',
   },
@@ -768,13 +1401,13 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   bannerInfoText: {
-    color: TOKENS.colors.emeraldSoft,
+    color: TOKENS.colors.emerald,
     fontSize: 12,
     fontWeight: '700',
   },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.7)',
+    backgroundColor: 'rgba(8,13,20,0.78)',
     justifyContent: 'center',
     padding: 20,
   },
@@ -792,8 +1425,8 @@ const styles = StyleSheet.create({
     fontWeight: '900',
   },
   modalFee: {
-    color: TOKENS.colors.emeraldSoft,
-    fontSize: 16,
+    color: TOKENS.colors.emerald,
+    fontSize: 15,
     fontWeight: '800',
   },
   modalActions: {
@@ -823,7 +1456,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   modalConfirmText: {
-    color: '#062116',
+    color: '#081408',
     fontSize: 12,
     fontWeight: '900',
   },

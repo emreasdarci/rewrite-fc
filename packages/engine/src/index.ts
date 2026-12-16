@@ -234,3 +234,14 @@ export {
   type PreMatchPlayerOutcome,
   type PreMatchTrainingResult,
 } from './economy/preMatchTraining.js';
+
+export {
+  INTERNATIONAL_FOREIGN_MARKET,
+  FRIENDLY_OPPONENTS,
+  resolveDelayedTransferOffer,
+  type InternationalMarketPlayer,
+  type FriendlyOpponent,
+  type DelayedOfferDecision,
+  type ResolveDelayedOfferInput,
+  type ResolveDelayedOfferResult,
+} from './economy/preseasonCamp.js';
