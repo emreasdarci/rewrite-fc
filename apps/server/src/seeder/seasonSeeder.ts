@@ -57,6 +57,8 @@ export interface SeededFixture {
   awayGoals: number | null;
   seed: number;
   hashChain: string | null;
+  kickoffAt: string | null;
+  slotLabelTr: string | null;
 }
 
 export interface SeededUniverseBundle {
@@ -179,7 +181,7 @@ function buildClubSquad(
  */
 export function buildSeededUniverse(
   seasonKey: string,
-  selectedClubSourceKey: string,
+  selectedClubSourceKey: string | undefined,
   ownerUserId: string,
   seed: number,
 ): SeededUniverseBundle {
@@ -187,13 +189,15 @@ export function buildSeededUniverse(
   const rule = getSeasonRule(seasonKey);
   const rng = createMulberry32(seed);
 
-  const selectedExists = season.clubs.some(
-    (c) => c.sourceKey === selectedClubSourceKey,
-  );
-  if (!selectedExists) {
-    throw new Error(
-      `Club "${selectedClubSourceKey}" not found in season "${seasonKey}"`,
+  if (selectedClubSourceKey !== undefined) {
+    const selectedExists = season.clubs.some(
+      (c) => c.sourceKey === selectedClubSourceKey,
     );
+    if (!selectedExists) {
+      throw new Error(
+        `Club "${selectedClubSourceKey}" not found in season "${seasonKey}"`,
+      );
+    }
   }
 
   const clubs: SeededClub[] = season.clubs.map((club, idx) => {
@@ -218,7 +222,10 @@ export function buildSeededUniverse(
       budgetMinor: BigInt(club.budgetMinor),
       wageLimitMinor: BigInt(club.wageLimitMinor),
       managerUserId:
-        club.sourceKey === selectedClubSourceKey ? ownerUserId : null,
+        selectedClubSourceKey !== undefined &&
+        club.sourceKey === selectedClubSourceKey
+          ? ownerUserId
+          : null,
       players,
     };
   });
@@ -242,6 +249,8 @@ export function buildSeededUniverse(
         awayGoals: null,
         seed: seed + fixtureIdx * 31,
         hashChain: null,
+        kickoffAt: null,
+        slotLabelTr: null,
       });
       fixtureIdx += 1;
     }

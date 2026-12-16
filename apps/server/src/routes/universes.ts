@@ -11,6 +11,7 @@ import {
   type TeamTactics,
 } from '@rewrite-fc/engine';
 import type { ServerEnv } from '../config.js';
+import type { AuthAuditStore } from '../services/authService.js';
 import type { SeededClub, SeededPlayer } from '../seeder/seasonSeeder.js';
 import {
   ClubAlreadyTakenError,
@@ -18,10 +19,22 @@ import {
   type StoredUniverse,
 } from '../store/universeStore.js';
 
+const ScheduleConfigSchema = z
+  .object({
+    intervalHours: z.union([z.literal(1), z.literal(2), z.literal(4)]).optional(),
+    dailyHourLocal: z.number().int().min(0).max(23).optional(),
+    timezoneOffsetMinutes: z.number().int().min(-720).max(840).optional(),
+  })
+  .optional();
+
 const CreateUniverseBodySchema = z.object({
   name: z.string().min(1).max(80),
   seasonKey: z.string().regex(/^[0-9]{4}-[0-9]{2}$/),
-  clubSourceKey: z.string().min(1),
+  clubSourceKey: z.string().min(1).optional(),
+  scheduleMode: z
+    .enum(['INSTANT_READY', 'HOURLY', 'DAILY', 'WEEKLY_REALISTIC'])
+    .default('INSTANT_READY'),
+  scheduleConfig: ScheduleConfigSchema,
   seed: z.number().int().positive().default(202324),
 });
 
@@ -97,6 +110,8 @@ function toPublicClub(
     budgetMinor: club.budgetMinor.toString(),
     wageLimitMinor: club.wageLimitMinor.toString(),
     managerUserId: club.managerUserId,
+    ownerUserId: club.managerUserId,
+    isReserved: false,
     squadCount: club.players.length,
   };
 }
@@ -150,6 +165,7 @@ export function registerUniverseRoutes(
   app: FastifyInstance,
   store: InMemoryUniverseStore,
   env: ServerEnv,
+  authStore?: AuthAuditStore,
 ): void {
   const mode = env.DISPLAY_NAME_MODE;
 
@@ -171,20 +187,27 @@ export function registerUniverseRoutes(
         seasonKey: parsed.data.seasonKey,
         clubSourceKey: parsed.data.clubSourceKey,
         ownerUserId: userId,
+        scheduleMode: parsed.data.scheduleMode,
+        scheduleConfig: parsed.data.scheduleConfig,
         seed: parsed.data.seed,
       });
 
-      const myClub = universe.clubs.find((c) => c.managerUserId === userId);
+      const myClub = universe.clubs.find((c) => c.managerUserId === userId) ?? null;
+      authStore?.setActiveCareer(userId, universe.id, myClub?.id ?? null);
+
       return reply.code(201).send({
         id: universe.id,
         name: universe.name,
         seasonKey: universe.seasonKey,
         inviteCode: universe.inviteCode,
         status: universe.status,
+        scheduleMode: universe.scheduleMode,
+        scheduleConfig: universe.scheduleConfig,
         currentRound: universe.currentRound,
         displayNameMode: mode,
         clubCount: universe.clubs.length,
         fixtureCount: universe.fixtures.length,
+        clubs: universe.clubs.map((c) => toPublicClub(c, mode)),
         selectedClub: myClub
           ? {
               ...toPublicClub(myClub, mode),
@@ -240,6 +263,7 @@ export function registerUniverseRoutes(
 
       try {
         const club = await store.claimClubAtomic(universe.id, userId, req.params.clubId);
+        authStore?.setActiveCareer(userId, universe.id, club.id);
         return reply.send({
           claimed: true,
           club: toPublicClub(club, mode),
@@ -277,6 +301,36 @@ export function registerUniverseRoutes(
         status: universe.status,
         humanClubCount: universe.clubs.length - aiClubCount,
         aiClubCount,
+      });
+    },
+  );
+
+  // GET /v1/universes/:id — full universe state with persisted managedClub (zero clubs[0] fallback)
+  app.get<{ Params: { id: string } }>(
+    '/v1/universes/:id',
+    async (req, reply) => {
+      const universe = requireUniverseMember(req, reply, store, req.params.id);
+      if (!universe) return;
+      const userId = getRequestUserId(req)!;
+      const managedClub =
+        universe.clubs.find((c) => c.managerUserId === userId) ?? null;
+
+      return reply.send({
+        id: universe.id,
+        name: universe.name,
+        seasonKey: universe.seasonKey,
+        inviteCode: universe.inviteCode,
+        status: universe.status,
+        scheduleMode: universe.scheduleMode,
+        scheduleConfig: universe.scheduleConfig,
+        currentRound: universe.currentRound,
+        managedClub: managedClub
+          ? {
+              ...toPublicClub(managedClub, mode),
+              players: managedClub.players.map((p) => toPublicPlayer(p, mode)),
+            }
+          : null,
+        clubs: universe.clubs.map((c) => toPublicClub(c, mode)),
       });
     },
   );
@@ -348,6 +402,8 @@ export function registerUniverseRoutes(
             awayClubName: displayClubName(away, mode),
             homeGoals: f.homeGoals,
             awayGoals: f.awayGoals,
+            kickoffAt: f.kickoffAt,
+            slotLabelTr: f.slotLabelTr,
             hashChain: f.hashChain,
           };
         });

@@ -11,65 +11,85 @@ import { getSeasonData } from '@rewrite-fc/engine';
 import { ClubShield } from '../components/ClubShield';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
+export interface LobbyClubLock {
+  clubSourceKey: string;
+  ownerUsername: string;
+}
+
 export interface GroupLobbyScreenProps {
   seasonKey: string;
+  mode: 'solo' | 'group';
   inviteCode?: string;
   currentUsername: string;
+  /** Only real claimed human clubs from the server — starts empty (zero pre-reserved clubs!) */
+  claimedByOthers?: readonly LobbyClubLock[];
   onStartSeason: (selectedClubSourceKey: string) => void;
 }
 
 export function GroupLobbyScreen({
   seasonKey,
+  mode,
   inviteCode = 'RF0001',
   currentUsername,
+  claimedByOthers = [],
   onStartSeason,
 }: GroupLobbyScreenProps): React.JSX.Element {
   const season = getSeasonData(seasonKey);
-  const [myClubKey, setMyClubKey] = useState<string>(season.clubs[0]!.sourceKey);
+  const [myClubKey, setMyClubKey] = useState<string | null>(null);
 
-  // Example rival friend already locked a club to show unique club lock UX
-  const takenByFriendKey = season.clubs[1]?.sourceKey ?? '';
+  const lockedMap = new Map(
+    claimedByOthers.map((entry) => [entry.clubSourceKey, entry.ownerUsername]),
+  );
 
   return (
     <SafeAreaView style={styles.root}>
       <ScrollView contentContainerStyle={styles.content}>
-        {/* Lobby Header + Invite Code */}
+        {/* Lobby Header */}
         <View style={styles.headerCard}>
           <View>
-            <Text style={styles.eyebrow}>GRUP LOBİSİ • {seasonKey}</Text>
+            <Text style={styles.eyebrow}>
+              {mode === 'solo' ? 'TEK OYUNCULU KARİYER' : 'GRUP LOBİSİ'} • {seasonKey}
+            </Text>
             <Text style={styles.title}>Kulübünü Seç</Text>
           </View>
-          <View style={styles.codeBadge}>
-            <Text style={styles.codeLabel}>DAVET KODU</Text>
-            <Text style={[styles.codeValue, TABULAR_NUMS]}>{inviteCode}</Text>
-          </View>
+          {mode === 'group' && (
+            <View style={styles.codeBadge}>
+              <Text style={styles.codeLabel}>DAVET KODU</Text>
+              <Text style={[styles.codeValue, TABULAR_NUMS]}>{inviteCode}</Text>
+            </View>
+          )}
         </View>
 
-        {/* Joined Friends Strip */}
+        {/* Joined Human Managers (Zero mock bots) */}
         <View style={styles.membersCard}>
           <Text style={styles.sectionLabel}>LOBİDEKİ MENAJERLER</Text>
           <View style={styles.memberRow}>
             <Text style={styles.memberName}>{currentUsername} (Kurucu)</Text>
             <View style={styles.readyPill}>
-              <Text style={styles.readyText}>HAZIR</Text>
+              <Text style={styles.readyText}>
+                {myClubKey ? 'HAZIR' : 'KULÜP SEÇİYOR'}
+              </Text>
             </View>
           </View>
-          <View style={styles.memberRow}>
-            <Text style={styles.memberName}>ahmet_td</Text>
-            <View style={styles.readyPill}>
-              <Text style={styles.readyText}>HAZIR</Text>
+          {claimedByOthers.map((m) => (
+            <View key={m.clubSourceKey} style={styles.memberRow}>
+              <Text style={styles.memberName}>{m.ownerUsername}</Text>
+              <View style={styles.readyPill}>
+                <Text style={styles.readyText}>HAZIR</Text>
+              </View>
             </View>
-          </View>
+          ))}
         </View>
 
-        {/* Unique Club Picker */}
+        {/* 100% Open Club Picker (zero pre-reserved teams) */}
         <Text style={styles.sectionLabel}>
-          KULÜPLER (SEÇİLMEYENLER YAPAY ZEKAYA ATANIR)
+          TÜM KULÜPLER AÇIK ({season.clubs.length} TAKIM) — SEÇİLMEYENLER BAŞLATINCA AI OLUR
         </Text>
         <View style={styles.clubList}>
           {season.clubs.map((club) => {
             const isMine = club.sourceKey === myClubKey;
-            const lockedByOther = club.sourceKey === takenByFriendKey;
+            const lockedOwner = lockedMap.get(club.sourceKey);
+            const lockedByOther = lockedOwner !== undefined;
             const budgetM = (Number(club.budgetMinor) / 10_000_000).toFixed(1);
 
             return (
@@ -100,7 +120,7 @@ export function GroupLobbyScreen({
 
                 {lockedByOther ? (
                   <View style={styles.lockedPill}>
-                    <Text style={styles.lockedText}>🔒 ahmet_td</Text>
+                    <Text style={styles.lockedText}>🔒 {lockedOwner}</Text>
                   </View>
                 ) : isMine ? (
                   <View style={styles.minePill}>
@@ -115,10 +135,15 @@ export function GroupLobbyScreen({
         </View>
 
         <Pressable
-          style={styles.startBtn}
-          onPress={() => onStartSeason(myClubKey)}
+          style={[styles.startBtn, !myClubKey && { opacity: 0.45 }]}
+          disabled={!myClubKey}
+          onPress={() => {
+            if (myClubKey) onStartSeason(myClubKey);
+          }}
         >
-          <Text style={styles.startBtnText}>SEZONU BAŞLAT</Text>
+          <Text style={styles.startBtnText}>
+            {myClubKey ? 'TRANSFER DÖNEMİNE GEÇ' : 'ÖNCE BİR KULÜP SEÇİN'}
+          </Text>
         </Pressable>
       </ScrollView>
     </SafeAreaView>

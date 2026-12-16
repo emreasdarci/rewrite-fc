@@ -7,7 +7,11 @@ import {
   Text,
   View,
 } from 'react-native';
-import { SUPPORTED_SEASON_KEYS } from '@rewrite-fc/engine';
+import {
+  SUPPORTED_SEASON_KEYS,
+  type ScheduleConfig,
+  type ScheduleMode,
+} from '@rewrite-fc/engine';
 import { TabIcon, type TabKey } from './components/TabIcons';
 import { AuthScreen } from './screens/AuthScreen';
 import { GroupLobbyScreen } from './screens/GroupLobbyScreen';
@@ -45,11 +49,16 @@ const TABS: ReadonlyArray<{ key: TabKey; label: string }> = [
 ];
 
 export default function App(): React.JSX.Element {
-  const [stage, setStage] = useState<'splash' | 'auth' | 'setup' | 'lobby' | 'transfer_window' | 'main'>('splash');
+  const [stage, setStage] = useState<
+    'splash' | 'auth' | 'setup' | 'lobby' | 'transfer_window' | 'main'
+  >('splash');
   const [hasSavedToken, setHasSavedToken] = useState<boolean>(false);
   const [username, setUsername] = useState<string>('Menajer');
+  const [careerMode, setCareerMode] = useState<'solo' | 'group'>('solo');
   const [selectedSeason, setSelectedSeason] = useState<string>('2010-11');
-  const [selectedClubKey, setSelectedClubKey] = useState<string>('2010-11-fenerbahce');
+  const [selectedClubKey, setSelectedClubKey] = useState<string | null>(null);
+  const [scheduleMode, setScheduleMode] = useState<ScheduleMode>('INSTANT_READY');
+  const [scheduleConfig, setScheduleConfig] = useState<ScheduleConfig>({});
   const [inviteCode, setInviteCode] = useState<string>('RF0001');
   const [activeTab, setActiveTab] = useState<TabKey>('merkez');
   const [inLiveMatch, setInLiveMatch] = useState<boolean>(false);
@@ -82,8 +91,18 @@ export default function App(): React.JSX.Element {
   if (stage === 'setup') {
     return (
       <SeasonSetupScreen
-        onContinue={({ seasonKey, inviteCode: code }) => {
+        onContinue={({
+          mode,
+          seasonKey,
+          scheduleMode: nextSchedMode,
+          scheduleConfig: nextSchedConfig,
+          inviteCode: code,
+        }) => {
+          setCareerMode(mode);
           setSelectedSeason(seasonKey);
+          setScheduleMode(nextSchedMode);
+          setScheduleConfig(nextSchedConfig);
+          setSelectedClubKey(null);
           if (code) setInviteCode(code);
           setStage('lobby');
         }}
@@ -91,12 +110,14 @@ export default function App(): React.JSX.Element {
     );
   }
 
-  if (stage === 'lobby') {
+  if (stage === 'lobby' || selectedClubKey === null) {
     return (
       <GroupLobbyScreen
         seasonKey={selectedSeason}
+        mode={careerMode}
         inviteCode={inviteCode}
         currentUsername={username}
+        claimedByOthers={[]}
         onStartSeason={(clubKey) => {
           setSelectedClubKey(clubKey);
           setStage('transfer_window');
@@ -117,7 +138,13 @@ export default function App(): React.JSX.Element {
   }
 
   if (inLiveMatch) {
-    return <MatchBroadcastScreen onBack={() => setInLiveMatch(false)} />;
+    return (
+      <MatchBroadcastScreen
+        seasonKey={selectedSeason}
+        selectedClubSourceKey={selectedClubKey}
+        onBack={() => setInLiveMatch(false)}
+      />
+    );
   }
 
   return (
@@ -127,14 +154,40 @@ export default function App(): React.JSX.Element {
       <View style={styles.screenArea}>
         {activeTab === 'merkez' && (
           <HubScreen
+            seasonKey={selectedSeason}
+            selectedClubSourceKey={selectedClubKey}
+            scheduleMode={scheduleMode}
+            scheduleConfig={scheduleConfig}
             onOpenMatchPrep={() => setInLiveMatch(true)}
             onOpenTransfers={() => setActiveTab('transfer')}
           />
         )}
-        {activeTab === 'kadro' && <SquadScreen />}
-        {activeTab === 'taktik' && <TacticsScreen />}
-        {activeTab === 'transfer' && <TransferScreen />}
-        {activeTab === 'lig' && <LeagueScreen />}
+        {activeTab === 'kadro' && (
+          <SquadScreen
+            seasonKey={selectedSeason}
+            selectedClubSourceKey={selectedClubKey}
+          />
+        )}
+        {activeTab === 'taktik' && (
+          <TacticsScreen
+            seasonKey={selectedSeason}
+            selectedClubSourceKey={selectedClubKey}
+          />
+        )}
+        {activeTab === 'transfer' && (
+          <TransferScreen
+            seasonKey={selectedSeason}
+            selectedClubSourceKey={selectedClubKey}
+          />
+        )}
+        {activeTab === 'lig' && (
+          <LeagueScreen
+            seasonKey={selectedSeason}
+            selectedClubSourceKey={selectedClubKey}
+            scheduleMode={scheduleMode}
+            scheduleConfig={scheduleConfig}
+          />
+        )}
       </View>
 
       {/* 5-Tab Bottom Navigation Bar */}

@@ -1,9 +1,12 @@
 import {
   buildMasterSeasonCalendar,
+  computeFixtureKickoffTimestamps,
   type CoachProfile,
   type InternationalBreakReport,
   type MasterSeasonCalendar,
   type MatchEvent,
+  type ScheduleConfig,
+  type ScheduleMode,
   type TeamTactics,
 } from '@rewrite-fc/engine';
 import {
@@ -38,6 +41,8 @@ export interface StoredUniverse {
   memberUserIds: Set<string>;
   members: Map<string, UniverseMember>;
   currentRound: number;
+  scheduleMode: ScheduleMode;
+  scheduleConfig: ScheduleConfig;
   seed: number;
   clubs: SeededClub[];
   coaches: CoachProfile[];
@@ -53,9 +58,11 @@ export interface StoredUniverse {
 export interface CreateUniverseParams {
   name: string;
   seasonKey: string;
-  clubSourceKey: string;
+  clubSourceKey?: string;
   ownerUserId: string;
   ownerUsername?: string;
+  scheduleMode?: ScheduleMode;
+  scheduleConfig?: ScheduleConfig;
   seed: number;
 }
 
@@ -84,6 +91,23 @@ export class InMemoryUniverseStore {
       params.seed,
     );
 
+    const scheduleMode: ScheduleMode = params.scheduleMode ?? 'INSTANT_READY';
+    const scheduleConfig: ScheduleConfig = params.scheduleConfig ?? {};
+    const scheduledTimes = computeFixtureKickoffTimestamps(
+      bundle.fixtures.map((f) => ({ id: f.id, roundNumber: f.roundNumber })),
+      Date.now(),
+      scheduleMode,
+      scheduleConfig,
+    );
+    const timeById = new Map(scheduledTimes.map((t) => [t.fixtureId, t]));
+    for (const f of bundle.fixtures) {
+      const slot = timeById.get(f.id);
+      if (slot) {
+        f.kickoffAt = new Date(slot.kickoffAtMs).toISOString();
+        f.slotLabelTr = slot.slotLabelTr;
+      }
+    }
+
     const ownerClub = bundle.clubs.find((c) => c.managerUserId === params.ownerUserId);
     const members = new Map<string, UniverseMember>();
     members.set(params.ownerUserId, {
@@ -103,6 +127,8 @@ export class InMemoryUniverseStore {
       memberUserIds: new Set([params.ownerUserId]),
       members,
       currentRound: 1,
+      scheduleMode,
+      scheduleConfig,
       seed: bundle.seed,
       clubs: bundle.clubs,
       coaches: bundle.coaches,

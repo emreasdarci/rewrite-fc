@@ -219,6 +219,14 @@ export {
 } from './calendar/masterCalendar.js';
 
 export {
+  computeFixtureKickoffTimestamps,
+  type ScheduleMode,
+  type ScheduleConfig,
+  type SchedulableFixtureInput,
+  type ScheduledFixtureTime,
+} from './calendar/scheduleCadence.js';
+
+export {
   runPreMatchTeamTraining,
   type PreMatchTrainingFocus,
   type PreMatchPlayerState,

@@ -7,8 +7,13 @@ import {
   View,
 } from 'react-native';
 import Svg, { Circle, Line, Rect, Text as SvgText } from 'react-native-svg';
-import { getSeasonData } from '@rewrite-fc/engine';
+import { resolveManagedClub } from '../store/careerStore';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
+
+export interface TacticsScreenProps {
+  seasonKey: string;
+  selectedClubSourceKey: string;
+}
 
 type FormationKey = '4-2-3-1' | '4-3-3' | '4-4-2' | '3-5-2';
 
@@ -123,15 +128,17 @@ function TacticalSliderRow({
   );
 }
 
-export function TacticsScreen(): React.JSX.Element {
+export function TacticsScreen({
+  seasonKey,
+  selectedClubSourceKey,
+}: TacticsScreenProps): React.JSX.Element {
   const [formation, setFormation] = useState<FormationKey>('4-2-3-1');
   const [press, setPress] = useState<number>(65);
   const [tempo, setTempo] = useState<number>(60);
   const [width, setWidth] = useState<number>(55);
   const [defLine, setDefLine] = useState<number>(50);
 
-  const season = getSeasonData('2010-11');
-  const club = season.clubs[0]!;
+  const { managedClub: club } = resolveManagedClub(seasonKey, selectedClubSourceKey);
   const nodes = FORMATIONS[formation];
 
   return (

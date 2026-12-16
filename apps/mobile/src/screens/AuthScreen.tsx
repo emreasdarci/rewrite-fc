@@ -12,11 +12,16 @@ import {
   View,
 } from 'react-native';
 import { APP_LOGO } from '../assets/visualPack';
-import { saveAuthToken } from '../services/tokenStore';
+import { clearAuthToken, saveAuthToken } from '../services/tokenStore';
 import { TOKENS } from '../theme/tokens';
 
 export interface AuthScreenProps {
-  onAuthenticated: (user: { username: string; email: string }) => void;
+  onAuthenticated: (user: {
+    id: string;
+    username: string;
+    email: string;
+    isGuest?: boolean;
+  }) => void;
 }
 
 const envObj = (
@@ -86,7 +91,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps): React.JSX.Elem
 
       const data = (await res.json()) as {
         token?: string;
-        user?: { username: string; email: string };
+        user?: { id: string; username: string; email: string; isGuest?: boolean };
         message?: string;
       };
 
@@ -100,6 +105,50 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps): React.JSX.Elem
       onAuthenticated(data.user);
     } catch {
       setError('Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edin.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGuestLogin = async (resetExisting = false): Promise<void> => {
+    setError(null);
+    setLoading(true);
+    try {
+      if (resetExisting) {
+        await clearAuthToken();
+      }
+      const res = await fetch(`${API_BASE}/auth/guest`, {
+        method: 'POST',
+      });
+      const data = (await res.json()) as {
+        token?: string;
+        user?: { id: string; username: string; email: string; isGuest?: boolean };
+      };
+      if (res.ok && data.token && data.user) {
+        await saveAuthToken(data.token, true);
+        onAuthenticated(data.user);
+        return;
+      }
+      // Offline fallback: generate unique isolated local guest ID
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const localId = `guest-${Date.now()}-${rand}`;
+      await saveAuthToken(`local-guest-${localId}`, true);
+      onAuthenticated({
+        id: localId,
+        username: `Menajer #${rand}`,
+        email: `${localId}@guest.rewritefc.local`,
+        isGuest: true,
+      });
+    } catch {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const localId = `guest-${Date.now()}-${rand}`;
+      await saveAuthToken(`local-guest-${localId}`, true);
+      onAuthenticated({
+        id: localId,
+        username: `Menajer #${rand}`,
+        email: `${localId}@guest.rewritefc.local`,
+        isGuest: true,
+      });
     } finally {
       setLoading(false);
     }
@@ -225,6 +274,33 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps): React.JSX.Elem
                   : mode === 'login'
                     ? 'GİRİŞ YAP'
                     : 'HESAP OLUŞTUR'}
+              </Text>
+            </Pressable>
+
+            {/* One-Tap Unique Guest / Demo Login */}
+            <View style={styles.dividerRow}>
+              <View style={styles.dividerLine} />
+              <Text style={styles.dividerText}>VEYA</Text>
+              <View style={styles.dividerLine} />
+            </View>
+
+            <Pressable
+              style={[styles.guestBtn, loading && { opacity: 0.7 }]}
+              onPress={() => void handleGuestLogin(false)}
+              disabled={loading}
+            >
+              <Text style={styles.guestBtnText}>
+                MİSAFİR DENEME GİRİŞİ (HIZLI BAŞLA)
+              </Text>
+            </Pressable>
+
+            <Pressable
+              style={styles.resetGuestBtn}
+              onPress={() => void handleGuestLogin(true)}
+              disabled={loading}
+            >
+              <Text style={styles.resetGuestText}>
+                Yeni Misafir Hesabı Sıfırla
               </Text>
             </Pressable>
           </View>
@@ -372,5 +448,47 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '900',
     letterSpacing: 0.8,
+  },
+  dividerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginVertical: 4,
+  },
+  dividerLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: TOKENS.colors.border,
+  },
+  dividerText: {
+    color: TOKENS.colors.textMuted,
+    fontSize: 10,
+    fontWeight: '800',
+  },
+  guestBtn: {
+    minHeight: 46,
+    borderRadius: TOKENS.radius.md,
+    backgroundColor: TOKENS.colors.amberBg,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.amber,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  guestBtnText: {
+    color: TOKENS.colors.amberSoft,
+    fontSize: 12,
+    fontWeight: '900',
+    letterSpacing: 0.6,
+  },
+  resetGuestBtn: {
+    minHeight: 38,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  resetGuestText: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 11,
+    fontWeight: '700',
+    textDecorationLine: 'underline',
   },
 });

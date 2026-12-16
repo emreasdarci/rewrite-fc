@@ -8,12 +8,15 @@ import {
   View,
 } from 'react-native';
 import {
-  getSeasonData,
+  getSeasonRule,
   selectInternationalCallUps,
   type PreMatchTrainingFocus,
+  type ScheduleConfig,
+  type ScheduleMode,
 } from '@rewrite-fc/engine';
 import { APP_LOGO } from '../assets/visualPack';
 import { ClubShield } from '../components/ClubShield';
+import { formatScheduleBadge, resolveManagedClub } from '../store/careerStore';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
 const PRE_MATCH_OPTIONS: ReadonlyArray<{
@@ -28,6 +31,10 @@ const PRE_MATCH_OPTIONS: ReadonlyArray<{
 ];
 
 export interface HubScreenProps {
+  seasonKey: string;
+  selectedClubSourceKey: string;
+  scheduleMode: ScheduleMode;
+  scheduleConfig: ScheduleConfig;
   onOpenMatchPrep: () => void;
   onOpenTransfers: () => void;
 }
@@ -63,12 +70,20 @@ const NEWS_ITEMS = [
 ] as const;
 
 export function HubScreen({
+  seasonKey,
+  selectedClubSourceKey,
+  scheduleMode,
+  scheduleConfig,
   onOpenMatchPrep,
   onOpenTransfers,
 }: HubScreenProps): React.JSX.Element {
-  const season = getSeasonData('2010-11');
-  const homeClub = season.clubs[0]!;
-  const awayClub = season.clubs[1]!;
+  const { managedClub: homeClub, opponentClub: awayClub } = resolveManagedClub(
+    seasonKey,
+    selectedClubSourceKey,
+  );
+  const rule = getSeasonRule(seasonKey);
+  const scheduleLabel = formatScheduleBadge(scheduleMode, scheduleConfig);
+  const budgetM = (Number(homeClub.budgetMinor) / 10_000_000).toFixed(1);
 
   const [preMatchDone, setPreMatchDone] = useState<boolean>(false);
   const [selectedPreMatch, setSelectedPreMatch] =
@@ -103,7 +118,9 @@ export function HubScreen({
         </View>
         <View style={styles.seasonPill}>
           <View style={styles.liveDot} />
-          <Text style={[styles.seasonPillText, TABULAR_NUMS]}>2010/11 • 12. Hafta</Text>
+          <Text style={[styles.seasonPillText, TABULAR_NUMS]}>
+            {seasonKey} • 1. Hafta
+          </Text>
         </View>
       </View>
 
@@ -111,9 +128,9 @@ export function HubScreen({
       <View style={styles.heroCard}>
         <View style={styles.heroTopRow}>
           <View style={styles.derbyBadge}>
-            <Text style={styles.derbyBadgeText}>ZİRVE DERBİSİ</Text>
+            <Text style={styles.derbyBadgeText}>SONRAKİ MAÇ</Text>
           </View>
-          <Text style={[styles.kickoffText, TABULAR_NUMS]}>Pazar • 20:00</Text>
+          <Text style={[styles.kickoffText, TABULAR_NUMS]}>{scheduleLabel}</Text>
         </View>
 
         <View style={styles.matchupRow}>
@@ -133,7 +150,9 @@ export function HubScreen({
 
           <View style={styles.vsCol}>
             <Text style={styles.vsText}>VS</Text>
-            <Text style={[styles.oddsHint, TABULAR_NUMS]}>6+2+2 Kuralı</Text>
+            <Text style={[styles.oddsHint, TABULAR_NUMS]}>
+              {rule.foreignRule.label}
+            </Text>
           </View>
 
           <View style={styles.teamCol}>
@@ -235,7 +254,7 @@ export function HubScreen({
         </View>
         <View style={styles.kpiCard}>
           <Text style={styles.kpiLabel}>BÜTÇE</Text>
-          <Text style={[styles.kpiValue, TABULAR_NUMS]}>14.8M €</Text>
+          <Text style={[styles.kpiValue, TABULAR_NUMS]}>{budgetM}M €</Text>
           <Text style={[styles.kpiSub, TABULAR_NUMS]}>Maaş %74</Text>
         </View>
         <View style={styles.kpiCard}>

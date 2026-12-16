@@ -8,23 +8,64 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { ALL_SEASONS_RULES } from '@rewrite-fc/engine';
+import {
+  ALL_SEASONS_RULES,
+  type ScheduleConfig,
+  type ScheduleMode,
+} from '@rewrite-fc/engine';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
 export interface SeasonSetupScreenProps {
   onContinue: (params: {
     mode: 'solo' | 'group';
     seasonKey: string;
+    scheduleMode: ScheduleMode;
+    scheduleConfig: ScheduleConfig;
     inviteCode?: string;
   }) => void;
 }
+
+const SCHEDULE_MODES: ReadonlyArray<{
+  key: ScheduleMode;
+  title: string;
+  desc: string;
+}> = [
+  {
+    key: 'INSTANT_READY',
+    title: 'Anında / Hazır Olduğunda',
+    desc: 'Hazır butonuna basıldığında maçlar hemen oynanır',
+  },
+  {
+    key: 'HOURLY',
+    title: 'Saatlik Lig',
+    desc: 'Seçtiğin saat aralığında otomatik fikstür ilerler',
+  },
+  {
+    key: 'DAILY',
+    title: 'Günlük Lig',
+    desc: 'Her gün 20:00 saatinde 1 hafta oynanır',
+  },
+  {
+    key: 'WEEKLY_REALISTIC',
+    title: 'Gerçekçi Haftalık Fikstür',
+    desc: 'Cuma 20:00, Cmt/Paz 16:00 & 19:00, Pzt 20:00',
+  },
+];
 
 export function SeasonSetupScreen({
   onContinue,
 }: SeasonSetupScreenProps): React.JSX.Element {
   const [mode, setMode] = useState<'solo' | 'group'>('solo');
   const [selectedSeason, setSelectedSeason] = useState<string>('2010-11');
+  const [scheduleMode, setScheduleMode] = useState<ScheduleMode>('INSTANT_READY');
+  const [hourlyInterval, setHourlyInterval] = useState<1 | 2 | 4>(2);
   const [joinCode, setJoinCode] = useState<string>('');
+
+  const buildScheduleConfig = (): ScheduleConfig => ({
+    intervalHours: hourlyInterval,
+    dailyHourLocal: 20,
+    timezoneOffsetMinutes: -new Date().getTimezoneOffset(),
+  });
 
   return (
     <SafeAreaView style={styles.root}>
@@ -76,6 +117,8 @@ export function SeasonSetupScreen({
                   onContinue({
                     mode: 'group',
                     seasonKey: selectedSeason,
+                    scheduleMode,
+                    scheduleConfig: buildScheduleConfig(),
                     inviteCode: joinCode,
                   })
                 }
@@ -85,6 +128,48 @@ export function SeasonSetupScreen({
             </View>
           </View>
         )}
+
+        {/* Match Schedule Cadence Selector */}
+        <Text style={styles.sectionLabel}>MAÇ TAKVİMİ HIZI</Text>
+        <View style={styles.cadenceList}>
+          {SCHEDULE_MODES.map((opt) => {
+            const active = scheduleMode === opt.key;
+            return (
+              <Pressable
+                key={opt.key}
+                style={[styles.cadenceCard, active && styles.seasonCardActive]}
+                onPress={() => setScheduleMode(opt.key)}
+              >
+                <Text style={styles.cadenceTitle}>{opt.title}</Text>
+                <Text style={styles.cadenceDesc}>{opt.desc}</Text>
+                {active && opt.key === 'HOURLY' && (
+                  <View style={styles.hourlyRow}>
+                    {([1, 2, 4] as const).map((h) => (
+                      <Pressable
+                        key={h}
+                        style={[
+                          styles.hourChip,
+                          hourlyInterval === h && styles.hourChipActive,
+                        ]}
+                        onPress={() => setHourlyInterval(h)}
+                      >
+                        <Text
+                          style={[
+                            styles.hourChipText,
+                            TABULAR_NUMS,
+                            hourlyInterval === h && styles.hourChipTextActive,
+                          ]}
+                        >
+                          {h} Saat
+                        </Text>
+                      </Pressable>
+                    ))}
+                  </View>
+                )}
+              </Pressable>
+            );
+          })}
+        </View>
 
         {/* All 10 Historical Seasons */}
         <Text style={styles.sectionLabel}>10 TARİHİ SÜPER LİG SEZONU</Text>
@@ -138,7 +223,14 @@ export function SeasonSetupScreen({
 
         <Pressable
           style={styles.ctaBtn}
-          onPress={() => onContinue({ mode, seasonKey: selectedSeason })}
+          onPress={() =>
+            onContinue({
+              mode,
+              seasonKey: selectedSeason,
+              scheduleMode,
+              scheduleConfig: buildScheduleConfig(),
+            })
+          }
         >
           <Text style={styles.ctaText}>
             {mode === 'solo' ? 'KULÜP SEÇİMİNE GEÇ' : 'GRUP LOBİSİ OLUŞTUR'}
@@ -314,5 +406,53 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '900',
     letterSpacing: 0.8,
+  },
+  cadenceList: {
+    gap: 8,
+  },
+  cadenceCard: {
+    backgroundColor: TOKENS.colors.card,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.border,
+    padding: 12,
+    gap: 4,
+  },
+  cadenceTitle: {
+    color: TOKENS.colors.textPrimary,
+    fontSize: 13,
+    fontWeight: '800',
+  },
+  cadenceDesc: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 11,
+  },
+  hourlyRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 6,
+  },
+  hourChip: {
+    flex: 1,
+    minHeight: 36,
+    borderRadius: 8,
+    backgroundColor: TOKENS.colors.bg,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  hourChipActive: {
+    backgroundColor: TOKENS.colors.emeraldBg,
+    borderColor: TOKENS.colors.emerald,
+  },
+  hourChipText: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  hourChipTextActive: {
+    color: TOKENS.colors.emeraldSoft,
+    fontWeight: '800',
   },
 });

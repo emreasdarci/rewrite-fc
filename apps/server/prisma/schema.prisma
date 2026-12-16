@@ -15,6 +15,7 @@ model AppUser {
   displayName  String           @map("display_name")
   passwordHash String?          @map("password_hash")
   publicKey    String?          @map("public_key")
+  isGuest      Boolean          @default(false) @map("is_guest")
   createdAt    DateTime         @default(now()) @map("created_at")
   updatedAt    DateTime         @updatedAt @map("updated_at")
   universes    Universe[]       @relation("UniverseOwner")
@@ -69,6 +70,8 @@ model Universe {
   seasonKey       String          @map("season_key")
   ownerUserId     String          @map("owner_user_id") @db.Uuid
   currentRound    Int             @default(1) @map("current_round")
+  scheduleMode    String          @default("INSTANT_READY") @map("schedule_mode")
+  scheduleConfig  Json?           @map("schedule_config")
   seed            Int
   version         Int             @default(1)
   createdAt       DateTime        @default(now()) @map("created_at")
@@ -183,6 +186,7 @@ model Fixture {
   seed            Int
   hashChain       String?      @map("hash_chain")
   preMatchTrained Boolean      @default(false) @map("pre_match_trained")
+  kickoffAt       DateTime?    @map("kickoff_at")
   playedAt        DateTime?    @map("played_at")
 
   universe    Universe     @relation(fields: [universeId], references: [id], onDelete: Cascade)

@@ -8,16 +8,18 @@ import {
   Text,
   View,
 } from 'react-native';
-import { getSeasonData } from '@rewrite-fc/engine';
 import { ClubShield } from '../components/ClubShield';
 import {
   Pitch3DScene,
   type ManagerAnimationState,
 } from '../components/Pitch3DScene';
 import { TacticalPitch2D } from '../components/TacticalPitch2D';
+import { resolveManagedClub } from '../store/careerStore';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
 export interface MatchBroadcastScreenProps {
+  seasonKey: string;
+  selectedClubSourceKey: string;
   onBack: () => void;
 }
 
@@ -43,11 +45,14 @@ const BENCH_PLAYERS = [
 ] as const;
 
 export function MatchBroadcastScreen({
+  seasonKey,
+  selectedClubSourceKey,
   onBack,
 }: MatchBroadcastScreenProps): React.JSX.Element {
-  const season = getSeasonData('2010-11');
-  const home = season.clubs[0]!;
-  const away = season.clubs[1]!;
+  const { managedClub: home, opponentClub: away } = resolveManagedClub(
+    seasonKey,
+    selectedClubSourceKey,
+  );
 
   // Persistent match state (never reset when toggling 2D <-> 3D)
   const [viewMode, setViewMode] = useState<'2d' | '3d'>('2d');

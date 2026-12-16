@@ -114,6 +114,30 @@ export function registerAuthRoutes(
     });
   });
 
+  // POST /v1/auth/guest — one-tap unique guest/demo account with isolated session
+  app.post('/v1/auth/guest', async (req, reply) => {
+    const user = authStore.createGuestUser();
+    const audit = authStore.recordAudit(req, 'GUEST_LOGIN', user.id);
+    const token = signJwt(
+      { sub: user.id, email: user.email, username: user.username },
+      env.JWT_SECRET,
+    );
+
+    return reply.code(201).send({
+      token,
+      user: {
+        id: user.id,
+        email: user.email,
+        username: user.username,
+        displayName: user.displayName,
+        isGuest: user.isGuest,
+        activeUniverseId: user.activeUniverseId,
+        activeClubId: user.activeClubId,
+      },
+      auditId: audit.id,
+    });
+  });
+
   // GET /v1/auth/me
   app.get('/v1/auth/me', async (req, reply) => {
     const authHeader = req.headers.authorization;
@@ -138,6 +162,9 @@ export function registerAuthRoutes(
         email: user.email,
         username: user.username,
         displayName: user.displayName,
+        isGuest: user.isGuest,
+        activeUniverseId: user.activeUniverseId,
+        activeClubId: user.activeClubId,
       },
     });
   });

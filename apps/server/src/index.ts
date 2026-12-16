@@ -76,7 +76,7 @@ export function buildServer(
   registerCalendarRoutes(app, store);
   registerChatRoutes(app, store, authStore);
   registerFlow5Routes(app, store, env);
-  registerUniverseRoutes(app, store, env);
+  registerUniverseRoutes(app, store, env, authStore);
   registerClubOpsRoutes(app, store);
   registerMultiplayerRoutes(app, pushService);
   registerSocialRoutes(app, pushService);

@@ -10,10 +10,10 @@ import {
 import {
   classifyInjuryRisk,
   evaluateIndividualTraining,
-  getSeasonData,
   type IndividualTrainingFocus,
   type InjuryRiskTier,
 } from '@rewrite-fc/engine';
+import { resolveManagedClub } from '../store/careerStore';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
 const FOCUS_OPTIONS: ReadonlyArray<{
@@ -35,13 +35,17 @@ const RISK_STYLE: Readonly<Record<InjuryRiskTier, { bg: string; text: string }>>
 };
 
 export interface HealthTrainingScreenProps {
+  seasonKey: string;
+  selectedClubSourceKey: string;
   onFastForward?: () => void;
 }
 
 export function HealthTrainingScreen({
+  seasonKey,
+  selectedClubSourceKey,
   onFastForward,
 }: HealthTrainingScreenProps): React.JSX.Element {
-  const club = getSeasonData('2010-11').clubs[0]!;
+  const { managedClub: club } = resolveManagedClub(seasonKey, selectedClubSourceKey);
   const [selectedFocus, setSelectedFocus] =
     useState<IndividualTrainingFocus>('KONDISYON');
   const [playerFatigue, setPlayerFatigue] = useState<Record<string, number>>(() => {

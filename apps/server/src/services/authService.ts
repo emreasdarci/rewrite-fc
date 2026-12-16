@@ -1,7 +1,12 @@
 import crypto from 'node:crypto';
 import type { FastifyRequest } from 'fastify';
 
-export type AuditAction = 'LOGIN' | 'REGISTER' | 'CHAT_STRIKE' | 'JOIN_LEAGUE';
+export type AuditAction =
+  | 'LOGIN'
+  | 'GUEST_LOGIN'
+  | 'REGISTER'
+  | 'CHAT_STRIKE'
+  | 'JOIN_LEAGUE';
 
 export interface AccessAuditRecord {
   id: string;
@@ -19,6 +24,9 @@ export interface StoredAuthUser {
   username: string;
   displayName: string;
   passwordHash: string;
+  isGuest: boolean;
+  activeUniverseId: string | null;
+  activeClubId: string | null;
   createdAt: string;
 }
 
@@ -166,6 +174,9 @@ export class AuthAuditStore {
       username: params.username.trim(),
       displayName: params.displayName.trim(),
       passwordHash: hashPassword(params.password),
+      isGuest: false,
+      activeUniverseId: null,
+      activeClubId: null,
       createdAt: new Date().toISOString(),
     };
 
@@ -173,6 +184,37 @@ export class AuthAuditStore {
     this.usersByEmail.set(emailKey, user);
     this.usersByUsername.set(userKey, user);
     return user;
+  }
+
+  createGuestUser(): StoredAuthUser {
+    this.userCounter += 1;
+    const id = crypto.randomUUID();
+    const tag = String(1000 + (this.userCounter * 73) % 9000);
+    const username = `guest_${id.slice(0, 8)}`;
+    const email = `${username}@guest.rewritefc.local`;
+    const user: StoredAuthUser = {
+      id,
+      email,
+      username,
+      displayName: `Menajer #${tag}`,
+      passwordHash: '',
+      isGuest: true,
+      activeUniverseId: null,
+      activeClubId: null,
+      createdAt: new Date().toISOString(),
+    };
+
+    this.usersById.set(id, user);
+    this.usersByEmail.set(email, user);
+    this.usersByUsername.set(username, user);
+    return user;
+  }
+
+  setActiveCareer(userId: string, universeId: string, clubId: string | null): void {
+    const user = this.usersById.get(userId);
+    if (!user) return;
+    user.activeUniverseId = universeId;
+    user.activeClubId = clubId;
   }
 
   findByIdentifier(identifier: string): StoredAuthUser | undefined {

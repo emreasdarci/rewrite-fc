@@ -1,13 +1,32 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { getSeasonData, getSeasonRule } from '@rewrite-fc/engine';
+import {
+  getSeasonData,
+  getSeasonRule,
+  type ScheduleConfig,
+  type ScheduleMode,
+} from '@rewrite-fc/engine';
 import { ClubShield } from '../components/ClubShield';
+import { formatScheduleBadge } from '../store/careerStore';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
-export function LeagueScreen(): React.JSX.Element {
-  const season = getSeasonData('2010-11');
-  const rule = getSeasonRule('2010-11');
+export interface LeagueScreenProps {
+  seasonKey: string;
+  selectedClubSourceKey: string;
+  scheduleMode: ScheduleMode;
+  scheduleConfig: ScheduleConfig;
+}
+
+export function LeagueScreen({
+  seasonKey,
+  selectedClubSourceKey,
+  scheduleMode,
+  scheduleConfig,
+}: LeagueScreenProps): React.JSX.Element {
+  const season = getSeasonData(seasonKey);
+  const rule = getSeasonRule(seasonKey);
   const totalTeams = season.clubs.length;
+  const scheduleLabel = formatScheduleBadge(scheduleMode, scheduleConfig);
 
   const sortedClubs = [...season.clubs].sort(
     (a, b) => a.historicalBaseline.rank - b.historicalBaseline.rank,
@@ -23,7 +42,7 @@ export function LeagueScreen(): React.JSX.Element {
       <View style={styles.header}>
         <Text style={styles.title}>Puan Durumu</Text>
         <Text style={styles.subtitle}>
-          2010/11 Sezonu • İkili Averaj Öncelikli
+          {seasonKey} Sezonu • {scheduleLabel}
         </Text>
       </View>
 
@@ -57,7 +76,13 @@ export function LeagueScreen(): React.JSX.Element {
           return (
             <View
               key={club.sourceKey}
-              style={[styles.row, idx > 0 && styles.rowBorder]}
+              style={[
+                styles.row,
+                idx > 0 && styles.rowBorder,
+                club.sourceKey === selectedClubSourceKey && {
+                  backgroundColor: 'rgba(16,185,129,0.10)',
+                },
+              ]}
             >
               {/* Rank Zone Color Bar */}
               <View style={[styles.zoneBar, { backgroundColor: zoneColor }]} />

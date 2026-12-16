@@ -1,11 +1,16 @@
 import React, { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import {
-  getSeasonData,
   getSeasonRule,
   selectInternationalCallUps,
 } from '@rewrite-fc/engine';
+import { resolveManagedClub } from '../store/careerStore';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
+
+export interface SquadScreenProps {
+  seasonKey: string;
+  selectedClubSourceKey: string;
+}
 
 function getPositionBadgeColors(pos: string): { bg: string; text: string } {
   const upper = pos.toUpperCase();
@@ -21,10 +26,12 @@ function getPositionBadgeColors(pos: string): { bg: string; text: string } {
   return { bg: TOKENS.colors.roseBg, text: TOKENS.colors.rose };
 }
 
-export function SquadScreen(): React.JSX.Element {
-  const season = getSeasonData('2010-11');
-  const rule = getSeasonRule('2010-11');
-  const club = season.clubs[0]!;
+export function SquadScreen({
+  seasonKey,
+  selectedClubSourceKey,
+}: SquadScreenProps): React.JSX.Element {
+  const { managedClub: club } = resolveManagedClub(seasonKey, selectedClubSourceKey);
+  const rule = getSeasonRule(seasonKey);
 
   const foreignOnPitch = club.keyPlayers.filter((p) => p.isForeign).length;
   const maxOnPitch = rule.foreignRule.onPitchMax;
