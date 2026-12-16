@@ -45,10 +45,11 @@ const TABS: ReadonlyArray<{ key: TabKey; label: string }> = [
 ];
 
 export default function App(): React.JSX.Element {
-  const [stage, setStage] = useState<'splash' | 'auth' | 'setup' | 'lobby' | 'main'>('splash');
+  const [stage, setStage] = useState<'splash' | 'auth' | 'setup' | 'lobby' | 'transfer_window' | 'main'>('splash');
   const [hasSavedToken, setHasSavedToken] = useState<boolean>(false);
   const [username, setUsername] = useState<string>('Menajer');
   const [selectedSeason, setSelectedSeason] = useState<string>('2010-11');
+  const [selectedClubKey, setSelectedClubKey] = useState<string>('2010-11-fenerbahce');
   const [inviteCode, setInviteCode] = useState<string>('RF0001');
   const [activeTab, setActiveTab] = useState<TabKey>('merkez');
   const [inLiveMatch, setInLiveMatch] = useState<boolean>(false);
@@ -96,7 +97,21 @@ export default function App(): React.JSX.Element {
         seasonKey={selectedSeason}
         inviteCode={inviteCode}
         currentUsername={username}
-        onStartSeason={() => setStage('main')}
+        onStartSeason={(clubKey) => {
+          setSelectedClubKey(clubKey);
+          setStage('transfer_window');
+        }}
+      />
+    );
+  }
+
+  if (stage === 'transfer_window') {
+    return (
+      <TransferScreen
+        seasonKey={selectedSeason}
+        selectedClubSourceKey={selectedClubKey}
+        isPreSeasonEntry
+        onProceedToClub={() => setStage('main')}
       />
     );
   }

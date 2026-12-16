@@ -86,6 +86,7 @@ model Universe {
   ledgerTxs       LedgerTx[]
   ledgerEntries   LedgerEntry[]
   clubCashes      ClubCash[]
+  coaches         Coach[]
 
   @@index([ownerUserId])
   @@map("universe")
@@ -117,6 +118,7 @@ model Club {
   receivedOffers    TransferOffer[] @relation("SellerClub")
   reservations      Reservation[]
   cash              ClubCash?
+  coach             Coach?
 
   @@unique([universeId, sourceKey])
   @@index([universeId])
@@ -132,10 +134,14 @@ model Player {
   aliasName      String          @map("alias_name")
   position       String
   isForeign      Boolean         @map("is_foreign")
-  overall        Int
-  potential      Int
-  stamina        Int             @default(10000)
-  verifiedCore   Boolean         @default(false) @map("verified_core")
+  overall             Int
+  potential           Int
+  stamina             Int             @default(10000)
+  fatigue             Int             @default(1500)
+  form                Int             @default(5000)
+  injuredDays         Int             @default(0) @map("injured_days")
+  onInternationalDuty Boolean         @default(false) @map("on_international_duty")
+  verifiedCore        Boolean         @default(false) @map("verified_core")
 
   universe       Universe        @relation(fields: [universeId], references: [id], onDelete: Cascade)
   club           Club            @relation(fields: [clubId], references: [id], onDelete: Cascade)
@@ -174,9 +180,10 @@ model Fixture {
   status      String       @default("SCHEDULED")
   homeGoals   Int?         @map("home_goals")
   awayGoals   Int?         @map("away_goals")
-  seed        Int
-  hashChain   String?      @map("hash_chain")
-  playedAt    DateTime?    @map("played_at")
+  seed            Int
+  hashChain       String?      @map("hash_chain")
+  preMatchTrained Boolean      @default(false) @map("pre_match_trained")
+  playedAt        DateTime?    @map("played_at")
 
   universe    Universe     @relation(fields: [universeId], references: [id], onDelete: Cascade)
   homeClub    Club         @relation("HomeClub", fields: [homeClubId], references: [id], onDelete: Cascade)
@@ -310,4 +317,24 @@ model ClubCash {
 
   @@index([universeId])
   @@map("club_cash")
+}
+
+model Coach {
+  id                 String   @id @default(uuid()) @db.Uuid
+  universeId         String   @map("universe_id") @db.Uuid
+  clubId             String?  @unique @map("club_id") @db.Uuid
+  realName           String   @map("real_name")
+  aliasName          String   @map("alias_name")
+  preferredFormation String   @map("preferred_formation")
+  tacticalStyle      String   @map("tactical_style")
+  rating             Int
+  weeklyWageMinor    BigInt   @map("weekly_wage_minor")
+  buyoutFeeMinor     BigInt   @map("buyout_fee_minor")
+  severanceFeeMinor  BigInt   @map("severance_fee_minor")
+
+  universe           Universe @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  club               Club?    @relation(fields: [clubId], references: [id], onDelete: SetNull)
+
+  @@index([universeId])
+  @@map("coach")
 }

@@ -191,3 +191,38 @@ export {
   type SeasonRolloverInput,
   type SeasonRolloverResult,
 } from './rollover/seasonRollover.js';
+
+export {
+  computeCoachModifiers,
+  buildCoachSeveranceLedgerEntries,
+  buildCoachSigningLedgerEntries,
+  buildCoachPoachingLedgerEntries,
+  FREE_AGENT_COACH_POOL,
+  type CoachTacticalStyle,
+  type CoachProfile,
+  type CoachModifiers,
+  type FreeAgentCoachSeed,
+} from './economy/coaches.js';
+
+export {
+  DEFAULT_INTERNATIONAL_BREAK_ROUNDS,
+  buildMasterSeasonCalendar,
+  selectInternationalCallUps,
+  resolveInternationalDutyReturn,
+  type MasterCalendarEventType,
+  type MasterCalendarEvent,
+  type MasterSeasonCalendar,
+  type InternationalCandidatePlayer,
+  type InternationalCallUpEntry,
+  type InternationalBreakReport,
+  type InternationalReturnOutcome,
+} from './calendar/masterCalendar.js';
+
+export {
+  runPreMatchTeamTraining,
+  type PreMatchTrainingFocus,
+  type PreMatchPlayerState,
+  type PreMatchTrainingInput,
+  type PreMatchPlayerOutcome,
+  type PreMatchTrainingResult,
+} from './economy/preMatchTraining.js';

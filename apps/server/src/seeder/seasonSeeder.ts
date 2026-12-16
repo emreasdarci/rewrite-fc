@@ -1,10 +1,13 @@
 import {
+  FREE_AGENT_COACH_POOL,
   createMulberry32,
   generateFixtures,
   getSeasonData,
   getSeasonRule,
   nextInt,
   type ClubData,
+  type CoachProfile,
+  type CoachTacticalStyle,
   type PlayerRoleGroup,
 } from '@rewrite-fc/engine';
 
@@ -21,6 +24,10 @@ export interface SeededPlayer {
   /** Hidden from all client API responses */
   potential: number;
   stamina: number;
+  fatigue: number;
+  form: number;
+  injuredDays: number;
+  onInternationalDuty: boolean;
   verifiedCore: boolean;
   weeklyWageMinor: bigint;
 }
@@ -56,6 +63,7 @@ export interface SeededUniverseBundle {
   seasonKey: string;
   seed: number;
   clubs: SeededClub[];
+  coaches: CoachProfile[];
   fixtures: SeededFixture[];
 }
 
@@ -113,6 +121,10 @@ function buildClubSquad(
       overall: kp.overall,
       potential,
       stamina: 10_000,
+      fatigue: 1500,
+      form: 5000,
+      injuredDays: 0,
+      onInternationalDuty: false,
       verifiedCore: kp.verifiedCore,
       weeklyWageMinor: wageBase > 0n ? wageBase : 1000n,
     };
@@ -149,6 +161,10 @@ function buildClubSquad(
       overall,
       potential,
       stamina: 10_000,
+      fatigue: 1500,
+      form: 5000,
+      injuredDays: 0,
+      onInternationalDuty: false,
       verifiedCore: false,
       weeklyWageMinor: wageBase > 0n ? wageBase : 1000n,
     });
@@ -231,10 +247,52 @@ export function buildSeededUniverse(
     }
   }
 
+  const stylesCycle: readonly CoachTacticalStyle[] = [
+    'Gegenpress',
+    'Topa Hakimiyet',
+    'Kontra Atak',
+    'Katı Savunma',
+  ];
+  const formationsCycle = ['4-2-3-1', '4-3-3', '4-4-2', '3-5-2'] as const;
+
+  const clubCoaches: CoachProfile[] = season.clubs.map((club, idx) => {
+    const clubId = clubs[idx]!.id;
+    const rating = clamp(club.reputation - 4 + nextInt(rng, 7), 62, 92);
+    const weeklyWageMinor = BigInt(rating) * 5_000n;
+    return {
+      id: deterministicUuid('40000000', idx + 1),
+      realName: club.manager ?? `${club.realName} Teknik Direktörü`,
+      aliasName: `${club.aliasName} TD`,
+      clubId,
+      preferredFormation: formationsCycle[idx % formationsCycle.length]!,
+      tacticalStyle: stylesCycle[idx % stylesCycle.length]!,
+      rating,
+      weeklyWageMinor,
+      buyoutFeeMinor: weeklyWageMinor * 8n,
+      severanceFeeMinor: weeklyWageMinor * 4n,
+    };
+  });
+
+  const freeAgentCoaches: CoachProfile[] = FREE_AGENT_COACH_POOL.map((fa, idx) => ({
+    id: deterministicUuid('41000000', idx + 1),
+    realName: fa.realName,
+    aliasName: fa.aliasName,
+    clubId: null,
+    preferredFormation: fa.preferredFormation,
+    tacticalStyle: fa.tacticalStyle,
+    rating: fa.rating,
+    weeklyWageMinor: fa.weeklyWageMinor,
+    buyoutFeeMinor: fa.signingFeeMinor,
+    severanceFeeMinor: fa.weeklyWageMinor * 4n,
+  }));
+
+  const coaches: CoachProfile[] = [...clubCoaches, ...freeAgentCoaches];
+
   return {
     seasonKey,
     seed,
     clubs,
+    coaches,
     fixtures,
   };
 }

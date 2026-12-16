@@ -1,6 +1,10 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { getSeasonData, getSeasonRule } from '@rewrite-fc/engine';
+import {
+  getSeasonData,
+  getSeasonRule,
+  selectInternationalCallUps,
+} from '@rewrite-fc/engine';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
 
 function getPositionBadgeColors(pos: string): { bg: string; text: string } {
@@ -24,6 +28,23 @@ export function SquadScreen(): React.JSX.Element {
 
   const foreignOnPitch = club.keyPlayers.filter((p) => p.isForeign).length;
   const maxOnPitch = rule.foreignRule.onPitchMax;
+
+  const intlReport = useMemo(() => {
+    const candidates = club.keyPlayers.map((p) => ({
+      id: p.sourceKey,
+      clubId: club.sourceKey,
+      displayName: p.realName,
+      position: p.position,
+      overall: p.overall,
+      isForeign: p.isForeign,
+    }));
+    return selectInternationalCallUps(candidates, 1, 35, 201011);
+  }, [club]);
+
+  const calledIds = useMemo(
+    () => new Set(intlReport.calledUp.map((c) => c.playerId)),
+    [intlReport],
+  );
 
   return (
     <ScrollView
@@ -62,6 +83,13 @@ export function SquadScreen(): React.JSX.Element {
             Sahada Yabancı: {Math.min(foreignOnPitch, maxOnPitch)}/{maxOnPitch}
           </Text>
         </View>
+      </View>
+
+      {/* International Break Banner */}
+      <View style={styles.intlBanner}>
+        <Text style={styles.intlBannerTitle}>
+          MİLLİ TAKIM ARASI RAPORU • Takımınızdan {intlReport.calledUp.length} oyuncu milli takıma gitti
+        </Text>
       </View>
 
       {/* Player List */}
@@ -111,6 +139,11 @@ export function SquadScreen(): React.JSX.Element {
                       {player.isForeign ? 'YAB' : 'YER'}
                     </Text>
                   </View>
+                  {calledIds.has(player.sourceKey) && (
+                    <View style={styles.intlPill}>
+                      <Text style={styles.intlPillText}>MİLLİ</Text>
+                    </View>
+                  )}
                 </View>
 
                 <View style={styles.metaRow}>
@@ -295,5 +328,29 @@ const styles = StyleSheet.create({
     color: TOKENS.colors.textMuted,
     fontSize: 8,
     fontWeight: '800',
+  },
+  intlBanner: {
+    backgroundColor: TOKENS.colors.skyBg,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.sky,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
+  intlBannerTitle: {
+    color: TOKENS.colors.sky,
+    fontSize: 12,
+    fontWeight: '800',
+  },
+  intlPill: {
+    backgroundColor: TOKENS.colors.skyBg,
+    borderRadius: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+  },
+  intlPillText: {
+    color: TOKENS.colors.sky,
+    fontSize: 9,
+    fontWeight: '900',
   },
 });

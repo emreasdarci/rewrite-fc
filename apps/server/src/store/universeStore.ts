@@ -1,4 +1,11 @@
-import type { MatchEvent, TeamTactics } from '@rewrite-fc/engine';
+import {
+  buildMasterSeasonCalendar,
+  type CoachProfile,
+  type InternationalBreakReport,
+  type MasterSeasonCalendar,
+  type MatchEvent,
+  type TeamTactics,
+} from '@rewrite-fc/engine';
 import {
   buildSeededUniverse,
   type SeededClub,
@@ -33,7 +40,12 @@ export interface StoredUniverse {
   currentRound: number;
   seed: number;
   clubs: SeededClub[];
+  coaches: CoachProfile[];
   fixtures: SeededFixture[];
+  masterCalendar: MasterSeasonCalendar;
+  calendarCursor: number;
+  activeInternationalBreak: InternationalBreakReport | null;
+  preMatchTrainedFixtures: Set<string>;
   lineups: Map<string, StoredLineup>;
   matchEvents: Map<string, MatchEvent[]>;
 }
@@ -93,7 +105,12 @@ export class InMemoryUniverseStore {
       currentRound: 1,
       seed: bundle.seed,
       clubs: bundle.clubs,
+      coaches: bundle.coaches,
       fixtures: bundle.fixtures,
+      masterCalendar: buildMasterSeasonCalendar(bundle.seasonKey),
+      calendarCursor: 0,
+      activeInternationalBreak: null,
+      preMatchTrainedFixtures: new Set(),
       lineups: new Map(),
       matchEvents: new Map(),
     };

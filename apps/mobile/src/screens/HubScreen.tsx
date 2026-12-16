@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -6,9 +6,24 @@ import {
   Text,
   View,
 } from 'react-native';
-import { getSeasonData } from '@rewrite-fc/engine';
+import {
+  getSeasonData,
+  selectInternationalCallUps,
+  type PreMatchTrainingFocus,
+} from '@rewrite-fc/engine';
 import { ClubShield } from '../components/ClubShield';
 import { TABULAR_NUMS, TOKENS } from '../theme/tokens';
+
+const PRE_MATCH_OPTIONS: ReadonlyArray<{
+  key: PreMatchTrainingFocus;
+  label: string;
+}> = [
+  { key: 'TAKTIK_PROVA', label: 'Taktik Prova' },
+  { key: 'YUKSEK_TEMPO_KONDISYON', label: 'Yüksek Tempo Kondisyon' },
+  { key: 'DURAN_TOP_ORGANIZASYONU', label: 'Duran Top' },
+  { key: 'HAFIF_TER_IDMANI', label: 'Hafif Ter İdmanı' },
+  { key: 'ANTRENMANSIZ', label: 'Antrenmansız Maça Çık' },
+];
 
 export interface HubScreenProps {
   onOpenMatchPrep: () => void;
@@ -52,6 +67,22 @@ export function HubScreen({
   const season = getSeasonData('2010-11');
   const homeClub = season.clubs[0]!;
   const awayClub = season.clubs[1]!;
+
+  const [preMatchDone, setPreMatchDone] = useState<boolean>(false);
+  const [selectedPreMatch, setSelectedPreMatch] =
+    useState<PreMatchTrainingFocus>('TAKTIK_PROVA');
+
+  const intlReport = useMemo(() => {
+    const candidates = homeClub.keyPlayers.map((p) => ({
+      id: p.sourceKey,
+      clubId: homeClub.sourceKey,
+      displayName: p.realName,
+      position: p.position,
+      overall: p.overall,
+      isForeign: p.isForeign,
+    }));
+    return selectInternationalCallUps(candidates, 1, 35, 201011);
+  }, [homeClub]);
 
   return (
     <ScrollView
@@ -115,12 +146,77 @@ export function HubScreen({
           </View>
         </View>
 
+        {/* Optional Pre-Match Team Training */}
+        <View style={styles.preMatchBox}>
+          <Text style={styles.preMatchTitle}>
+            {preMatchDone
+              ? `✓ Maç Öncesi Hazırlık Tamamlandı (${selectedPreMatch})`
+              : 'OPSİYONEL MAÇ ÖNCESİ ANTRENMAN'}
+          </Text>
+          {!preMatchDone && (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+              <View style={styles.preMatchRow}>
+                {PRE_MATCH_OPTIONS.map((opt) => {
+                  const active = selectedPreMatch === opt.key;
+                  return (
+                    <Pressable
+                      key={opt.key}
+                      style={[
+                        styles.preMatchChip,
+                        active && styles.preMatchChipActive,
+                      ]}
+                      onPress={() => setSelectedPreMatch(opt.key)}
+                    >
+                      <Text
+                        style={[
+                          styles.preMatchChipText,
+                          active && styles.preMatchChipTextActive,
+                        ]}
+                      >
+                        {opt.label}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </ScrollView>
+          )}
+          {!preMatchDone && (
+            <Pressable
+              style={styles.trainBtn}
+              onPress={() => setPreMatchDone(true)}
+            >
+              <Text style={styles.trainBtnText}>MAÇ ÖNCESİ ANTRENMANA ÇIKAR</Text>
+            </Pressable>
+          )}
+        </View>
+
         <Pressable
           style={({ pressed }) => [styles.ctaButton, pressed && styles.ctaPressed]}
           onPress={onOpenMatchPrep}
         >
           <Text style={styles.ctaText}>MAÇ HAZIRLIĞI</Text>
         </Pressable>
+      </View>
+
+      {/* International Break Report Card */}
+      <View style={styles.intlCard}>
+        <Text style={styles.intlEyebrow}>MİLLİ TAKIM ARASI RAPORU</Text>
+        <Text style={styles.intlHeadline}>
+          Takımınızdan {intlReport.calledUp.length} oyuncu milli takıma gitti
+        </Text>
+        <View style={styles.intlList}>
+          {intlReport.calledUp.map((entry) => (
+            <View key={entry.playerId} style={styles.intlRow}>
+              <Text style={styles.intlPlayer}>
+                {entry.displayName} ({entry.position})
+              </Text>
+              <Text style={styles.intlTag}>
+                {entry.nationalTeamTag} • Dönüş: Gün {entry.returnDayOffset}
+              </Text>
+            </View>
+          ))}
+        </View>
       </View>
 
       {/* 3-Column KPI Strip */}
@@ -393,5 +489,93 @@ const styles = StyleSheet.create({
     color: TOKENS.colors.textSecondary,
     fontSize: 12,
     lineHeight: 18,
+  },
+  preMatchBox: {
+    backgroundColor: TOKENS.colors.bg,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.border,
+    padding: 10,
+    gap: 8,
+  },
+  preMatchTitle: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 0.6,
+  },
+  preMatchRow: {
+    flexDirection: 'row',
+    gap: 6,
+  },
+  preMatchChip: {
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    borderRadius: 8,
+    backgroundColor: TOKENS.colors.card,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.border,
+  },
+  preMatchChipActive: {
+    borderColor: TOKENS.colors.amber,
+    backgroundColor: TOKENS.colors.amberBg,
+  },
+  preMatchChipText: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  preMatchChipTextActive: {
+    color: TOKENS.colors.amberSoft,
+  },
+  trainBtn: {
+    minHeight: 40,
+    borderRadius: 10,
+    backgroundColor: TOKENS.colors.amberBg,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.amber,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  trainBtnText: {
+    color: TOKENS.colors.amberSoft,
+    fontSize: 11,
+    fontWeight: '900',
+  },
+  intlCard: {
+    backgroundColor: TOKENS.colors.card,
+    borderRadius: TOKENS.radius.card,
+    borderWidth: 1,
+    borderColor: TOKENS.colors.sky,
+    padding: TOKENS.spacing.md,
+    gap: 8,
+  },
+  intlEyebrow: {
+    color: TOKENS.colors.sky,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 0.8,
+  },
+  intlHeadline: {
+    color: TOKENS.colors.textPrimary,
+    fontSize: 14,
+    fontWeight: '800',
+  },
+  intlList: {
+    gap: 6,
+  },
+  intlRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  intlPlayer: {
+    color: TOKENS.colors.textPrimary,
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  intlTag: {
+    color: TOKENS.colors.textSecondary,
+    fontSize: 11,
   },
 });

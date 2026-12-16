@@ -7,6 +7,7 @@ import { loadServerEnv, type ServerEnv } from './config.js';
 import { registerAuthRoutes } from './routes/auth.js';
 import { registerCalendarRoutes } from './routes/calendar.js';
 import { registerChatRoutes } from './routes/chat.js';
+import { registerFlow5Routes } from './routes/flow5.js';
 import { registerMultiplayerRoutes } from './routes/multiplayer.js';
 import { registerRolloverRoutes } from './routes/rollover.js';
 import { registerSocialRoutes } from './routes/social.js';
@@ -74,6 +75,7 @@ export function buildServer(
   registerAuthRoutes(app, authStore, env);
   registerCalendarRoutes(app, store);
   registerChatRoutes(app, store, authStore);
+  registerFlow5Routes(app, store, env);
   registerUniverseRoutes(app, store, env);
   registerClubOpsRoutes(app, store);
   registerMultiplayerRoutes(app, pushService);
