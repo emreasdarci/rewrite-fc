@@ -1,0 +1,700 @@
+{
+  "version": "1.0",
+  "style": "original-color-only",
+  "clubs": [
+    {
+      "id": "galatasaray",
+      "name": "Galatasaray",
+      "colors": [
+        "#F4A900",
+        "#A50034"
+      ],
+      "logo": "clubs/galatasaray/logo_512.png",
+      "logoSmall": "clubs/galatasaray/logo_128.png",
+      "homeKit": "clubs/galatasaray/kit_home_512.png",
+      "awayKit": "clubs/galatasaray/kit_away_512.png"
+    },
+    {
+      "id": "besiktas",
+      "name": "Beşiktaş",
+      "colors": [
+        "#151515",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/besiktas/logo_512.png",
+      "logoSmall": "clubs/besiktas/logo_128.png",
+      "homeKit": "clubs/besiktas/kit_home_512.png",
+      "awayKit": "clubs/besiktas/kit_away_512.png"
+    },
+    {
+      "id": "trabzonspor",
+      "name": "Trabzonspor",
+      "colors": [
+        "#800F38",
+        "#66B8D7"
+      ],
+      "logo": "clubs/trabzonspor/logo_512.png",
+      "logoSmall": "clubs/trabzonspor/logo_128.png",
+      "homeKit": "clubs/trabzonspor/kit_home_512.png",
+      "awayKit": "clubs/trabzonspor/kit_away_512.png"
+    },
+    {
+      "id": "kocaelispor",
+      "name": "Kocaelispor",
+      "colors": [
+        "#00833E",
+        "#151515"
+      ],
+      "logo": "clubs/kocaelispor/logo_512.png",
+      "logoSmall": "clubs/kocaelispor/logo_128.png",
+      "homeKit": "clubs/kocaelispor/kit_home_512.png",
+      "awayKit": "clubs/kocaelispor/kit_away_512.png"
+    },
+    {
+      "id": "fenerbahce",
+      "name": "Fenerbahçe",
+      "colors": [
+        "#F6D12C",
+        "#152951"
+      ],
+      "logo": "clubs/fenerbahce/logo_512.png",
+      "logoSmall": "clubs/fenerbahce/logo_128.png",
+      "homeKit": "clubs/fenerbahce/kit_home_512.png",
+      "awayKit": "clubs/fenerbahce/kit_away_512.png"
+    },
+    {
+      "id": "bursaspor",
+      "name": "Bursaspor",
+      "colors": [
+        "#008844",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/bursaspor/logo_512.png",
+      "logoSmall": "clubs/bursaspor/logo_128.png",
+      "homeKit": "clubs/bursaspor/kit_home_512.png",
+      "awayKit": "clubs/bursaspor/kit_away_512.png"
+    },
+    {
+      "id": "altay",
+      "name": "Altay",
+      "colors": [
+        "#151515",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/altay/logo_512.png",
+      "logoSmall": "clubs/altay/logo_128.png",
+      "homeKit": "clubs/altay/kit_home_512.png",
+      "awayKit": "clubs/altay/kit_away_512.png"
+    },
+    {
+      "id": "mke-ankaragucu",
+      "name": "MKE Ankaragücü",
+      "colors": [
+        "#F6D229",
+        "#122A60"
+      ],
+      "logo": "clubs/mke-ankaragucu/logo_512.png",
+      "logoSmall": "clubs/mke-ankaragucu/logo_128.png",
+      "homeKit": "clubs/mke-ankaragucu/kit_home_512.png",
+      "awayKit": "clubs/mke-ankaragucu/kit_away_512.png"
+    },
+    {
+      "id": "sariyer",
+      "name": "Sarıyer",
+      "colors": [
+        "#153C82",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/sariyer/logo_512.png",
+      "logoSmall": "clubs/sariyer/logo_128.png",
+      "homeKit": "clubs/sariyer/kit_home_512.png",
+      "awayKit": "clubs/sariyer/kit_away_512.png"
+    },
+    {
+      "id": "genclerbirligi",
+      "name": "Gençlerbirliği",
+      "colors": [
+        "#D82334",
+        "#151515"
+      ],
+      "logo": "clubs/genclerbirligi/logo_512.png",
+      "logoSmall": "clubs/genclerbirligi/logo_128.png",
+      "homeKit": "clubs/genclerbirligi/kit_home_512.png",
+      "awayKit": "clubs/genclerbirligi/kit_away_512.png"
+    },
+    {
+      "id": "gaziantepspor",
+      "name": "Gaziantepspor",
+      "colors": [
+        "#D82231",
+        "#151515"
+      ],
+      "logo": "clubs/gaziantepspor/logo_512.png",
+      "logoSmall": "clubs/gaziantepspor/logo_128.png",
+      "homeKit": "clubs/gaziantepspor/kit_home_512.png",
+      "awayKit": "clubs/gaziantepspor/kit_away_512.png"
+    },
+    {
+      "id": "kayserispor",
+      "name": "Kayserispor",
+      "colors": [
+        "#F6CD33",
+        "#C9232F"
+      ],
+      "logo": "clubs/kayserispor/logo_512.png",
+      "logoSmall": "clubs/kayserispor/logo_128.png",
+      "homeKit": "clubs/kayserispor/kit_home_512.png",
+      "awayKit": "clubs/kayserispor/kit_away_512.png"
+    },
+    {
+      "id": "karsiyaka",
+      "name": "Karşıyaka",
+      "colors": [
+        "#008D46",
+        "#C52739"
+      ],
+      "logo": "clubs/karsiyaka/logo_512.png",
+      "logoSmall": "clubs/karsiyaka/logo_128.png",
+      "homeKit": "clubs/karsiyaka/kit_home_512.png",
+      "awayKit": "clubs/karsiyaka/kit_away_512.png"
+    },
+    {
+      "id": "bakirkoyspor",
+      "name": "Bakırköyspor",
+      "colors": [
+        "#188A46",
+        "#151515"
+      ],
+      "logo": "clubs/bakirkoyspor/logo_512.png",
+      "logoSmall": "clubs/bakirkoyspor/logo_128.png",
+      "homeKit": "clubs/bakirkoyspor/kit_home_512.png",
+      "awayKit": "clubs/bakirkoyspor/kit_away_512.png"
+    },
+    {
+      "id": "aydinspor",
+      "name": "Aydınspor",
+      "colors": [
+        "#151515",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/aydinspor/logo_512.png",
+      "logoSmall": "clubs/aydinspor/logo_128.png",
+      "homeKit": "clubs/aydinspor/kit_home_512.png",
+      "awayKit": "clubs/aydinspor/kit_away_512.png"
+    },
+    {
+      "id": "konyaspor",
+      "name": "Konyaspor",
+      "colors": [
+        "#008344",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/konyaspor/logo_512.png",
+      "logoSmall": "clubs/konyaspor/logo_128.png",
+      "homeKit": "clubs/konyaspor/kit_home_512.png",
+      "awayKit": "clubs/konyaspor/kit_away_512.png"
+    },
+    {
+      "id": "antalyaspor",
+      "name": "Antalyaspor",
+      "colors": [
+        "#D7283B",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/antalyaspor/logo_512.png",
+      "logoSmall": "clubs/antalyaspor/logo_128.png",
+      "homeKit": "clubs/antalyaspor/kit_home_512.png",
+      "awayKit": "clubs/antalyaspor/kit_away_512.png"
+    },
+    {
+      "id": "samsunspor",
+      "name": "Samsunspor",
+      "colors": [
+        "#D32639",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/samsunspor/logo_512.png",
+      "logoSmall": "clubs/samsunspor/logo_128.png",
+      "homeKit": "clubs/samsunspor/kit_home_512.png",
+      "awayKit": "clubs/samsunspor/kit_away_512.png"
+    },
+    {
+      "id": "istanbulspor",
+      "name": "İstanbulspor",
+      "colors": [
+        "#F5CD23",
+        "#161616"
+      ],
+      "logo": "clubs/istanbulspor/logo_512.png",
+      "logoSmall": "clubs/istanbulspor/logo_128.png",
+      "homeKit": "clubs/istanbulspor/kit_home_512.png",
+      "awayKit": "clubs/istanbulspor/kit_away_512.png"
+    },
+    {
+      "id": "vanspor",
+      "name": "Vanspor",
+      "colors": [
+        "#D42C39",
+        "#151515"
+      ],
+      "logo": "clubs/vanspor/logo_512.png",
+      "logoSmall": "clubs/vanspor/logo_128.png",
+      "homeKit": "clubs/vanspor/kit_home_512.png",
+      "awayKit": "clubs/vanspor/kit_away_512.png"
+    },
+    {
+      "id": "denizlispor",
+      "name": "Denizlispor",
+      "colors": [
+        "#00843E",
+        "#151515"
+      ],
+      "logo": "clubs/denizlispor/logo_512.png",
+      "logoSmall": "clubs/denizlispor/logo_128.png",
+      "homeKit": "clubs/denizlispor/kit_home_512.png",
+      "awayKit": "clubs/denizlispor/kit_away_512.png"
+    },
+    {
+      "id": "eskisehirspor",
+      "name": "Eskişehirspor",
+      "colors": [
+        "#D42637",
+        "#151515"
+      ],
+      "logo": "clubs/eskisehirspor/logo_512.png",
+      "logoSmall": "clubs/eskisehirspor/logo_128.png",
+      "homeKit": "clubs/eskisehirspor/kit_home_512.png",
+      "awayKit": "clubs/eskisehirspor/kit_away_512.png"
+    },
+    {
+      "id": "sivasspor",
+      "name": "Sivasspor",
+      "colors": [
+        "#D52739",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/sivasspor/logo_512.png",
+      "logoSmall": "clubs/sivasspor/logo_128.png",
+      "homeKit": "clubs/sivasspor/kit_home_512.png",
+      "awayKit": "clubs/sivasspor/kit_away_512.png"
+    },
+    {
+      "id": "caykur-rizespor",
+      "name": "Çaykur Rizespor",
+      "colors": [
+        "#008944",
+        "#1763A5"
+      ],
+      "logo": "clubs/caykur-rizespor/logo_512.png",
+      "logoSmall": "clubs/caykur-rizespor/logo_128.png",
+      "homeKit": "clubs/caykur-rizespor/kit_home_512.png",
+      "awayKit": "clubs/caykur-rizespor/kit_away_512.png"
+    },
+    {
+      "id": "kayseri-erciyesspor",
+      "name": "Kayseri Erciyesspor",
+      "colors": [
+        "#1671BA",
+        "#151515"
+      ],
+      "logo": "clubs/kayseri-erciyesspor/logo_512.png",
+      "logoSmall": "clubs/kayseri-erciyesspor/logo_128.png",
+      "homeKit": "clubs/kayseri-erciyesspor/kit_home_512.png",
+      "awayKit": "clubs/kayseri-erciyesspor/kit_away_512.png"
+    },
+    {
+      "id": "manisaspor",
+      "name": "Manisaspor",
+      "colors": [
+        "#151515",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/manisaspor/logo_512.png",
+      "logoSmall": "clubs/manisaspor/logo_128.png",
+      "homeKit": "clubs/manisaspor/kit_home_512.png",
+      "awayKit": "clubs/manisaspor/kit_away_512.png"
+    },
+    {
+      "id": "ankaraspor",
+      "name": "Ankaraspor",
+      "colors": [
+        "#1459AA",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/ankaraspor/logo_512.png",
+      "logoSmall": "clubs/ankaraspor/logo_128.png",
+      "homeKit": "clubs/ankaraspor/kit_home_512.png",
+      "awayKit": "clubs/ankaraspor/kit_away_512.png"
+    },
+    {
+      "id": "malatyaspor",
+      "name": "Malatyaspor",
+      "colors": [
+        "#F5C630",
+        "#D32935"
+      ],
+      "logo": "clubs/malatyaspor/logo_512.png",
+      "logoSmall": "clubs/malatyaspor/logo_128.png",
+      "homeKit": "clubs/malatyaspor/kit_home_512.png",
+      "awayKit": "clubs/malatyaspor/kit_away_512.png"
+    },
+    {
+      "id": "diyarbakirspor",
+      "name": "Diyarbakırspor",
+      "colors": [
+        "#00883E",
+        "#D92D39"
+      ],
+      "logo": "clubs/diyarbakirspor/logo_512.png",
+      "logoSmall": "clubs/diyarbakirspor/logo_128.png",
+      "homeKit": "clubs/diyarbakirspor/kit_home_512.png",
+      "awayKit": "clubs/diyarbakirspor/kit_away_512.png"
+    },
+    {
+      "id": "istanbul-bb",
+      "name": "İstanbul BB",
+      "colors": [
+        "#EF7F24",
+        "#182D55"
+      ],
+      "logo": "clubs/istanbul-bb/logo_512.png",
+      "logoSmall": "clubs/istanbul-bb/logo_128.png",
+      "homeKit": "clubs/istanbul-bb/kit_home_512.png",
+      "awayKit": "clubs/istanbul-bb/kit_away_512.png"
+    },
+    {
+      "id": "kasimpasa",
+      "name": "Kasımpaşa",
+      "colors": [
+        "#153C70",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/kasimpasa/logo_512.png",
+      "logoSmall": "clubs/kasimpasa/logo_128.png",
+      "homeKit": "clubs/kasimpasa/kit_home_512.png",
+      "awayKit": "clubs/kasimpasa/kit_away_512.png"
+    },
+    {
+      "id": "kardemir-karabukspor",
+      "name": "Kardemir Karabükspor",
+      "colors": [
+        "#CF233B",
+        "#1A4C92"
+      ],
+      "logo": "clubs/kardemir-karabukspor/logo_512.png",
+      "logoSmall": "clubs/kardemir-karabukspor/logo_128.png",
+      "homeKit": "clubs/kardemir-karabukspor/kit_home_512.png",
+      "awayKit": "clubs/kardemir-karabukspor/kit_away_512.png"
+    },
+    {
+      "id": "bucaspor",
+      "name": "Bucaspor",
+      "colors": [
+        "#F6D12C",
+        "#172C54"
+      ],
+      "logo": "clubs/bucaspor/logo_512.png",
+      "logoSmall": "clubs/bucaspor/logo_128.png",
+      "homeKit": "clubs/bucaspor/kit_home_512.png",
+      "awayKit": "clubs/bucaspor/kit_away_512.png"
+    },
+    {
+      "id": "mersin-idman-yurdu",
+      "name": "Mersin İdman Yurdu",
+      "colors": [
+        "#D42B3A",
+        "#1B4290"
+      ],
+      "logo": "clubs/mersin-idman-yurdu/logo_512.png",
+      "logoSmall": "clubs/mersin-idman-yurdu/logo_128.png",
+      "homeKit": "clubs/mersin-idman-yurdu/kit_home_512.png",
+      "awayKit": "clubs/mersin-idman-yurdu/kit_away_512.png"
+    },
+    {
+      "id": "orduspor",
+      "name": "Orduspor",
+      "colors": [
+        "#74499C",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/orduspor/logo_512.png",
+      "logoSmall": "clubs/orduspor/logo_128.png",
+      "homeKit": "clubs/orduspor/kit_home_512.png",
+      "awayKit": "clubs/orduspor/kit_away_512.png"
+    },
+    {
+      "id": "istanbul-basaksehir",
+      "name": "İstanbul Başakşehir",
+      "colors": [
+        "#F17D27",
+        "#152D55"
+      ],
+      "logo": "clubs/istanbul-basaksehir/logo_512.png",
+      "logoSmall": "clubs/istanbul-basaksehir/logo_128.png",
+      "homeKit": "clubs/istanbul-basaksehir/kit_home_512.png",
+      "awayKit": "clubs/istanbul-basaksehir/kit_away_512.png"
+    },
+    {
+      "id": "yeni-malatyaspor",
+      "name": "Yeni Malatyaspor",
+      "colors": [
+        "#F2CF37",
+        "#161616"
+      ],
+      "logo": "clubs/yeni-malatyaspor/logo_512.png",
+      "logoSmall": "clubs/yeni-malatyaspor/logo_128.png",
+      "homeKit": "clubs/yeni-malatyaspor/kit_home_512.png",
+      "awayKit": "clubs/yeni-malatyaspor/kit_away_512.png"
+    },
+    {
+      "id": "alanyaspor",
+      "name": "Alanyaspor",
+      "colors": [
+        "#EF782B",
+        "#008849"
+      ],
+      "logo": "clubs/alanyaspor/logo_512.png",
+      "logoSmall": "clubs/alanyaspor/logo_128.png",
+      "homeKit": "clubs/alanyaspor/kit_home_512.png",
+      "awayKit": "clubs/alanyaspor/kit_away_512.png"
+    },
+    {
+      "id": "goztepe",
+      "name": "Göztepe",
+      "colors": [
+        "#F2C532",
+        "#B91E36"
+      ],
+      "logo": "clubs/goztepe/logo_512.png",
+      "logoSmall": "clubs/goztepe/logo_128.png",
+      "homeKit": "clubs/goztepe/kit_home_512.png",
+      "awayKit": "clubs/goztepe/kit_away_512.png"
+    },
+    {
+      "id": "bb-erzurumspor",
+      "name": "BB Erzurumspor",
+      "colors": [
+        "#2376BD",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/bb-erzurumspor/logo_512.png",
+      "logoSmall": "clubs/bb-erzurumspor/logo_128.png",
+      "homeKit": "clubs/bb-erzurumspor/kit_home_512.png",
+      "awayKit": "clubs/bb-erzurumspor/kit_away_512.png"
+    },
+    {
+      "id": "akhisar-belediyespor",
+      "name": "Akhisar Belediyespor",
+      "colors": [
+        "#008845",
+        "#161616"
+      ],
+      "logo": "clubs/akhisar-belediyespor/logo_512.png",
+      "logoSmall": "clubs/akhisar-belediyespor/logo_128.png",
+      "homeKit": "clubs/akhisar-belediyespor/kit_home_512.png",
+      "awayKit": "clubs/akhisar-belediyespor/kit_away_512.png"
+    },
+    {
+      "id": "gaziantep-fk",
+      "name": "Gaziantep FK",
+      "colors": [
+        "#D42736",
+        "#161616"
+      ],
+      "logo": "clubs/gaziantep-fk/logo_512.png",
+      "logoSmall": "clubs/gaziantep-fk/logo_128.png",
+      "homeKit": "clubs/gaziantep-fk/kit_home_512.png",
+      "awayKit": "clubs/gaziantep-fk/kit_away_512.png"
+    },
+    {
+      "id": "hatayspor",
+      "name": "Hatayspor",
+      "colors": [
+        "#82263D",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/hatayspor/logo_512.png",
+      "logoSmall": "clubs/hatayspor/logo_128.png",
+      "homeKit": "clubs/hatayspor/kit_home_512.png",
+      "awayKit": "clubs/hatayspor/kit_away_512.png"
+    },
+    {
+      "id": "fatih-karagumruk",
+      "name": "Fatih Karagümrük",
+      "colors": [
+        "#CC2738",
+        "#171717"
+      ],
+      "logo": "clubs/fatih-karagumruk/logo_512.png",
+      "logoSmall": "clubs/fatih-karagumruk/logo_128.png",
+      "homeKit": "clubs/fatih-karagumruk/kit_home_512.png",
+      "awayKit": "clubs/fatih-karagumruk/kit_away_512.png"
+    },
+    {
+      "id": "adana-demirspor",
+      "name": "Adana Demirspor",
+      "colors": [
+        "#237AC0",
+        "#122857"
+      ],
+      "logo": "clubs/adana-demirspor/logo_512.png",
+      "logoSmall": "clubs/adana-demirspor/logo_128.png",
+      "homeKit": "clubs/adana-demirspor/kit_home_512.png",
+      "awayKit": "clubs/adana-demirspor/kit_away_512.png"
+    },
+    {
+      "id": "pendikspor",
+      "name": "Pendikspor",
+      "colors": [
+        "#D42535",
+        "#FFFFFF"
+      ],
+      "logo": "clubs/pendikspor/logo_512.png",
+      "logoSmall": "clubs/pendikspor/logo_128.png",
+      "homeKit": "clubs/pendikspor/kit_home_512.png",
+      "awayKit": "clubs/pendikspor/kit_away_512.png"
+    }
+  ],
+  "organizations": [
+    {
+      "id": "turkiye-futbol-federasyonu",
+      "name": "Türkiye Futbol Federasyonu",
+      "colors": [
+        "#C52838",
+        "#FFFFFF"
+      ],
+      "logo": "organizations/turkiye-futbol-federasyonu/logo_512.png",
+      "logoSmall": "organizations/turkiye-futbol-federasyonu/logo_128.png"
+    },
+    {
+      "id": "fifa",
+      "name": "FIFA",
+      "colors": [
+        "#1664AB",
+        "#FFFFFF"
+      ],
+      "logo": "organizations/fifa/logo_512.png",
+      "logoSmall": "organizations/fifa/logo_128.png"
+    },
+    {
+      "id": "uefa",
+      "name": "UEFA",
+      "colors": [
+        "#1C345C",
+        "#D8E1EA"
+      ],
+      "logo": "organizations/uefa/logo_512.png",
+      "logoSmall": "organizations/uefa/logo_128.png"
+    },
+    {
+      "id": "super-lig",
+      "name": "Süper Lig",
+      "colors": [
+        "#C82D41",
+        "#243347"
+      ],
+      "logo": "organizations/super-lig/logo_512.png",
+      "logoSmall": "organizations/super-lig/logo_128.png"
+    },
+    {
+      "id": "turkiye-kupasi",
+      "name": "Türkiye Kupası",
+      "colors": [
+        "#D13C48",
+        "#D9B36B"
+      ],
+      "logo": "organizations/turkiye-kupasi/logo_512.png",
+      "logoSmall": "organizations/turkiye-kupasi/logo_128.png"
+    },
+    {
+      "id": "super-kupa",
+      "name": "Süper Kupa",
+      "colors": [
+        "#B52736",
+        "#D6AF56"
+      ],
+      "logo": "organizations/super-kupa/logo_512.png",
+      "logoSmall": "organizations/super-kupa/logo_128.png"
+    },
+    {
+      "id": "cumhurbaskanligi-kupasi",
+      "name": "Cumhurbaşkanlığı Kupası",
+      "colors": [
+        "#C22D40",
+        "#D7B15D"
+      ],
+      "logo": "organizations/cumhurbaskanligi-kupasi/logo_512.png",
+      "logoSmall": "organizations/cumhurbaskanligi-kupasi/logo_128.png"
+    },
+    {
+      "id": "basbakanlik-kupasi",
+      "name": "Başbakanlık Kupası",
+      "colors": [
+        "#9E2638",
+        "#D5B063"
+      ],
+      "logo": "organizations/basbakanlik-kupasi/logo_512.png",
+      "logoSmall": "organizations/basbakanlik-kupasi/logo_128.png"
+    },
+    {
+      "id": "uefa-sampiyonlar-ligi",
+      "name": "UEFA Şampiyonlar Ligi",
+      "colors": [
+        "#182C60",
+        "#B5C8ED"
+      ],
+      "logo": "organizations/uefa-sampiyonlar-ligi/logo_512.png",
+      "logoSmall": "organizations/uefa-sampiyonlar-ligi/logo_128.png"
+    },
+    {
+      "id": "uefa-avrupa-ligi",
+      "name": "UEFA Avrupa Ligi",
+      "colors": [
+        "#E46D21",
+        "#24262A"
+      ],
+      "logo": "organizations/uefa-avrupa-ligi/logo_512.png",
+      "logoSmall": "organizations/uefa-avrupa-ligi/logo_128.png"
+    },
+    {
+      "id": "uefa-konferans-ligi",
+      "name": "UEFA Konferans Ligi",
+      "colors": [
+        "#18A06B",
+        "#20282D"
+      ],
+      "logo": "organizations/uefa-konferans-ligi/logo_512.png",
+      "logoSmall": "organizations/uefa-konferans-ligi/logo_128.png"
+    },
+    {
+      "id": "uefa-kupasi",
+      "name": "UEFA Kupası",
+      "colors": [
+        "#DB7932",
+        "#2C3035"
+      ],
+      "logo": "organizations/uefa-kupasi/logo_512.png",
+      "logoSmall": "organizations/uefa-kupasi/logo_128.png"
+    },
+    {
+      "id": "kupa-galipleri-kupasi",
+      "name": "Kupa Galipleri Kupası",
+      "colors": [
+        "#385A79",
+        "#B8C3CD"
+      ],
+      "logo": "organizations/kupa-galipleri-kupasi/logo_512.png",
+      "logoSmall": "organizations/kupa-galipleri-kupasi/logo_128.png"
+    },
+    {
+      "id": "intertoto-kupasi",
+      "name": "Intertoto Kupası",
+      "colors": [
+        "#236994",
+        "#DBAC65"
+      ],
+      "logo": "organizations/intertoto-kupasi/logo_512.png",
+      "logoSmall": "organizations/intertoto-kupasi/logo_128.png"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import React, { useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber/native';
 import type * as THREE from 'three';
-import { COLORS } from '../theme/colors';
+import { TOKENS } from '../theme/tokens';
 
 export type ManagerAnimationState = 'idle' | 'celebration' | 'protest';
 
@@ -27,20 +27,45 @@ interface PlayerSeed {
   phase: number;
 }
 
-// 11 home + 11 away = 22 players in 4-3-3 formations
 const FORMATION_HOME: ReadonlyArray<readonly [number, number]> = [
-  [-24, 0], // GK
-  [-17, -11], [-18, -4], [-18, 4], [-17, 11], // DEF
-  [-9, -8], [-10, 0], [-9, 8], // MID
-  [-2, -10], [-1, 0], [-2, 10], // FWD
+  [-24, 0],
+  [-17, -11], [-18, -4], [-18, 4], [-17, 11],
+  [-9, -8], [-10, 0], [-9, 8],
+  [-2, -10], [-1, 0], [-2, 10],
 ];
 
 const FORMATION_AWAY: ReadonlyArray<readonly [number, number]> = [
-  [24, 0], // GK
-  [17, -11], [18, -4], [18, 4], [17, 11], // DEF
-  [9, -8], [10, 0], [9, 8], // MID
-  [2, -10], [1, 0], [2, 10], // FWD
+  [24, 0],
+  [17, -11], [18, -4], [18, 4], [17, 11],
+  [9, -8], [10, 0], [9, 8],
+  [2, -10], [1, 0], [2, 10],
 ];
+
+function BroadcastCameraRig({
+  cameraMode,
+}: {
+  cameraMode: 'full3d' | 'cutscene';
+}): null {
+  useFrame(({ camera, clock }) => {
+    const t = clock.getElapsedTime();
+    const ballX = Math.sin(t * 1.15) * 9;
+    const ballZ = Math.cos(t * 0.85) * 6;
+
+    if (cameraMode === 'cutscene') {
+      // Close-up touchline / goal cinematic angle
+      camera.position.set(-7 + Math.sin(t * 0.5) * 1.2, 3.6, 22.8);
+      camera.lookAt(-7, 1.3, 18.2);
+    } else {
+      // Elevated TV Broadcast sideline camera smoothly panning with the ball
+      const targetX = ballX * 0.55;
+      camera.position.x += (targetX - camera.position.x) * 0.06;
+      camera.position.y += (21 - camera.position.y) * 0.06;
+      camera.position.z += (28 - camera.position.z) * 0.06;
+      camera.lookAt(ballX * 0.65, 0.5, ballZ * 0.45);
+    }
+  });
+  return null;
+}
 
 function FpsReporter({ onFpsUpdate }: { onFpsUpdate: (fps: number) => void }): null {
   const frameCount = useRef(0);
@@ -50,8 +75,7 @@ function FpsReporter({ onFpsUpdate }: { onFpsUpdate: (fps: number) => void }): n
     frameCount.current += 1;
     elapsed.current += delta;
     if (elapsed.current >= 0.5) {
-      const fps = Math.round(frameCount.current / elapsed.current);
-      onFpsUpdate(fps);
+      onFpsUpdate(Math.round(frameCount.current / elapsed.current));
       frameCount.current = 0;
       elapsed.current = 0;
     }
@@ -60,7 +84,7 @@ function FpsReporter({ onFpsUpdate }: { onFpsUpdate: (fps: number) => void }): n
   return null;
 }
 
-function LowPolyPlayer({
+function StylizedPlayer({
   seed,
   kit,
 }: {
@@ -72,28 +96,37 @@ function LowPolyPlayer({
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime();
     if (!groupRef.current) return;
-    const stride = Math.sin(t * 2.2 + seed.phase);
-    groupRef.current.position.x = seed.baseX + stride * 0.85;
-    groupRef.current.position.z = seed.baseZ + Math.cos(t * 1.6 + seed.phase) * 0.55;
-    groupRef.current.position.y = Math.abs(Math.sin(t * 4.4 + seed.phase)) * 0.08;
+    const stride = Math.sin(t * 2.1 + seed.phase);
+    groupRef.current.position.x = seed.baseX + stride * 0.9;
+    groupRef.current.position.z = seed.baseZ + Math.cos(t * 1.5 + seed.phase) * 0.6;
+    groupRef.current.position.y = Math.abs(Math.sin(t * 4.2 + seed.phase)) * 0.07;
   });
 
   return (
     <group ref={groupRef} position={[seed.baseX, 0, seed.baseZ]}>
-      {/* Shorts */}
-      <mesh position={[0, 0.45, 0]}>
-        <boxGeometry args={[0.42, 0.35, 0.32]} />
+      {/* Ground contact shadow disc */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]}>
+        <circleGeometry args={[0.42, 12]} />
+        <meshBasicMaterial color="#04110B" transparent opacity={0.45} />
+      </mesh>
+      {/* Legs / Socks */}
+      <mesh position={[-0.12, 0.26, 0]}>
+        <cylinderGeometry args={[0.08, 0.07, 0.52, 8]} />
+        <meshStandardMaterial color={kit.secondaryColor} roughness={0.75} />
+      </mesh>
+      <mesh position={[0.12, 0.26, 0]}>
+        <cylinderGeometry args={[0.08, 0.07, 0.52, 8]} />
         <meshStandardMaterial color={kit.secondaryColor} roughness={0.75} />
       </mesh>
       {/* Jersey torso */}
-      <mesh position={[0, 0.95, 0]}>
-        <boxGeometry args={[0.5, 0.65, 0.34]} />
-        <meshStandardMaterial color={kit.primaryColor} roughness={0.65} />
+      <mesh position={[0, 0.88, 0]}>
+        <cylinderGeometry args={[0.25, 0.22, 0.72, 10]} />
+        <meshStandardMaterial color={kit.primaryColor} roughness={0.6} />
       </mesh>
       {/* Head */}
-      <mesh position={[0, 1.48, 0]}>
-        <dodecahedronGeometry args={[0.22, 0]} />
-        <meshStandardMaterial color="#E6BE9A" roughness={0.8} />
+      <mesh position={[0, 1.44, 0]}>
+        <sphereGeometry args={[0.21, 10, 10]} />
+        <meshStandardMaterial color="#E6BE9A" roughness={0.78} />
       </mesh>
     </group>
   );
@@ -105,22 +138,22 @@ function LowPolyReferee(): React.JSX.Element {
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime();
     if (!refGroup.current) return;
-    refGroup.current.position.x = Math.sin(t * 0.7) * 6;
-    refGroup.current.position.z = Math.cos(t * 0.5) * 4 - 2;
+    refGroup.current.position.x = Math.sin(t * 0.65) * 6;
+    refGroup.current.position.z = Math.cos(t * 0.48) * 4 - 2;
   });
 
   return (
     <group ref={refGroup} position={[0, 0, -2]}>
-      <mesh position={[0, 0.45, 0]}>
-        <boxGeometry args={[0.4, 0.35, 0.3]} />
+      <mesh position={[0, 0.35, 0]}>
+        <cylinderGeometry args={[0.18, 0.16, 0.5, 8]} />
         <meshStandardMaterial color="#14181F" roughness={0.8} />
       </mesh>
-      <mesh position={[0, 0.95, 0]}>
-        <boxGeometry args={[0.48, 0.65, 0.32]} />
-        <meshStandardMaterial color="#E5D138" roughness={0.7} />
+      <mesh position={[0, 0.9, 0]}>
+        <cylinderGeometry args={[0.24, 0.21, 0.68, 10]} />
+        <meshStandardMaterial color="#E5D138" roughness={0.65} />
       </mesh>
-      <mesh position={[0, 1.48, 0]}>
-        <dodecahedronGeometry args={[0.21, 0]} />
+      <mesh position={[0, 1.44, 0]}>
+        <sphereGeometry args={[0.2, 10, 10]} />
         <meshStandardMaterial color="#E0B692" roughness={0.8} />
       </mesh>
     </group>
@@ -147,53 +180,45 @@ function TouchlineManager({
     if (!managerRef.current || !leftArmRef.current || !rightArmRef.current) return;
 
     if (animState === 'celebration') {
-      managerRef.current.position.y = Math.abs(Math.sin(t * 8)) * 0.45;
-      managerRef.current.rotation.y = Math.sin(t * 4) * 0.25;
+      managerRef.current.position.y = Math.abs(Math.sin(t * 8)) * 0.42;
       leftArmRef.current.rotation.z = 2.6 + Math.sin(t * 10) * 0.2;
       rightArmRef.current.rotation.z = -2.6 - Math.sin(t * 10) * 0.2;
     } else if (animState === 'protest') {
       managerRef.current.position.y = 0;
-      managerRef.current.rotation.y = Math.sin(t * 9) * 0.35;
+      managerRef.current.rotation.y = Math.sin(t * 9) * 0.32;
       leftArmRef.current.rotation.z = 1.4 + Math.sin(t * 14) * 0.6;
       rightArmRef.current.rotation.z = -1.4 + Math.cos(t * 14) * 0.6;
     } else {
       managerRef.current.position.y = Math.sin(t * 2) * 0.03;
-      managerRef.current.rotation.y = Math.sin(t * 0.8) * 0.1;
-      leftArmRef.current.rotation.z = 0.15;
-      rightArmRef.current.rotation.z = -0.15;
+      leftArmRef.current.rotation.z = 0.14;
+      rightArmRef.current.rotation.z = -0.14;
     }
   });
 
   return (
     <group ref={managerRef} position={[position[0], position[1], position[2]]}>
-      {/* Trousers */}
-      <mesh position={[0, 0.45, 0]}>
-        <boxGeometry args={[0.42, 0.45, 0.32]} />
+      <mesh position={[0, 0.4, 0]}>
+        <cylinderGeometry args={[0.2, 0.18, 0.55, 8]} />
         <meshStandardMaterial color="#181F2C" roughness={0.85} />
       </mesh>
-      {/* Suit jacket */}
-      <mesh position={[0, 1.0, 0]}>
-        <boxGeometry args={[0.56, 0.72, 0.36]} />
+      <mesh position={[0, 0.98, 0]}>
+        <cylinderGeometry args={[0.27, 0.24, 0.72, 10]} />
         <meshStandardMaterial color={coatColor} roughness={0.7} />
       </mesh>
-      {/* Club-colored tie/scarf */}
-      <mesh position={[0, 1.02, 0.19]}>
-        <boxGeometry args={[0.12, 0.52, 0.04]} />
-        <meshStandardMaterial color={tieColor} roughness={0.6} />
+      <mesh position={[0, 1.0, 0.23]}>
+        <boxGeometry args={[0.1, 0.5, 0.04]} />
+        <meshStandardMaterial color={tieColor} roughness={0.5} />
       </mesh>
-      {/* Left arm */}
-      <mesh ref={leftArmRef} position={[-0.38, 1.05, 0]}>
-        <boxGeometry args={[0.16, 0.56, 0.16]} />
+      <mesh ref={leftArmRef} position={[-0.34, 1.02, 0]}>
+        <cylinderGeometry args={[0.07, 0.06, 0.54, 8]} />
         <meshStandardMaterial color={coatColor} roughness={0.7} />
       </mesh>
-      {/* Right arm */}
-      <mesh ref={rightArmRef} position={[0.38, 1.05, 0]}>
-        <boxGeometry args={[0.16, 0.56, 0.16]} />
+      <mesh ref={rightArmRef} position={[0.34, 1.02, 0]}>
+        <cylinderGeometry args={[0.07, 0.06, 0.54, 8]} />
         <meshStandardMaterial color={coatColor} roughness={0.7} />
       </mesh>
-      {/* Head */}
-      <mesh position={[0, 1.58, 0]}>
-        <dodecahedronGeometry args={[0.23, 0]} />
+      <mesh position={[0, 1.54, 0]}>
+        <sphereGeometry args={[0.22, 10, 10]} />
         <meshStandardMaterial color="#E6BE9A" roughness={0.8} />
       </mesh>
     </group>
@@ -206,77 +231,89 @@ function MatchBall(): React.JSX.Element {
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime();
     if (!ballRef.current) return;
-    ballRef.current.position.x = Math.sin(t * 1.3) * 9;
-    ballRef.current.position.z = Math.cos(t * 0.95) * 6;
-    ballRef.current.position.y = 0.25 + Math.abs(Math.sin(t * 3.5)) * 0.45;
+    ballRef.current.position.x = Math.sin(t * 1.15) * 9;
+    ballRef.current.position.z = Math.cos(t * 0.85) * 6;
+    ballRef.current.position.y = 0.26 + Math.abs(Math.sin(t * 3.4)) * 0.42;
     ballRef.current.rotation.x += 0.08;
     ballRef.current.rotation.z += 0.06;
   });
 
   return (
-    <mesh ref={ballRef} position={[0, 0.25, 0]}>
+    <mesh ref={ballRef} position={[0, 0.26, 0]}>
       <icosahedronGeometry args={[0.26, 1]} />
-      <meshStandardMaterial color="#F8FAFC" roughness={0.4} />
+      <meshStandardMaterial color="#FFFFFF" roughness={0.35} />
     </mesh>
   );
 }
 
-function LowPolyStadiumPitch(): React.JSX.Element {
+function StylizedStadium({ homePrimary }: { homePrimary: string }): React.JSX.Element {
   return (
     <group>
       {/* Base turf */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
-        <planeGeometry args={[56, 36]} />
-        <meshStandardMaterial color={COLORS.pitchGrassDark} roughness={0.95} />
+        <planeGeometry args={[58, 38]} />
+        <meshStandardMaterial color={TOKENS.colors.pitchDark} roughness={0.95} />
       </mesh>
 
-      {/* Stylized alternating grass stripes */}
-      {[-20, -10, 0, 10, 20].map((x) => (
+      {/* Striped grass bands */}
+      {[-22, -14, -6, 2, 10, 18].map((x) => (
         <mesh key={x} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.01, 0]}>
-          <planeGeometry args={[5, 34]} />
-          <meshStandardMaterial color={COLORS.pitchGrassLight} roughness={0.95} />
+          <planeGeometry args={[4, 34]} />
+          <meshStandardMaterial color={TOKENS.colors.pitchLight} roughness={0.95} />
         </mesh>
       ))}
 
-      {/* Halfway line */}
+      {/* Crisp white lines */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
-        <planeGeometry args={[0.18, 34]} />
-        <meshStandardMaterial color={COLORS.pitchLine} />
+        <planeGeometry args={[0.2, 34]} />
+        <meshStandardMaterial color="#F8FAFC" />
       </mesh>
-
-      {/* Touchlines */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -17]}>
-        <planeGeometry args={[52, 0.18]} />
-        <meshStandardMaterial color={COLORS.pitchLine} />
+        <planeGeometry args={[52, 0.2]} />
+        <meshStandardMaterial color="#F8FAFC" />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 17]}>
-        <planeGeometry args={[52, 0.18]} />
-        <meshStandardMaterial color={COLORS.pitchLine} />
+        <planeGeometry args={[52, 0.2]} />
+        <meshStandardMaterial color="#F8FAFC" />
       </mesh>
 
-      {/* Low-poly goals */}
-      {[-26, 26].map((x) => (
-        <group key={x} position={[x, 0, 0]}>
-          <mesh position={[0, 1.2, -3.5]}>
-            <boxGeometry args={[0.16, 2.4, 0.16]} />
-            <meshStandardMaterial color="#FFFFFF" />
-          </mesh>
-          <mesh position={[0, 1.2, 3.5]}>
-            <boxGeometry args={[0.16, 2.4, 0.16]} />
-            <meshStandardMaterial color="#FFFFFF" />
-          </mesh>
-          <mesh position={[0, 2.4, 0]}>
-            <boxGeometry args={[0.16, 0.16, 7.16]} />
-            <meshStandardMaterial color="#FFFFFF" />
-          </mesh>
-        </group>
-      ))}
+      {/* Goals with translucent nets */}
+      {[-26, 26].map((x) => {
+        const netOffset = x < 0 ? -1.1 : 1.1;
+        return (
+          <group key={x} position={[x, 0, 0]}>
+            <mesh position={[0, 1.2, -3.5]}>
+              <cylinderGeometry args={[0.08, 0.08, 2.4, 8]} />
+              <meshStandardMaterial color="#FFFFFF" />
+            </mesh>
+            <mesh position={[0, 1.2, 3.5]}>
+              <cylinderGeometry args={[0.08, 0.08, 2.4, 8]} />
+              <meshStandardMaterial color="#FFFFFF" />
+            </mesh>
+            <mesh position={[0, 2.4, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.08, 0.08, 7.1, 8]} />
+              <meshStandardMaterial color="#FFFFFF" />
+            </mesh>
+            {/* Goal net */}
+            <mesh position={[netOffset, 1.2, 0]}>
+              <boxGeometry args={[2.1, 2.35, 7.0]} />
+              <meshStandardMaterial color="#E2E8F0" transparent opacity={0.22} wireframe />
+            </mesh>
+          </group>
+        );
+      })}
 
-      {/* Low-poly stadium stands backdrop */}
-      <mesh position={[0, 3.2, -23]}>
-        <boxGeometry args={[62, 6.4, 4]} />
-        <meshStandardMaterial color="#1A2434" roughness={0.9} />
-      </mesh>
+      {/* Modular low-poly stands tinted to home club colors */}
+      <group position={[0, 0, -23]}>
+        <mesh position={[0, 2.4, 0]}>
+          <boxGeometry args={[62, 4.8, 5]} />
+          <meshStandardMaterial color="#131C2E" roughness={0.9} />
+        </mesh>
+        <mesh position={[0, 5.1, 0.4]}>
+          <boxGeometry args={[62, 0.7, 4.2]} />
+          <meshStandardMaterial color={homePrimary} roughness={0.65} />
+        </mesh>
+      </group>
     </group>
   );
 }
@@ -307,21 +344,21 @@ export function Pitch3DScene({
     return [...home, ...away];
   }, []);
 
-  const cameraPosition: [number, number, number] =
-    cameraMode === 'cutscene' ? [-6, 4.2, 23.5] : [0, 26, 32];
-
   return (
-    <Canvas camera={{ position: cameraPosition, fov: 46 }}>
-      <color attach="background" args={[COLORS.background]} />
-      <ambientLight intensity={0.75} />
-      <directionalLight position={[18, 30, 14]} intensity={1.1} />
+    <Canvas camera={{ position: [0, 21, 28], fov: 44 }}>
+      <color attach="background" args={[TOKENS.colors.bg]} />
+      <ambientLight intensity={0.7} />
+      {/* Stadium floodlights */}
+      <directionalLight position={[22, 34, 18]} intensity={1.15} color="#F8FAFC" />
+      <directionalLight position={[-22, 30, -16]} intensity={0.65} color="#CBE8FF" />
 
+      <BroadcastCameraRig cameraMode={cameraMode} />
       <FpsReporter onFpsUpdate={onFpsUpdate} />
-      <LowPolyStadiumPitch />
+      <StylizedStadium homePrimary={homeKit.primaryColor} />
       <MatchBall />
 
       {players.map((seed) => (
-        <LowPolyPlayer
+        <StylizedPlayer
           key={seed.id}
           seed={seed}
           kit={seed.team === 'home' ? homeKit : awayKit}
@@ -330,7 +367,6 @@ export function Pitch3DScene({
 
       <LowPolyReferee />
 
-      {/* Home & Away Touchline Managers */}
       <TouchlineManager
         position={[-7, 0, 18.4]}
         coatColor="#1E293B"

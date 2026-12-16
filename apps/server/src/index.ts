@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { ALL_SEASONS_RULES } from '@rewrite-fc/engine';
 import { loadServerEnv, type ServerEnv } from './config.js';
@@ -10,6 +13,24 @@ import { ExpoPushService } from './services/pushService.js';
 import { InMemoryUniverseStore } from './store/universeStore.js';
 import { MatchWsGateway, registerWsHttpFallbackRoute } from './ws/matchGateway.js';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const WEB_DIST_DIR = path.resolve(__dirname, '../../mobile/dist');
+
+const MIME_TYPES: Readonly<Record<string, string>> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.ttf': 'font/ttf',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+};
+
 export function buildServer(
   env: ServerEnv = loadServerEnv(),
   store: InMemoryUniverseStore = new InMemoryUniverseStore(),
@@ -18,19 +39,6 @@ export function buildServer(
     logger: env.NODE_ENV !== 'test',
   });
 
-  app.get('/', async () => ({
-    app: 'Rewrite FC API',
-    status: 'ok',
-    version: 'v1',
-    endpoints: {
-      health: '/health',
-      seasons: '/v1/seasons',
-      universes: '/v1/universes',
-      leagues: '/v1/leagues',
-      ws: '/v1/ws',
-    },
-  }));
-
   app.get('/health', async () => ({
     status: 'ok',
     service: '@rewrite-fc/server',
@@ -38,6 +46,7 @@ export function buildServer(
     seasonsLoaded: ALL_SEASONS_RULES.seasons.length,
     redisConfigured: Boolean(env.REDIS_URL),
     databaseConfigured: Boolean(env.DATABASE_URL),
+    webBundleAvailable: fs.existsSync(path.join(WEB_DIST_DIR, 'index.html')),
   }));
 
   app.get('/v1/seasons', async () => ({
@@ -63,6 +72,44 @@ export function buildServer(
   registerSocialRoutes(app, pushService);
   registerRolloverRoutes(app, store);
   registerWsHttpFallbackRoute(app, wsGateway);
+
+  // Serve exported Expo Web app at `/` and static asset paths (fallback to index.html for SPA)
+  app.get('/*', async (req, reply) => {
+    const reqPath = (req.url.split('?')[0] ?? '/').replace(/^\/+/, '');
+    if (reqPath.startsWith('v1/') || reqPath === 'health') {
+      return reply.code(404).send({ error: 'Not Found' });
+    }
+
+    const indexPath = path.join(WEB_DIST_DIR, 'index.html');
+    if (!fs.existsSync(indexPath)) {
+      return reply.send({
+        app: 'Rewrite FC API',
+        status: 'ok',
+        version: 'v1',
+        endpoints: {
+          health: '/health',
+          seasons: '/v1/seasons',
+          universes: '/v1/universes',
+          leagues: '/v1/leagues',
+          ws: '/v1/ws',
+        },
+      });
+    }
+
+    const candidate = reqPath
+      ? path.resolve(WEB_DIST_DIR, reqPath)
+      : indexPath;
+    const isInsideDist = candidate.startsWith(WEB_DIST_DIR);
+    const fileToServe =
+      isInsideDist && fs.existsSync(candidate) && fs.statSync(candidate).isFile()
+        ? candidate
+        : indexPath;
+
+    const ext = path.extname(fileToServe).toLowerCase();
+    const contentType = MIME_TYPES[ext] ?? 'application/octet-stream';
+    const data = fs.readFileSync(fileToServe);
+    return reply.type(contentType).send(data);
+  });
 
   return app;
 }
